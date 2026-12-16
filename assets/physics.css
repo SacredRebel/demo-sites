@@ -1,0 +1,73 @@
+/* Shared lightweight physics layer for demo sites.
+   Pairs with /assets/physics.js — the script injects .phys-canvas into the
+   first .hero (or main/section fallback) and tags static children with
+   .phys-above so real content always sits over the canvas. */
+
+.hero {
+  isolation: isolate;
+}
+
+/* .phys-host is added by JS to whichever element hosts the canvas
+   (first .hero, or main/section fallback) so these rules never leak
+   onto other sections. .phys-hero is added only when that host is
+   statically positioned, so an absolute/fixed hero keeps its layout. */
+.phys-host {
+  isolation: isolate;
+}
+
+.phys-host.phys-hero {
+  position: relative;
+}
+
+.phys-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Content above the canvas. z-index alone covers children that are already
+   positioned; .phys-above (added by JS only to statically positioned
+   children) makes it apply to the rest without disturbing absolute
+   decorative elements. */
+.hero > .phys-above,
+.phys-host > .phys-above {
+  position: relative;
+}
+
+/* Form-success confetti: fixed, above everything, never intercepts input. */
+.phys-confetti {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Spring/magnetic + tilt targets (fine pointers only, set from JS).
+   Transform is driven frame-by-frame by the spring integrator, so no
+   CSS transition should fight it. */
+.phys-magnetic,
+.phys-tilt {
+  will-change: transform;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phys-canvas,
+  .phys-confetti {
+    display: none !important;
+  }
+  .phys-magnetic,
+  .phys-tilt {
+    will-change: auto;
+  }
+}
+
+/* physics bodies never cause horizontal scroll (clip preserves sticky) */
+body { overflow-x: clip; }

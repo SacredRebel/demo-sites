@@ -179,7 +179,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .owner-close-line{border-top:1px dashed var(--line);margin-top:1.6rem;padding-top:1.2rem;font-family:Fraunces,serif;font-size:1.25rem;line-height:1.4}
 @media(min-width:720px){.owner-grid{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){#scrollProgress{transition:none}.status-dot{animation:none}.btn::after{display:none}.owner-card,.countdown.show{animation:none}.garment-visual img{transition:none}}
-</style></head>
+</style><link rel="stylesheet" href="/assets/physics.css">
+</head>
 <body>
 <div id="scrollProgress" aria-hidden="true"></div>
 <div class="tape" aria-hidden="true"><i></i></div>
@@ -532,4 +533,5 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&overlay.cla
 if(new URLSearchParams(location.search).get('owner')==='1')openOwner(false);
 })();
 </script>
+<script defer src="/assets/physics.js" data-physics="gv-tailoring"></script>
 </body></html>

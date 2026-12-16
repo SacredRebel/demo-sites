@@ -378,6 +378,7 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 @media(min-width:760px){.owner-overlay{align-items:center;padding:24px}.owner-panel{border-radius:28px;padding:38px 40px}}
 @media(prefers-reduced-motion:reduce){.scroll-progress{transition:none}.owner-panel{animation:none}.dept.dim{opacity:1}}
 </style>
+<link rel="stylesheet" href="/assets/physics.css">
 </head>
 <body>
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -1218,5 +1219,6 @@ window.addEventListener("resize", paintProgress);
 paintProgress();
 })();
 </script>
+<script defer src="/assets/physics.js" data-physics="merrihews"></script>
 </body>
 </html>

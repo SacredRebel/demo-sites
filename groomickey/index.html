@@ -294,7 +294,8 @@ body.loaded .hero .reveal{transition:opacity .7s ease,transform .7s cubic-bezier
 .owner-math{background:#fff;border:1.5px dashed #d8b98a;border-radius:20px;padding:18px}
 .owner-close-line{font-family:Fraunces,Georgia,serif;font-size:1.5rem;color:var(--teal);font-weight:600;margin-top:24px}
 @media(prefers-reduced-motion:reduce){#scroll-progress{transition:none}.status-pill.open .status-dot{animation:none}.pet-card:hover,.util-btn:hover{transform:none}.btn::after{display:none}body:not(.loaded) .hero .reveal{opacity:1;transform:none}.owner-sheet{animation:none}}
-</style></head>
+</style><link rel="stylesheet" href="/assets/physics.css">
+</head>
 <body>
 <div id="scroll-progress" aria-hidden="true"></div>
 <a href="#booking" style="position:absolute;left:16px;top:-60px;background:var(--teal);color:#fff;padding:10px 16px;border-radius:999px;z-index:99;font-weight:700" onfocus="this.style.top='14px'" onblur="this.style.top='-60px'">Skip to booking request</a>
@@ -904,4 +905,5 @@ addEventListener("keydown",function(e){if(e.key==="Escape"&&overlay.classList.co
 if(new URLSearchParams(location.search).get("owner")==="1")openOwner();
 })();
 </script>
+<script defer src="/assets/physics.js" data-physics="groomickey"></script>
 </body></html>

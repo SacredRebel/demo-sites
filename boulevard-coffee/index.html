@@ -222,7 +222,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
  .reveal,.rise{opacity:1;transform:none}.hero-media img{animation:none}
  .btn::after{display:none}.btn:active,.chip:active{transform:none}.final:hover img.bg,.card:hover figure img{transform:none}
 }
-</style></head>
+</style><link rel="stylesheet" href="/assets/physics.css">
+</head>
 <body>
 <div id="scrollProgress" aria-hidden="true"></div>
 <div class="top">Concept demo — not the live Boulevard Coffee website</div>
@@ -637,4 +638,5 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ownerOverl
 if(new URLSearchParams(location.search).get('owner')==='1')openOwner();
 })();
 </script>
+<script defer src="/assets/physics.js" data-physics="boulevard-coffee"></script>
 </body></html>
