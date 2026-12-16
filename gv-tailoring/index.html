@@ -147,8 +147,41 @@ h2{font-size:clamp(2.15rem,6.5vw,3.6rem)}
 .next{margin:1rem 0;padding-left:1.3rem}.next li{margin:.35rem 0}
 .btn:active{transform:translateY(0) scale(.98)}
 @media(min-width:980px){.hero-img{margin-right:-1.6rem;margin-bottom:-2.2rem}.quote-grid{gap:3rem}}
+
+/* V4 */
+#scrollProgress{position:fixed;top:0;left:0;height:4px;width:0;z-index:120;background:repeating-linear-gradient(45deg,var(--gold) 0 10px,var(--gold2) 10px 20px);box-shadow:0 2px 10px rgba(201,164,92,.5)}
+.tape,header,.marquee{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}header{animation-delay:.08s}.marquee{animation-delay:.15s}
+.btn{position:relative;overflow:hidden}.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-120%);transition:transform .6s ease;pointer-events:none}
+.btn:hover::after{transform:translateX(120%)}.btn:active{transform:translateY(1px) scale(.97)}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.status-pill{display:inline-flex;align-items:center;gap:.45rem}.status-dot{width:9px;height:9px;border-radius:50%;background:var(--gold2);box-shadow:0 0 0 0 rgba(230,201,135,.6);animation:pulse 2s infinite}
+.status-pill.open .status-dot{background:#5fd68f}@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(230,201,135,0)}100%{box-shadow:0 0 0 0 rgba(230,201,135,0)}}
+.garment-visual{display:flex;gap:1rem;align-items:center;margin-top:1rem;border:1px dashed rgba(246,240,225,.35);border-radius:16px;padding:.7rem;background:rgba(255,255,255,.04);overflow:hidden}
+.garment-visual .gv-ph{flex:0 0 96px;height:76px;border-radius:11px;overflow:hidden}.garment-visual img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.garment-visual:hover img{transform:scale(1.14)}.garment-visual.swap img{opacity:.25;transform:scale(1.06)}
+.garment-visual b{font-family:Fraunces,serif;font-size:1.08rem;display:block}.garment-visual span{color:#c9c0aa;font-size:.87rem}
+.countdown{display:none;margin-top:.6rem;border-radius:12px;padding:.65rem .8rem;font-size:.9rem;font-weight:700;border:1.5px dashed rgba(246,240,225,.4);color:var(--chalk);background:rgba(255,255,255,.05)}
+.countdown.show{display:block;animation:rise .45s both}.countdown b{font-family:Fraunces,serif;font-size:1.25rem}
+.countdown.tight{border-color:#ff9d87;background:rgba(255,120,90,.14);color:#ffd9cf}.countdown.soon{border-color:var(--gold);background:rgba(201,164,92,.16);color:#f3dfae}
+.countdown.roomy{border-color:rgba(95,214,143,.7);background:rgba(23,107,77,.25);color:#c9f2da}.countdown small{display:block;font-weight:500;opacity:.9}
+.success-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}.success-actions .btn{padding:.7rem 1.05rem;font-size:.9rem}
+.copy-status{font-size:.87rem;font-weight:700;color:var(--ok);min-height:1.2em}
+.owner-link{font-weight:800}
+.owner-overlay{position:fixed;inset:0;z-index:200;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:1rem;background:rgba(7,14,27,.82);backdrop-filter:blur(8px)}
+.owner-overlay.open{display:flex}
+.owner-card{width:min(760px,100%);margin:auto;background:linear-gradient(165deg,var(--navy2),var(--navy));color:var(--chalk);border:1.5px dashed rgba(246,240,225,.35);border-radius:26px;padding:1.8rem;box-shadow:0 40px 100px rgba(0,0,0,.55);animation:rise .55s cubic-bezier(.2,.8,.2,1) both;position:relative}
+.owner-card h2{margin:.4rem 0 .6rem}.owner-card h3{font-family:Fraunces,serif;font-size:1.3rem;margin:1.5rem 0 .45rem;color:var(--gold2)}
+.owner-card p,.owner-card li{color:#e7decb}.owner-card ul{padding-left:1.2rem}.owner-card li{margin:.35rem 0}
+.owner-close{position:absolute;top:1rem;right:1rem;width:42px;height:42px;border-radius:50%;border:1.5px dashed var(--gold);background:transparent;color:var(--gold2);font-size:1.15rem;cursor:pointer;transition:transform .25s,background .25s}
+.owner-close:hover{transform:rotate(90deg);background:rgba(201,164,92,.15)}
+.owner-grid{display:grid;gap:1rem}.owner-box{border:1px dashed var(--line);border-radius:18px;padding:1.1rem;background:rgba(255,255,255,.04);transition:transform .3s}.owner-box:hover{transform:translateY(-3px)}
+.owner-box b{font-family:Fraunces,serif;font-size:1.1rem}.example-tag{display:inline-block;background:var(--gold);color:var(--navy);border-radius:999px;padding:.22rem .7rem;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.owner-close-line{border-top:1px dashed var(--line);margin-top:1.6rem;padding-top:1.2rem;font-family:Fraunces,serif;font-size:1.25rem;line-height:1.4}
+@media(min-width:720px){.owner-grid{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){#scrollProgress{transition:none}.status-dot{animation:none}.btn::after{display:none}.owner-card,.countdown.show{animation:none}.garment-visual img{transition:none}}
 </style></head>
 <body>
+<div id="scrollProgress" aria-hidden="true"></div>
 <div class="tape" aria-hidden="true"><i></i></div>
 <header><div class="wrap nav">
 <a class="brand" href="#top"><span class="mark">G&amp;V</span><span><b>G&amp;V Tailoring</b><span>Santa Monica · Est. 1974</span></span></a>
@@ -161,9 +194,9 @@ h2{font-size:clamp(2.15rem,6.5vw,3.6rem)}
 <p class="eyebrow">Master tailors · Ocean Park · 210 Pier Ave, Santa Monica</p>
 <h1>Get a quote from a photo — <em>no texting back and forth.</em></h1>
 <p class="lede">Gary and Varsik have fitted Santa Monica&rsquo;s wedding gowns, suits, leather and cashmere since 1974. Send one photo, your deadline, and what needs doing — and hear back with a real answer before you come in.</p>
-<div class="cta"><a class="btn gold" href="#quote">✂ Send a photo, get a quote</a><a class="btn ghost" href="tel:+14242622305">Call (424) 262-2305</a><a class="btn ghost" href="sms:+13103090599">Text (310) 309-0599</a></div>
+<div class="cta"><a class="btn gold" href="#quote">✂ Send a photo, get a quote</a><a class="btn ghost" href="tel:+14242622305">Call (424) 262-2305</a><a class="btn ghost" href="sms:+13103090599">Text (310) 309-0599</a><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=G%26V+Tailoring+210+Pier+Ave+Santa+Monica+CA+90405" target="_blank" rel="noopener">Directions</a><button class="btn ghost" type="button" id="shareBtn">Share</button></div><p class="micro-yes" id="shareStatus" aria-live="polite"></p>
 <p class="micro-yes">Garment nearby? One photo is the whole first step — no account, no price list to decode.</p>
-<div class="proof"><span><span class="stars">★★★★★</span> <b>4.6</b> · 362 Yelp reviews</span><span><b>Since 1974</b> · Gary &amp; Varsik</span><span><b>210 Pier Ave</b></span><span>Thu <b>8:30am–7pm</b></span></div>
+<div class="proof"><span><span class="stars">★★★★★</span> <b>4.6</b> · 362 Yelp reviews</span><span><b>Since 1974</b> · Gary &amp; Varsik</span><span><b>210 Pier Ave</b></span><span class="status-pill" id="thuStatusHero"><span class="status-dot" aria-hidden="true"></span><span>Thu <b>8:30am–7pm</b> · checking Thu status…</span></span></div>
 </div>
 <div class="hero-img"><div class="ph"><img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=1400&auto=format&fit=crop" width="1400" height="1645" alt="Tailor at work in a Santa Monica atelier, hands guiding fabric under the needle at G&amp;V Tailoring" fetchpriority="high" decoding="async"></div>
 <div class="chalk-card"><b>&ldquo;Text us&rdquo; — now in one step.</b><span>Same shop, same hands. Just send the photo here instead of five messages.</span></div></div>
@@ -223,7 +256,8 @@ h2{font-size:clamp(2.15rem,6.5vw,3.6rem)}
 <label class="chip"><input type="radio" name="garment" value="Cashmere / knit"><span>Cashmere / knit</span></label>
 <label class="chip"><input type="radio" name="garment" value="Coat"><span>Coat</span></label>
 <label class="chip"><input type="radio" name="garment" value="Something else"><span>Something else</span></label>
-</div><p class="err" id="e-garment">Please pick a garment type.</p></fieldset>
+</div><p class="err" id="e-garment">Please pick a garment type.</p>
+<div class="garment-visual" id="garmentVisual"><div class="gv-ph"><img id="garmentImg" width="192" height="152" alt="Suit and jacket tailoring preview" src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=400&auto=format&fit=crop"></div><div><b id="garmentTitle">✂ Suit / jacket</b><span id="garmentCaption">Jackets taken in, sleeves set right, trousers tapered — photo first, fitting at Pier Ave.</span></div></div></fieldset>
 
 <div class="fields">
 <div class="field full"><label id="photoLabel">Photo of the garment <span class="hint">— strongly recommended</span></label>
@@ -233,11 +267,11 @@ h2{font-size:clamp(2.15rem,6.5vw,3.6rem)}
 </div></div>
 
 <div class="field full" id="f-work"><label for="work">Work needed</label>
-<textarea id="work-form" autocomplete="off" enterkeyhint="next" placeholder="e.g. Hem the gown and add a bustle. Satin with a train, wedding in Santa Monica…"></textarea>
+<textarea id="work" autocomplete="off" enterkeyhint="next" placeholder="e.g. Hem the gown and add a bustle. Satin with a train, wedding in Santa Monica…"></textarea>
 <p class="err">Tell us briefly what needs doing — a sentence is enough.</p></div>
 
 <div class="field" id="f-deadline"><label for="deadline">Needed by <span class="hint">(event / pickup)</span></label>
-<input type="date" id="deadline"><p class="err">That date is in the past — pick an upcoming date.</p></div>
+<input type="date" id="deadline"><div class="countdown" id="countdown" aria-live="polite"></div><p class="err">That date is in the past — pick an upcoming date.</p></div>
 
 <div class="field"><label>Timing flags</label><div class="toggles">
 <div class="toggle" id="rushWrap"><div><b>Rush job</b><small>Tight deadline? We check the bench first.</small></div>
@@ -259,6 +293,9 @@ h2{font-size:clamp(2.15rem,6.5vw,3.6rem)}
 <dl id="summary"></dl>
 <p><b>What happens next</b></p><ol class="next"><li>Gary or Varsik review the photo and deadline.</li><li>You get a phone reply with a quote and honest timing.</li><li>You bring it to 210 Pier Ave for pinning — only if the answer works for you.</li></ol>
 <p>Reference: <b id="ref"></b> · Demo only — no message was sent.</p>
+<div class="success-actions"><button class="btn dark" type="button" id="copySummary">Copy summary</button><button class="btn gold" type="button" id="smsSummary">Text this summary to the shop</button></div>
+<p class="copy-status" id="copyStatus" aria-live="polite"></p>
+<p><small>Demo: “Text this summary” opens your messaging app addressed to (310) 309-0599 with the summary filled in — nothing sends until you tap send there.</small></p>
 <p>Need it sooner? Call <a href="tel:+14242622305"><b>(424) 262-2305</b></a> or text <a href="sms:+13103090599"><b>(310) 309-0599</b></a>.</p>
 </div>
 </div></form>
@@ -268,8 +305,8 @@ h2{font-size:clamp(2.15rem,6.5vw,3.6rem)}
 <div class="head reveal"><p class="eyebrow">Visit · Hours · FAQ</p><h2>210 Pier Ave, Santa Monica.</h2><p>A short walk from the pier, same neighborhood since 1974. Walk in with the garment — or start with a photo and skip the guesswork.</p></div>
 <div class="v-grid">
 <div class="info">
-<div class="info-card reveal"><b>📍 Address</b><span>210 Pier Ave, Santa Monica, CA 90405</span><br><a href="https://www.google.com/maps/search/?api=1&amp;query=G%26V+Tailoring+210+Pier+Ave+Santa+Monica+CA+90405" target="_blank" rel="noopener">Open in Maps →</a></div>
-<div class="info-card reveal"><b>🕰 Hours</b><span>Thursday 8:30am – 7:00pm<br>Call for other days</span></div>
+<div class="info-card reveal"><b>📍 Address</b><span>210 Pier Ave, Santa Monica, CA 90405</span><br><a href="https://www.google.com/maps/search/?api=1&amp;query=G%26V+Tailoring+210+Pier+Ave+Santa+Monica+CA+90405" target="_blank" rel="noopener">Get directions →</a></div>
+<div class="info-card reveal"><b>🕰 Hours</b><span>Thursday 8:30am – 7:00pm<br>Call for other days</span><br><span class="status-pill" id="thuStatusVisit"><span class="status-dot" aria-hidden="true"></span><span>Checking Thu status…</span></span><br><span><small>Live status covers Thursday only — the one day verified for this concept.</small></span></div>
 <div class="info-card reveal"><b>📞 Call the shop</b><a href="tel:+14242622305">(424) 262-2305</a></div>
 <div class="info-card reveal"><b>💬 Text a photo</b><a href="sms:+13103090599">(310) 309-0599</a><br><span>Or use the form above</span></div>
 </div>
@@ -292,8 +329,33 @@ h2{font-size:clamp(2.15rem,6.5vw,3.6rem)}
 <footer><div class="wrap foot">
 <div><b>G&amp;V Tailoring</b><br>210 Pier Ave, Santa Monica, CA 90405 · Gary &amp; Varsik, master tailors since 1974 · 4.6★ from 362 Yelp reviews · Thu 8:30am–7pm</div>
 <p class="demo"><strong>Demo concept by Paul.</strong> Built to show how photo-quote intake could work for G&amp;V Tailoring. Not the shop&rsquo;s live website; no prices or turnaround guarantees are quoted here, and form submissions are not sent or stored. Real shop: call <a href="tel:+14242622305">(424) 262-2305</a> or text <a href="sms:+13103090599">(310) 309-0599</a>.</p>
+<p><a class="owner-link" href="?owner=1" id="ownerLink">Owner View — for Gary &amp; Varsik →</a></p>
 <p>Photos: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> (atelier, bridal, suit, garment rail, wedding) — placeholder imagery for this concept, not photos of the shop.</p>
 </div></footer>
+
+
+<div class="owner-overlay" id="ownerOverlay" role="dialog" aria-modal="true" aria-labelledby="ownerTitle" hidden>
+<div class="owner-card">
+<button class="owner-close" type="button" id="ownerClose" aria-label="Close owner view">✕</button>
+<p class="eyebrow">Owner view · Gary &amp; Varsik</p>
+<h2 id="ownerTitle">Same shop since 1974.<br>One clearer front door.</h2>
+<p>This page doesn&rsquo;t change the work at the bench. It changes how a job arrives — so the photo, the deadline, and the flags land together instead of scattered across a text thread.</p>
+<div class="owner-grid">
+<div class="owner-box"><b>The trouble now</b><p>Intake is &ldquo;text us&rdquo; to (310) 309-0599. A photo arrives with no deadline. The deadline arrives three texts later — or not at all. Bridal dates live in scattered messages, rush jobs don&rsquo;t announce themselves, and every quote starts with the same back-and-forth before you can even judge the garment. With 362 Yelp reviews at 4.6★, people clearly want the work — the friction is just getting a complete request in front of you.</p></div>
+<div class="owner-box"><b>The fix on this page</b><p>One card per job: garment photo + work needed + deadline with a live &ldquo;days out&rdquo; countdown + bridal / rush flags + name and phone. You see at a glance what&rsquo;s a wedding in 12 days versus trousers with no hurry, and the reply can be a price and a plan instead of more questions. Call (424) 262-2305 and texting stay right where they are for people who prefer them.</p></div>
+</div>
+<h3>What launching it takes</h3>
+<ul>
+<li>Confirm hours for every day — this concept only states Thursday 8:30am–7pm, the day verified, and says &ldquo;call for other days.&rdquo;</li>
+<li>Point the form at wherever you actually want requests: the (310) 309-0599 text line, an email, or both — and test a bridal and a rush request end to end.</li>
+<li>Swap the placeholder Unsplash photos for real shots of the shop, the rail, and finished work.</li>
+<li>Decide who answers quote requests and how fast, so the page&rsquo;s promise matches the bench.</li>
+<li>Remove the demo labels and the search-engine block (noindex), and put it on your own domain.</li>
+</ul>
+<h3>Example math <span class="example-tag">Example only</span></h3>
+<p><em>Illustrative, not a promise and not your numbers:</em> if one bridal job a month that would have stalled in a text thread instead arrives complete — photo, wedding date, fitting flag — and gets booked, that&rsquo;s one saved job worth whatever that job is worth to you. And if each quote request skips, say, three back-and-forth texts, ten requests a week is roughly thirty fewer interruptions at the bench. Plug in your real ticket and your real volume; the page just has to save the occasional job and a lot of small interruptions to earn its keep.</p>
+<p class="owner-close-line">Gary and Varsik have done the hard part since 1974. This just makes sure the deadline arrives with the photo. — Paul</p>
+</div></div>
 
 <div class="sticky" id="sticky"><a class="btn gold" href="#quote">✂ Photo quote</a><a class="btn ghost" href="tel:+14242622305">Call shop</a></div>
 
@@ -375,4 +437,99 @@ form.addEventListener('submit',function(e){e.preventDefault();
  s.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});s.focus({preventScroll:true});
 });
 })();
-</script></body></html>
+</script>
+<script>
+(function(){"use strict";
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* scroll progress */
+var prog=document.getElementById('scrollProgress');
+function onScroll(){var h=document.documentElement,max=h.scrollHeight-innerHeight;
+ prog.style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%';}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+/* Thu-only hours status */
+function thuStatus(){var now=new Date(),day=now.getDay(),mins=now.getHours()*60+now.getMinutes(),
+ open=8*60+30,close=19*60,txt,openNow=false;
+ if(day===4){if(mins<open)txt='Thu: opens today at 8:30am (Thu hours 8:30am–7pm)';
+  else if(mins<close){txt='Thu: open now until 7:00pm (Thu hours)';openNow=true}
+  else txt='Thu: closed for today — Thu hours were 8:30am–7pm';}
+ else txt='Thu hours 8:30am–7pm · other days, call to confirm (status shown for Thu only)';
+ ['thuStatusHero','thuStatusVisit'].forEach(function(id){var el=document.getElementById(id);if(!el)return;
+  el.classList.toggle('open',openNow);el.querySelector('span:last-child').textContent=txt;});}
+thuStatus();setInterval(thuStatus,60000);
+/* share with fallback */
+var shareBtn=document.getElementById('shareBtn'),shareStatus=document.getElementById('shareStatus');
+function copyText(t,done){if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(t).then(done,function(){fallbackCopy(t,done)});}else fallbackCopy(t,done);}
+function fallbackCopy(t,done){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';
+ document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done();}
+if(shareBtn)shareBtn.addEventListener('click',function(){
+ var data={title:document.title,text:'G&V Tailoring, 210 Pier Ave, Santa Monica — send a garment photo and your deadline for a quote.',url:location.href.split('?')[0]};
+ if(navigator.share){navigator.share(data).catch(function(){});}
+ else copyText(data.url,function(){shareStatus.textContent='Link copied — paste it anywhere to share.';});});
+/* garment visual */
+var visuals={
+ 'Wedding gown':['https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=400&auto=format&fit=crop','👰 Wedding gown','Bridal fitting path — add your wedding date below and Varsik can set a proper fitting.','Bridal gown alterations preview'],
+ 'Formal dress':['https://images.unsplash.com/photo-1445205170230-053b83016050?q=80&w=400&auto=format&fit=crop','👗 Formal dress','Event dresses hemmed and fitted — deadline in with the photo, no guessing.','Formal dresses on the rail preview'],
+ 'Suit / jacket':['https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=400&auto=format&fit=crop','✂ Suit / jacket','Jackets taken in, sleeves set right, trousers tapered — photo first, fitting at Pier Ave.','Suit and jacket tailoring preview'],
+ 'Trousers':['https://images.unsplash.com/photo-1594938298603-c8148c4dae35?q=80&w=400&auto=format&fit=crop','✂ Trousers','Hem, taper, waist — show the break you want in the photo.','Trouser fitting preview'],
+ 'Leather':['https://images.unsplash.com/photo-1434389677669-e08b4cac3105?q=80&w=400&auto=format&fit=crop','🧥 Leather','Unforgiving fabric, handled since 1974 — close-up of the problem area helps most.','Leather garment preview'],
+ 'Cashmere / knit':['https://images.unsplash.com/photo-1434389677669-e08b4cac3105?q=80&w=400&auto=format&fit=crop','🧶 Cashmere / knit','Delicate knits priced from the photo, not a price list that would be wrong half the time.','Cashmere and knit preview'],
+ 'Coat':['https://images.unsplash.com/photo-1445205170230-053b83016050?q=80&w=400&auto=format&fit=crop','🧥 Coat','Coats opened up and refit — the jobs other shops won\u2019t touch.','Coat alteration preview'],
+ 'Something else':['https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=400&auto=format&fit=crop','✂ Something else','Whatever it is, one photo and a deadline start the conversation.','Tailor at work preview']};
+var gImg=document.getElementById('garmentImg'),gTitle=document.getElementById('garmentTitle'),
+ gCap=document.getElementById('garmentCaption'),gBox=document.getElementById('garmentVisual');
+function setGarment(v){var d=visuals[v];if(!d)return;
+ if(reduced){gImg.src=d[0];}else{gBox.classList.add('swap');
+  setTimeout(function(){gImg.src=d[0];gBox.classList.remove('swap')},180);}
+ gImg.alt=d[3];gTitle.textContent=d[1];gCap.textContent=d[2];}
+document.querySelectorAll('input[name=garment]').forEach(function(r){
+ r.addEventListener('change',function(){if(r.checked)setGarment(r.value)});});
+document.querySelectorAll('[data-path="bridal"]').forEach(function(a){
+ a.addEventListener('click',function(){setGarment('Wedding gown')});});
+/* deadline countdown */
+var deadline=document.getElementById('deadline'),cd=document.getElementById('countdown'),
+ rush=document.getElementById('rush'),bridal=document.getElementById('bridal');
+function countdown(){if(!deadline.value){cd.className='countdown';cd.innerHTML='';return;}
+ var today=new Date();today.setHours(0,0,0,0);
+ var d=new Date(deadline.value+'T00:00:00'),days=Math.round((d-today)/86400000);
+ if(days<0){cd.className='countdown show tight';cd.innerHTML='<b>That date has passed.</b><small>Pick an upcoming date so the shop sees your real deadline.</small>';return;}
+ var label=days===0?'Due today — 0 days out':days===1?'Tomorrow — 1 day out':days+' days out',
+ cls=days<=3?'tight':days<=10?'soon':'roomy',note;
+ if(days<=3)note='That\u2019s tight. Flag \u201crush\u201d below and call (424) 262-2305 as well — Gary and Varsik confirm whether it can be done; nothing is guaranteed here.';
+ else if(days<=10)note='Close enough that the bench schedule matters. Sending the photo now gives the shop the full window to work with.';
+ else note='Comfortable window — still worth sending now, so your garment is on the rail before the rush pile forms.';
+ if(bridal.checked&&days<=30)note+=' Bridal work needs fitting time, so earlier really is better; the shop confirms realistic timing in the reply.';
+ cd.className='countdown show '+cls;
+ cd.innerHTML='<b>'+label+'</b><small>'+note+'</small>';}
+deadline.addEventListener('change',countdown);deadline.addEventListener('input',countdown);
+rush.addEventListener('change',countdown);bridal.addEventListener('change',countdown);countdown();
+/* success copy + sms summary (demo) */
+function summaryText(){var dl=document.getElementById('summary'),lines=['G&V Tailoring — quote request (demo)'];
+ dl.querySelectorAll('dt').forEach(function(dt){lines.push(dt.textContent+': '+(dt.nextElementSibling?dt.nextElementSibling.textContent:''))});
+ var ref=document.getElementById('ref');if(ref&&ref.textContent)lines.push('Reference: '+ref.textContent);
+ if(deadline.value){var today=new Date();today.setHours(0,0,0,0);
+  var days=Math.round((new Date(deadline.value+'T00:00:00')-today)/86400000);
+  if(days>=0)lines.push('Deadline is '+days+(days===1?' day':' days')+' out.');}
+ return lines.join('\n');}
+var copyStatus=document.getElementById('copyStatus');
+document.getElementById('copySummary').addEventListener('click',function(){
+ copyText(summaryText(),function(){copyStatus.textContent='Summary copied — paste it into a text or note.';});});
+document.getElementById('smsSummary').addEventListener('click',function(){
+ location.href='sms:+13103090599?&body='+encodeURIComponent(summaryText());});
+/* owner overlay */
+var overlay=document.getElementById('ownerOverlay'),closeBtn=document.getElementById('ownerClose'),
+ ownerLink=document.getElementById('ownerLink'),lastFocus=null;
+function openOwner(push){lastFocus=document.activeElement;overlay.hidden=false;overlay.classList.add('open');
+ document.body.style.overflow='hidden';closeBtn.focus();
+ if(push&&history.pushState)history.pushState(null,'','?owner=1');}
+function closeOwner(){overlay.classList.remove('open');overlay.hidden=true;document.body.style.overflow='';
+ if(history.pushState)history.pushState(null,'',location.pathname);
+ if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+if(ownerLink)ownerLink.addEventListener('click',function(e){e.preventDefault();openOwner(true);});
+closeBtn.addEventListener('click',closeOwner);
+overlay.addEventListener('click',function(e){if(e.target===overlay)closeOwner();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&overlay.classList.contains('open'))closeOwner();});
+if(new URLSearchParams(location.search).get('owner')==='1')openOwner(false);
+})();
+</script>
+</body></html>

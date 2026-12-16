@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Thursday Route — Demo Sites · Dec 17, 2026</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Paul's Thursday walk-in route: Santa Monica loop, then Venice drive-bys. Seven demo concepts, one tap each.">
+<meta name="description" content="Paul's Thursday walk-in route: Venice drive-bys from the airport, then the Santa Monica loop, finishing at the beach. Seven demo concepts, QR codes, one tap each.">
 <meta name="theme-color" content="#0b0e11">
 <style>
   :root{
@@ -28,120 +28,141 @@
     -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
   }
   ::selection{background:var(--gold);color:#14100a}
+  :focus-visible{outline:2px solid var(--gold); outline-offset:3px; border-radius:6px}
 
-  /* ---------- sticky header ---------- */
   header.bar{
     position:sticky; top:0; z-index:50;
     backdrop-filter:blur(14px) saturate(1.3); -webkit-backdrop-filter:blur(14px) saturate(1.3);
     background:rgba(11,14,17,.72); border-bottom:1px solid var(--line);
   }
-  .bar-in{
-    max-width:760px; margin:0 auto; padding:12px 20px;
-    display:flex; align-items:center; justify-content:space-between; gap:16px;
-  }
+  .bar-in{max-width:760px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:16px}
   .bar .brand{font-size:12px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--gold-soft); white-space:nowrap}
   .bar .when{font-size:12.5px; color:var(--muted); white-space:nowrap}
   .bar .when b{color:var(--ink); font-weight:600}
 
   .wrap{max-width:760px; margin:0 auto; padding:0 20px 56px}
 
-  /* ---------- hero ---------- */
   .hero{
     position:relative; margin:22px 0 8px; border-radius:28px; overflow:hidden;
     border:1px solid var(--line-strong); min-height:340px;
     display:flex; align-items:flex-end; isolation:isolate;
     box-shadow:0 30px 60px -30px rgba(0,0,0,.8);
   }
-  .hero img{
-    position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2;
-  }
-  .hero::after{
-    content:""; position:absolute; inset:0; z-index:-1;
-    background:linear-gradient(180deg, rgba(11,14,17,.18) 0%, rgba(11,14,17,.34) 42%, rgba(11,14,17,.92) 100%);
-  }
+  .hero img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2}
+  .hero::after{content:""; position:absolute; inset:0; z-index:-1;
+    background:linear-gradient(180deg, rgba(11,14,17,.18) 0%, rgba(11,14,17,.34) 42%, rgba(11,14,17,.92) 100%)}
   .hero-in{padding:26px 24px 24px; width:100%}
   .kicker{font-size:11px; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--gold-soft)}
-  h1{
-    font-family:var(--serif); font-weight:500; letter-spacing:-.01em;
-    font-size:clamp(40px,10.5vw,64px); line-height:1.0; margin:12px 0 12px;
-  }
+  h1{font-family:var(--serif); font-weight:500; letter-spacing:-.01em; font-size:clamp(40px,10.5vw,64px); line-height:1.0; margin:12px 0}
   h1 em{font-style:italic; color:var(--gold-soft)}
   .sub{margin:0; color:#ddd6c6; font-size:16px; line-height:1.55; max-width:48ch}
   .hero-meta{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px}
-  .chip{
-    font-size:12px; font-weight:600; letter-spacing:.04em; color:var(--ink);
+  .chip{font-size:12px; font-weight:600; letter-spacing:.04em; color:var(--ink);
     border:1px solid rgba(244,239,228,.35); background:rgba(11,14,17,.42);
-    padding:7px 12px; border-radius:999px; backdrop-filter:blur(6px);
-  }
+    padding:7px 12px; border-radius:999px; backdrop-filter:blur(6px)}
   .chip b{color:var(--gold-soft)}
 
-  /* ---------- sections ---------- */
+  /* offline / share strip */
+  .offline{
+    margin-top:18px; display:flex; gap:18px; align-items:center;
+    background:linear-gradient(160deg,rgba(211,169,92,.13),var(--card));
+    border:1px solid rgba(211,169,92,.4); border-radius:var(--radius); padding:18px 20px;
+  }
+  .offline .txt{flex:1; min-width:0}
+  .offline h2{font-size:17px; font-family:var(--sans); font-weight:700; margin:0 0 6px; letter-spacing:0}
+  .offline p{margin:0; color:var(--muted); font-size:14px; line-height:1.55}
+  .offline p b{color:var(--ink)}
+
   section{margin-top:40px}
   .sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:6px}
   h2{font-family:var(--serif); font-weight:500; font-size:27px; margin:0; letter-spacing:-.01em}
   .sec-head .count{font-size:12px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--faint); white-space:nowrap}
   .note{margin:0 0 20px; color:var(--muted); font-size:14.5px; line-height:1.55}
 
-  /* ---------- timeline ---------- */
   .route{position:relative; margin:0; padding:0; list-style:none}
-  .route::before{
-    content:""; position:absolute; top:14px; bottom:14px; left:11px; width:2px; border-radius:2px;
-    background:linear-gradient(180deg, var(--gold), rgba(211,169,92,.25) 55%, rgba(127,179,168,.55));
-  }
+  .route::before{content:""; position:absolute; top:14px; bottom:14px; left:11px; width:2px; border-radius:2px;
+    background:linear-gradient(180deg, var(--gold), rgba(211,169,92,.25) 55%, rgba(127,179,168,.55))}
   .route li{position:relative; padding-left:44px; margin:0 0 14px}
-  .route li::before{
-    content:""; position:absolute; left:4px; top:30px; width:16px; height:16px; border-radius:50%;
-    background:var(--bg); border:2px solid var(--gold);
-    box-shadow:0 0 0 5px rgba(211,169,92,.14);
-  }
+  .route li::before{content:""; position:absolute; left:4px; top:30px; width:16px; height:16px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--gold); box-shadow:0 0 0 5px rgba(211,169,92,.14)}
   .route li.finish::before{border-color:var(--sea); box-shadow:0 0 0 5px rgba(127,179,168,.16)}
 
-  a.card, .card-static{
-    display:block; text-decoration:none; color:inherit;
+  .card{
     background:linear-gradient(160deg,var(--card2),var(--card));
     border:1px solid var(--line); border-radius:var(--radius);
-    padding:20px 20px 18px; min-height:104px;
-    transition:transform .25s ease, border-color .25s ease, background .25s ease, box-shadow .25s ease;
-    -webkit-tap-highlight-color:transparent;
+    padding:20px; transition:border-color .25s ease, box-shadow .25s ease;
   }
-  a.card:hover, a.card:focus-visible{
-    transform:translateY(-2px); border-color:rgba(211,169,92,.65);
-    box-shadow:0 22px 40px -24px rgba(0,0,0,.85); outline:none;
-  }
-  a.card:active{transform:translateY(0) scale(.995)}
+  .card:hover{border-color:rgba(211,169,92,.5); box-shadow:0 22px 40px -24px rgba(0,0,0,.85)}
   .card-static{border-style:dashed; border-color:rgba(127,179,168,.4); background:linear-gradient(160deg,rgba(127,179,168,.10),var(--card))}
 
-  .card-top{display:flex; align-items:center; gap:12px; margin-bottom:10px}
-  .time{
-    font-variant-numeric:tabular-nums; font-weight:700; font-size:15px; letter-spacing:.02em;
+  .card-top{display:flex; align-items:center; gap:12px; margin-bottom:10px; flex-wrap:wrap}
+  .time{font-variant-numeric:tabular-nums; font-weight:700; font-size:15px; letter-spacing:.02em;
     color:#171208; background:linear-gradient(180deg,var(--gold-soft),var(--gold));
-    padding:6px 12px; border-radius:999px; white-space:nowrap;
-  }
+    padding:6px 12px; border-radius:999px; white-space:nowrap}
   .time.drive{color:var(--ink); background:rgba(244,239,228,.10); border:1px solid var(--line-strong)}
   .time.beach{color:#0c1714; background:linear-gradient(180deg,#a8d2c7,var(--sea))}
   .area{font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--faint)}
-  .arrow{margin-left:auto; color:var(--gold); font-size:22px; line-height:1; transition:transform .25s ease}
-  a.card:hover .arrow, a.card:focus-visible .arrow{transform:translateX(4px)}
 
   .card h3{font-family:var(--serif); font-weight:500; font-size:24px; line-height:1.15; margin:0 0 8px}
   .fix{margin:0; color:var(--muted); font-size:15px; line-height:1.55}
   .fix .bad{color:#e0c9a8}
   .fix .go{color:var(--gold); font-weight:700; padding:0 2px}
   .fix .good{color:var(--ink); font-weight:600}
-  .ask{
-    display:inline-block; margin-top:13px; font-size:12.5px; font-weight:700;
-    letter-spacing:.08em; text-transform:uppercase; color:var(--gold-soft);
-    border:1px solid rgba(211,169,92,.45); border-radius:999px; padding:6px 12px;
-  }
 
-  footer{
-    margin-top:48px; padding-top:22px; border-top:1px solid var(--line);
-    color:var(--faint); font-size:13.5px; line-height:1.65;
+  .meta{display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:13px; font-size:13.5px; color:var(--muted)}
+  .meta .ask{font-weight:700; letter-spacing:.06em; text-transform:uppercase; font-size:12px; color:var(--gold-soft);
+    border:1px solid rgba(211,169,92,.45); border-radius:999px; padding:5px 11px}
+  .meta address{font-style:normal; align-self:center}
+
+  .actions{display:flex; gap:16px; margin-top:18px; align-items:stretch}
+  .qr-btn{
+    flex:0 0 auto; width:104px; padding:8px 8px 6px; cursor:pointer;
+    background:#fff; border:1px solid rgba(255,255,255,.6); border-radius:16px;
+    display:flex; flex-direction:column; align-items:center; gap:4px;
+    transition:transform .2s ease, box-shadow .2s ease; -webkit-tap-highlight-color:transparent;
   }
+  .qr-btn:hover{transform:translateY(-2px); box-shadow:0 14px 26px -16px rgba(0,0,0,.9)}
+  .qr-btn:active{transform:scale(.98)}
+  .qr-btn img{width:88px; height:88px; display:block}
+  .qr-btn span{font-size:10.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#444}
+  .qr-btn.small{width:92px}
+  .qr-btn.small img{width:76px; height:76px}
+
+  .btns{flex:1; min-width:0; display:grid; grid-template-columns:1fr 1fr; gap:9px; align-content:start}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    min-height:46px; padding:10px 12px; border-radius:13px; cursor:pointer;
+    font:inherit; font-size:14px; font-weight:650; text-decoration:none; text-align:center;
+    color:var(--ink); background:rgba(244,239,228,.07); border:1px solid var(--line-strong);
+    transition:transform .18s ease, background .18s ease, border-color .18s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn:hover{background:rgba(244,239,228,.13); border-color:rgba(211,169,92,.6)}
+  .btn:active{transform:scale(.98)}
+  .btn.primary{grid-column:1 / -1; color:#171208; background:linear-gradient(180deg,var(--gold-soft),var(--gold)); border-color:transparent}
+  .btn.primary:hover{background:linear-gradient(180deg,#f0dcab,var(--gold-soft))}
+  .btn.copied{color:#0c1714; background:linear-gradient(180deg,#a8d2c7,var(--sea)); border-color:transparent}
+
+  footer{margin-top:48px; padding-top:22px; border-top:1px solid var(--line); color:var(--faint); font-size:13.5px; line-height:1.65}
   footer .sig{color:var(--muted); font-weight:600}
   footer a{color:var(--faint)}
 
-  /* ---------- scroll reveal (JS-gated so no-JS stays visible) ---------- */
+  /* QR lightbox */
+  dialog#qrDialog{
+    border:1px solid var(--line-strong); border-radius:26px; padding:0;
+    background:linear-gradient(165deg,var(--card2),var(--card)); color:var(--ink);
+    width:min(92vw,420px); box-shadow:0 40px 80px -30px rgba(0,0,0,.9);
+  }
+  dialog#qrDialog::backdrop{background:rgba(5,7,9,.78); backdrop-filter:blur(6px)}
+  .dlg-in{padding:24px 24px 22px; text-align:center}
+  .dlg-in h3{font-family:var(--serif); font-weight:500; font-size:24px; margin:0 0 4px}
+  .dlg-in .dlg-sub{margin:0 0 18px; color:var(--muted); font-size:13.5px; word-break:break-all}
+  .dlg-qr{background:#fff; border-radius:20px; padding:14px; display:inline-block; line-height:0}
+  .dlg-qr img{width:min(72vw,300px); height:auto; display:block}
+  .dlg-in .btn{margin-top:18px; width:100%}
+  dialog[open]{animation:pop .22s ease}
+  @keyframes pop{from{opacity:0; transform:translateY(10px) scale(.98)} to{opacity:1; transform:none}}
+
   .js .reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease}
   .js .reveal.in{opacity:1; transform:none}
 
@@ -151,13 +172,19 @@
     .route li{padding-left:56px}
     .route::before{left:15px}
     .route li::before{left:8px}
-    a.card,.card-static{padding:24px 26px 22px}
+    .card{padding:24px 26px 22px}
+    .qr-btn{width:116px} .qr-btn img{width:100px; height:100px}
+  }
+  @media (max-width:420px){
+    .actions{gap:12px}
+    .qr-btn{width:92px} .qr-btn img{width:76px; height:76px}
+    .btn{font-size:13.5px; padding:10px 8px}
+    .offline{gap:14px; padding:16px}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{transition:none!important; animation:none!important}
     .js .reveal{opacity:1; transform:none}
-    a.card:hover{transform:none}
   }
 </style>
 </head>
@@ -166,7 +193,7 @@
 <header class="bar">
   <div class="bar-in">
     <span class="brand">Thursday Route</span>
-    <span class="when"><b>Thu, Dec 17, 2026</b> · Santa Monica → Venice</span>
+    <span class="when"><b>Thu, Dec 17, 2026</b> · Airport → Venice → Santa Monica</span>
   </div>
 </header>
 
@@ -178,130 +205,289 @@
     <div class="hero-in">
       <div class="kicker">Walk-ins · Demo concepts</div>
       <h1>Thursday,<br><em>built before the walk-in.</em></h1>
-      <p class="sub">Seven concept pages for real local businesses — each one fixes the exact thing that business is missing online. Tap a card, hand them the phone.</p>
+      <p class="sub">Seven concept pages for real local businesses — each one fixes the exact thing that business is missing online. Open the demo, or let them scan the QR.</p>
       <div class="hero-meta">
-        <span class="chip"><b>10:45</b> first stop</span>
-        <span class="chip"><b>4</b> Santa Monica</span>
-        <span class="chip"><b>3</b> Venice drive-bys</span>
+        <span class="chip"><b>Venice</b> drive-bys first</span>
+        <span class="chip"><b>10:45</b> Santa Monica loop</span>
         <span class="chip"><b>1:30</b> beach</span>
       </div>
     </div>
   </div>
+
+  <div class="offline reveal">
+    <div class="txt">
+      <h2>Before you leave — go offline-proof</h2>
+      <p><b>Screenshot each demo and save the QRs</b> before you head out. Pages need a connection on first load, and a QR scan needs signal too — screenshots are your backup if a shop has dead reception.</p>
+    </div>
+    <button class="qr-btn small" type="button" data-qr="qr/index.svg" data-qr-title="Thursday Route — all stops" data-qr-url="https://demo-sites-phi-steel.vercel.app/" aria-label="Enlarge QR code for the full Thursday route">
+      <img src="qr/index.svg" alt="QR code linking to the Thursday route index" width="76" height="76" loading="lazy">
+      <span>Route QR</span>
+    </button>
+  </div>
+
+  <section aria-labelledby="venice">
+    <div class="sec-head">
+      <h2 id="venice">Venice drive-bys</h2>
+      <span class="count">Optional · from airport</span>
+    </div>
+    <p class="note">On the way up from the airport drop-off — only if the morning runs ahead. Skip straight to Santa Monica if it doesn&rsquo;t.</p>
+
+    <ol class="route">
+      <li class="reveal">
+        <article class="card">
+          <div class="card-top"><span class="time drive">Drive-by</span><span class="area">Abbot Kinney · Venice</span></div>
+          <h3>Boulevard Coffee</h3>
+          <p class="fix"><span class="bad">Menu buried on Instagram</span><span class="go">→</span><span class="good">real menu + order-ahead</span> on one page.</p>
+          <div class="meta"><span class="ask">Ask for Billy</span><address>2321 Abbot Kinney Blvd, Venice, CA 90291</address></div>
+          <div class="actions">
+            <button class="qr-btn" type="button" data-qr="qr/boulevard-coffee.svg" data-qr-title="Boulevard Coffee" data-qr-url="https://demo-sites-phi-steel.vercel.app/boulevard-coffee/" aria-label="Enlarge QR code for Boulevard Coffee demo">
+              <img src="qr/boulevard-coffee.svg" alt="QR code linking to the Boulevard Coffee demo" width="88" height="88" loading="lazy"><span>Tap to enlarge</span>
+            </button>
+            <div class="btns">
+              <a class="btn primary" href="boulevard-coffee/">Open demo →</a>
+              <a class="btn" href="boulevard-coffee/?owner=1">Owner view</a>
+              <button class="btn" type="button" data-copy="https://demo-sites-phi-steel.vercel.app/boulevard-coffee/">Copy link</button>
+              <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Boulevard+Coffee+2321+Abbot+Kinney+Blvd+Venice+CA+90291" target="_blank" rel="noopener">Directions ↗</a>
+            </div>
+          </div>
+        </article>
+      </li>
+
+      <li class="reveal">
+        <article class="card">
+          <div class="card-top"><span class="time drive">Drive-by</span><span class="area">Abbot Kinney · Venice</span></div>
+          <h3>William Leaf Automotive</h3>
+          <p class="fix"><span class="bad">&ldquo;Coming Soon&rdquo; site</span><span class="go">→</span><span class="good">callback triage</span> — car, problem, best time to reach them.</p>
+          <div class="meta"><span class="ask">Ask for Alex</span><address>1745 Abbot Kinney Blvd, Venice, CA 90291</address></div>
+          <div class="actions">
+            <button class="qr-btn" type="button" data-qr="qr/william-leaf.svg" data-qr-title="William Leaf Automotive" data-qr-url="https://demo-sites-phi-steel.vercel.app/william-leaf/" aria-label="Enlarge QR code for William Leaf Automotive demo">
+              <img src="qr/william-leaf.svg" alt="QR code linking to the William Leaf Automotive demo" width="88" height="88" loading="lazy"><span>Tap to enlarge</span>
+            </button>
+            <div class="btns">
+              <a class="btn primary" href="william-leaf/">Open demo →</a>
+              <a class="btn" href="william-leaf/?owner=1">Owner view</a>
+              <button class="btn" type="button" data-copy="https://demo-sites-phi-steel.vercel.app/william-leaf/">Copy link</button>
+              <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=William+Leaf+Automotive+1745+Abbot+Kinney+Blvd+Venice+CA+90291" target="_blank" rel="noopener">Directions ↗</a>
+            </div>
+          </div>
+        </article>
+      </li>
+
+      <li class="reveal">
+        <article class="card">
+          <div class="card-top"><span class="time drive">Drive-by</span><span class="area">Lincoln Blvd · Venice</span></div>
+          <h3>Groomickey</h3>
+          <p class="fix"><span class="bad">Domain parked for sale</span><span class="go">→</span><span class="good">booking-request intake</span> for premium grooming.</p>
+          <div class="meta"><span class="ask">Ask for the owner</span><address>1619 Lincoln Blvd, Venice, CA 90291</address></div>
+          <div class="actions">
+            <button class="qr-btn" type="button" data-qr="qr/groomickey.svg" data-qr-title="Groomickey" data-qr-url="https://demo-sites-phi-steel.vercel.app/groomickey/" aria-label="Enlarge QR code for Groomickey demo">
+              <img src="qr/groomickey.svg" alt="QR code linking to the Groomickey demo" width="88" height="88" loading="lazy"><span>Tap to enlarge</span>
+            </button>
+            <div class="btns">
+              <a class="btn primary" href="groomickey/">Open demo →</a>
+              <a class="btn" href="groomickey/?owner=1">Owner view</a>
+              <button class="btn" type="button" data-copy="https://demo-sites-phi-steel.vercel.app/groomickey/">Copy link</button>
+              <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Groomickey+1619+Lincoln+Blvd+Venice+CA+90291" target="_blank" rel="noopener">Directions ↗</a>
+            </div>
+          </div>
+        </article>
+      </li>
+    </ol>
+  </section>
 
   <section aria-labelledby="sm">
     <div class="sec-head">
       <h2 id="sm">Santa Monica loop</h2>
       <span class="count">Walk · in order</span>
     </div>
-    <p class="note">Airport drop-off, then Main Street / Ocean Park on foot — finishing at the beach.</p>
+    <p class="note">Main Street / Ocean Park on foot — finishing at the beach at 1:30.</p>
 
     <ol class="route">
       <li class="reveal">
-        <a class="card" href="place-to-be/">
-          <div class="card-top"><span class="time">10:45 AM</span><span class="area">Main St · Santa Monica</span><span class="arrow" aria-hidden="true">→</span></div>
+        <article class="card">
+          <div class="card-top"><span class="time">10:45 AM</span><span class="area">Main St · Santa Monica</span></div>
           <h3>The Place To Be</h3>
-          <p class="fix"><span class="bad">Domain expired</span><span class="go">→</span><span class="good">direct preorder</span> &amp; catering intake, no phone tag.</p>
-          <span class="ask">Ask for Matthieu</span>
-        </a>
+          <p class="fix"><span class="bad">Domain expired</span><span class="go">→</span><span class="good">direct preorder</span>, no delivery-app cut, no phone tag.</p>
+          <div class="meta"><span class="ask">Ask for Matthieu</span><address>2510B Main St, Santa Monica, CA 90405</address></div>
+          <div class="actions">
+            <button class="qr-btn" type="button" data-qr="qr/place-to-be.svg" data-qr-title="The Place To Be" data-qr-url="https://demo-sites-phi-steel.vercel.app/place-to-be/" aria-label="Enlarge QR code for The Place To Be demo">
+              <img src="qr/place-to-be.svg" alt="QR code linking to The Place To Be demo" width="88" height="88" loading="lazy"><span>Tap to enlarge</span>
+            </button>
+            <div class="btns">
+              <a class="btn primary" href="place-to-be/">Open demo →</a>
+              <a class="btn" href="place-to-be/?owner=1">Owner view</a>
+              <button class="btn" type="button" data-copy="https://demo-sites-phi-steel.vercel.app/place-to-be/">Copy link</button>
+              <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=The+Place+To+Be+2510B+Main+St+Santa+Monica+CA+90405" target="_blank" rel="noopener">Directions ↗</a>
+            </div>
+          </div>
+        </article>
       </li>
 
       <li class="reveal">
-        <a class="card" href="bombshell-salon/">
-          <div class="card-top"><span class="time">11:15 AM</span><span class="area">Main St · Santa Monica</span><span class="arrow" aria-hidden="true">→</span></div>
+        <article class="card">
+          <div class="card-top"><span class="time">11:15 AM</span><span class="area">Main St · Santa Monica</span></div>
           <h3>Bombshell Salon</h3>
-          <p class="fix"><span class="bad">Call-to-book only</span><span class="go">→</span><span class="good">consult intake</span> with hair history before they sit down.</p>
-          <span class="ask">Ask for Eric</span>
-        </a>
+          <p class="fix"><span class="bad">Call-only booking</span><span class="go">→</span><span class="good">consult intake</span> with hair history before they sit down.</p>
+          <div class="meta"><span class="ask">Ask for Eric</span><address>2431 Main St, Santa Monica, CA 90405</address></div>
+          <div class="actions">
+            <button class="qr-btn" type="button" data-qr="qr/bombshell-salon.svg" data-qr-title="Bombshell Salon" data-qr-url="https://demo-sites-phi-steel.vercel.app/bombshell-salon/" aria-label="Enlarge QR code for Bombshell Salon demo">
+              <img src="qr/bombshell-salon.svg" alt="QR code linking to the Bombshell Salon demo" width="88" height="88" loading="lazy"><span>Tap to enlarge</span>
+            </button>
+            <div class="btns">
+              <a class="btn primary" href="bombshell-salon/">Open demo →</a>
+              <a class="btn" href="bombshell-salon/?owner=1">Owner view</a>
+              <button class="btn" type="button" data-copy="https://demo-sites-phi-steel.vercel.app/bombshell-salon/">Copy link</button>
+              <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Bombshell+Salon+2431+Main+St+Santa+Monica+CA+90405" target="_blank" rel="noopener">Directions ↗</a>
+            </div>
+          </div>
+        </article>
       </li>
 
       <li class="reveal">
-        <a class="card" href="gv-tailoring/">
-          <div class="card-top"><span class="time">11:45 AM</span><span class="area">Pier Ave · Ocean Park</span><span class="arrow" aria-hidden="true">→</span></div>
+        <article class="card">
+          <div class="card-top"><span class="time">11:45 AM</span><span class="area">Pier Ave · Ocean Park</span></div>
           <h3>G&amp;V Tailoring</h3>
-          <p class="fix"><span class="bad">“Text us” intake</span><span class="go">→</span><span class="good">photo quote</span> — garment photo + deadline, photo quote in one reply.</p>
-          <span class="ask">Ask for Varsik</span>
-        </a>
+          <p class="fix"><span class="bad">&ldquo;Text us&rdquo; intake</span><span class="go">→</span><span class="good">photo quote</span> — garment photo + deadline in one go.</p>
+          <div class="meta"><span class="ask">Ask for Varsik</span><address>210 Pier Ave, Santa Monica, CA 90405</address></div>
+          <div class="actions">
+            <button class="qr-btn" type="button" data-qr="qr/gv-tailoring.svg" data-qr-title="G&amp;V Tailoring" data-qr-url="https://demo-sites-phi-steel.vercel.app/gv-tailoring/" aria-label="Enlarge QR code for G and V Tailoring demo">
+              <img src="qr/gv-tailoring.svg" alt="QR code linking to the G&amp;V Tailoring demo" width="88" height="88" loading="lazy"><span>Tap to enlarge</span>
+            </button>
+            <div class="btns">
+              <a class="btn primary" href="gv-tailoring/">Open demo →</a>
+              <a class="btn" href="gv-tailoring/?owner=1">Owner view</a>
+              <button class="btn" type="button" data-copy="https://demo-sites-phi-steel.vercel.app/gv-tailoring/">Copy link</button>
+              <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=G%26V+Tailoring+210+Pier+Ave+Santa+Monica+CA+90405" target="_blank" rel="noopener">Directions ↗</a>
+            </div>
+          </div>
+        </article>
       </li>
 
       <li class="reveal">
-        <a class="card" href="merrihews/">
-          <div class="card-top"><span class="time">12:20 PM</span><span class="area">Ocean Park · Santa Monica</span><span class="arrow" aria-hidden="true">→</span></div>
+        <article class="card">
+          <div class="card-top"><span class="time">12:20 PM</span><span class="area">Ocean Park · Santa Monica</span></div>
           <h3>Merrihew&rsquo;s Sunset Gardens</h3>
-          <p class="fix"><span class="bad">Phone-number website</span><span class="go">→</span><span class="good">plant hold &amp; delivery</span> requests, sorted before the call.</p>
-        </a>
+          <p class="fix"><span class="bad">Phone-number website</span><span class="go">→</span><span class="good">plant hold &amp; gift</span> requests, sorted before the call.</p>
+          <div class="meta"><span class="ask">Ask for Frank</span><address>1526 Ocean Park Blvd, Santa Monica, CA 90405</address></div>
+          <div class="actions">
+            <button class="qr-btn" type="button" data-qr="qr/merrihews.svg" data-qr-title="Merrihew&rsquo;s Sunset Gardens" data-qr-url="https://demo-sites-phi-steel.vercel.app/merrihews/" aria-label="Enlarge QR code for Merrihew's Sunset Gardens demo">
+              <img src="qr/merrihews.svg" alt="QR code linking to the Merrihew&rsquo;s Sunset Gardens demo" width="88" height="88" loading="lazy"><span>Tap to enlarge</span>
+            </button>
+            <div class="btns">
+              <a class="btn primary" href="merrihews/">Open demo →</a>
+              <a class="btn" href="merrihews/?owner=1">Owner view</a>
+              <button class="btn" type="button" data-copy="https://demo-sites-phi-steel.vercel.app/merrihews/">Copy link</button>
+              <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Merrihew%27s+Sunset+Gardens+1526+Ocean+Park+Blvd+Santa+Monica+CA+90405" target="_blank" rel="noopener">Directions ↗</a>
+            </div>
+          </div>
+        </article>
       </li>
 
       <li class="finish reveal">
-        <div class="card-static">
+        <article class="card card-static">
           <div class="card-top"><span class="time beach">1:30 PM</span><span class="area">Finish</span></div>
           <h3>Santa Monica beach</h3>
           <p class="fix">Meet a friend. Route done — whatever landed, landed.</p>
-        </div>
-      </li>
-    </ol>
-  </section>
-
-  <section aria-labelledby="venice">
-    <div class="sec-head">
-      <h2 id="venice">Venice drive-bys</h2>
-      <span class="count">If time · on the way up</span>
-    </div>
-    <p class="note">Optional stops between the airport and Santa Monica — only if the morning runs ahead.</p>
-
-    <ol class="route">
-      <li class="reveal">
-        <a class="card" href="boulevard-coffee/">
-          <div class="card-top"><span class="time drive">Drive-by</span><span class="area">Abbot Kinney · Venice</span><span class="arrow" aria-hidden="true">→</span></div>
-          <h3>Boulevard Coffee</h3>
-          <p class="fix"><span class="bad">Site is two screenshots</span><span class="go">→</span><span class="good">real menu + order-ahead</span> and catering.</p>
-          <span class="ask">Ask for Billy</span>
-        </a>
-      </li>
-
-      <li class="reveal">
-        <a class="card" href="william-leaf/">
-          <div class="card-top"><span class="time drive">Drive-by</span><span class="area">Abbot Kinney · Venice</span><span class="arrow" aria-hidden="true">→</span></div>
-          <h3>William Leaf Automotive</h3>
-          <p class="fix"><span class="bad">“Coming Soon” site</span><span class="go">→</span><span class="good">callback intake</span> — car, problem, best time to reach them.</p>
-          <span class="ask">Ask for Alex</span>
-        </a>
-      </li>
-
-      <li class="reveal">
-        <a class="card" href="groomickey/">
-          <div class="card-top"><span class="time drive">Drive-by</span><span class="area">Lincoln Blvd · Venice</span><span class="arrow" aria-hidden="true">→</span></div>
-          <h3>Groomickey</h3>
-          <p class="fix"><span class="bad">Domain parked for sale</span><span class="go">→</span><span class="good">booking-request intake</span> for premium grooming.</p>
-        </a>
+          <div class="btns" style="margin-top:16px">
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Santa+Monica+Beach+Santa+Monica+CA" target="_blank" rel="noopener">Directions ↗</a>
+          </div>
+        </article>
       </li>
     </ol>
   </section>
 
   <footer>
     <p class="sig">Demo concepts by Paul — Thursday route</p>
-    <p>Concept pages only — demo forms, nothing is sent to the businesses. Facts come from public listings; confirm with each owner before anything goes live. Hero photo: Santa Monica Pier by Rob Bye via <a href="https://unsplash.com/photos/EILw-nEK46k">Unsplash</a>.</p>
+    <p>Concept pages only — demo forms, nothing is sent to the businesses. Facts and addresses come from public listings; confirm with each owner before anything goes live. Hero photo: Santa Monica Pier by Rob Bye via <a href="https://unsplash.com/photos/EILw-nEK46k">Unsplash</a>.</p>
   </footer>
 
 </div>
 
+<dialog id="qrDialog" aria-labelledby="dlgTitle">
+  <div class="dlg-in">
+    <h3 id="dlgTitle">QR code</h3>
+    <p class="dlg-sub" id="dlgUrl"></p>
+    <div class="dlg-qr"><img id="dlgImg" src="qr/index.svg" alt="Enlarged QR code"></div>
+    <button class="btn primary" type="button" id="dlgClose">Done</button>
+  </div>
+</dialog>
+
+<p id="copyStatus" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+
 <script>
   document.documentElement.classList.add('js');
   (function () {
+    /* scroll reveal */
     var items = document.querySelectorAll('.reveal');
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced || !('IntersectionObserver' in window)) {
       items.forEach(function (el) { el.classList.add('in'); });
-      return;
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
+      items.forEach(function (el) { io.observe(el); });
     }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in');
-          io.unobserve(entry.target);
+
+    /* copy link with feedback + fallback */
+    var status = document.getElementById('copyStatus');
+    function feedback(btn, ok) {
+      var original = btn.getAttribute('data-label') || btn.textContent;
+      btn.setAttribute('data-label', original);
+      btn.textContent = ok ? 'Copied ✓' : 'Copy failed';
+      btn.classList.toggle('copied', ok);
+      status.textContent = ok ? 'Link copied: ' + btn.getAttribute('data-copy') : 'Copy failed — long-press the demo link instead.';
+      setTimeout(function () { btn.textContent = original; btn.classList.remove('copied'); }, 1800);
+    }
+    function fallbackCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    document.querySelectorAll('[data-copy]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var text = btn.getAttribute('data-copy');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            function () { feedback(btn, true); },
+            function () { feedback(btn, fallbackCopy(text)); }
+          );
+        } else {
+          feedback(btn, fallbackCopy(text));
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-    items.forEach(function (el) { io.observe(el); });
+    });
+
+    /* QR lightbox */
+    var dlg = document.getElementById('qrDialog');
+    var dlgImg = document.getElementById('dlgImg');
+    var dlgTitle = document.getElementById('dlgTitle');
+    var dlgUrl = document.getElementById('dlgUrl');
+    document.querySelectorAll('[data-qr]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var src = btn.getAttribute('data-qr');
+        if (dlg && typeof dlg.showModal === 'function') {
+          dlgImg.src = src;
+          dlgImg.alt = 'QR code linking to ' + btn.getAttribute('data-qr-url');
+          dlgTitle.textContent = btn.getAttribute('data-qr-title');
+          dlgUrl.textContent = btn.getAttribute('data-qr-url');
+          dlg.showModal();
+        } else {
+          window.open(src, '_blank', 'noopener');
+        }
+      });
+    });
+    if (dlg) {
+      document.getElementById('dlgClose').addEventListener('click', function () { dlg.close(); });
+      dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    }
   })();
 </script>
 </body>

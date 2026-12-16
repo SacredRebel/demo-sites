@@ -252,8 +252,51 @@ h1 em{background:linear-gradient(transparent 62%,rgba(243,181,126,.75) 62%);padd
 .price-card.featured:hover{transform:translateY(-7px) scale(1.02)}
 @media(max-width:720px){.price-card.featured{transform:none}.hero-art::before{left:2px}}
 @media(prefers-reduced-motion:reduce){.hero-art::before{animation:none}.btn-primary::after{display:none}}
+
+/* V4 owner/utilities/pet-card/motion */
+#scroll-progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--apricot),var(--coral));z-index:200;transition:width .08s linear}
+.utility-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.status-pill{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 14px;font-weight:800;color:var(--teal);font-size:.9rem}
+.status-dot{width:10px;height:10px;border-radius:50%;background:#c98a2d;box-shadow:0 0 0 4px rgba(201,138,45,.16)}
+.status-pill.open .status-dot{background:#1d8a4e;box-shadow:0 0 0 4px rgba(29,138,78,.16);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{transform:scale(1.25)}}
+.util-btn{font:inherit;font-weight:800;border:1.5px solid #b9cdc4;background:#fff;color:var(--teal);border-radius:999px;padding:10px 15px;cursor:pointer;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;transition:transform .2s,background .2s}
+.util-btn:hover{transform:translateY(-2px);background:var(--teal-soft)} .util-btn:active,.btn:active{transform:scale(.97)}
+.btn{position:relative;overflow:hidden}.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-130%);transition:transform .55s ease;pointer-events:none}
+.btn:hover::after{transform:translateX(130%)}
+.arch img{transition:transform .8s cubic-bezier(.2,.7,.2,1)} .arch:hover img{transform:scale(1.06)}
+:focus-visible{outline:3px solid var(--coral-d)!important;outline-offset:3px!important}
+body:not(.loaded) .hero .reveal{opacity:0;transform:translateY(18px)}
+body.loaded .hero .reveal{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.pet-preview{margin:0 0 20px}
+.pet-preview-label{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--coral-d);margin:0 0 9px}
+.pet-card{position:relative;overflow:hidden;border-radius:26px;padding:22px;background:linear-gradient(135deg,#fff3dc,#fde8d2 45%,#dcebe4);border:1.5px dashed #d8a86f;color:var(--teal);box-shadow:0 16px 36px rgba(13,59,55,.12);transition:transform .3s}
+.pet-card:hover{transform:rotate(-.5deg) translateY(-3px)}
+.pet-card::after{content:"🐾";position:absolute;right:14px;top:8px;font-size:3.2rem;opacity:.16;transform:rotate(18deg)}
+.pet-card .pc-kicker{font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--coral-d)}
+.pet-card .pc-name{font-family:Fraunces,Georgia,serif;font-size:2.2rem;font-weight:700;line-height:1;margin:6px 0 4px}
+.pet-card .pc-sub{font-weight:700;color:var(--muted)}
+.pet-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative;z-index:1}
+.pet-tag{background:rgba(255,255,255,.82);border:1px solid #e3d5bd;border-radius:999px;padding:7px 11px;font-size:.85rem;font-weight:800;color:var(--teal)}
+.pet-tag.hot{background:var(--teal);color:#fff7e8;border-color:var(--teal)}
+.pet-card .pc-foot{margin-top:16px;padding-top:12px;border-top:1px dashed #d8a86f;font-size:.86rem;font-weight:700;color:var(--muted)}
+.success .pet-card{margin:20px 0;text-align:left}
+.success-actions{display:grid;gap:10px;margin-top:14px}
+.owner-link{display:inline-flex;margin-top:18px;background:rgba(255,250,240,.1);color:#fff7e8;border:1.5px solid rgba(243,181,126,.55);border-radius:999px;padding:11px 17px;font:inherit;font-weight:800;cursor:pointer;text-decoration:none}
+.owner-link:hover{background:rgba(255,250,240,.18)}
+.owner-overlay{position:fixed;inset:0;z-index:300;background:rgba(8,35,32,.72);backdrop-filter:blur(8px);display:none;align-items:flex-end;justify-content:center;padding:14px}
+.owner-overlay.open{display:flex}
+.owner-sheet{background:var(--ivory);color:var(--ink);width:min(760px,100%);max-height:92vh;overflow:auto;border-radius:30px;padding:30px 26px;box-shadow:var(--shadow);animation:rise .35s ease both}
+.owner-sheet h2{font-size:clamp(1.9rem,6vw,2.8rem)}
+.owner-sheet h3{font-size:1.25rem;margin:24px 0 8px}
+.owner-sheet p,.owner-sheet li{color:var(--muted)} .owner-sheet ul{padding-left:20px;display:grid;gap:8px}
+.owner-close{float:right;border:0;background:var(--teal);color:#fff;width:44px;height:44px;border-radius:50%;font-size:1.2rem;cursor:pointer}
+.owner-math{background:#fff;border:1.5px dashed #d8b98a;border-radius:20px;padding:18px}
+.owner-close-line{font-family:Fraunces,Georgia,serif;font-size:1.5rem;color:var(--teal);font-weight:600;margin-top:24px}
+@media(prefers-reduced-motion:reduce){#scroll-progress{transition:none}.status-pill.open .status-dot{animation:none}.pet-card:hover,.util-btn:hover{transform:none}.btn::after{display:none}body:not(.loaded) .hero .reveal{opacity:1;transform:none}.owner-sheet{animation:none}}
 </style></head>
 <body>
+<div id="scroll-progress" aria-hidden="true"></div>
 <a href="#booking" style="position:absolute;left:16px;top:-60px;background:var(--teal);color:#fff;padding:10px 16px;border-radius:999px;z-index:99;font-weight:700" onfocus="this.style.top='14px'" onblur="this.style.top='-60px'">Skip to booking request</a>
 <div class="demo-bar"><strong>Demo concept by Paul</strong> — a design preview for Groomickey. Not the salon’s live website, and no request is sent from this page.</div>
 
@@ -278,6 +321,12 @@ h1 em{background:linear-gradient(transparent 62%,rgba(243,181,126,.75) 62%);padd
 </div>
 <p class="micro-yes reveal d2"><span>About 60 seconds</span><span>No payment now</span><span>Salon confirms price first</span></p>
 <p class="capacity reveal d2"><strong>Honest capacity:</strong> one dog at a time means Thursday (10am–7:30pm) holds only a handful of grooms. When those slots are gone, the next opening is the next opening — requesting early is how regulars keep their rhythm.</p>
+<div class="utility-row reveal d2" aria-label="Quick utilities">
+<span class="status-pill" id="thu-status" role="status"><span class="status-dot" aria-hidden="true"></span><span id="thu-status-text">Thu 10am–7:30pm</span></span>
+<a class="util-btn" href="https://www.google.com/maps/dir/?api=1&destination=Groomickey+Salon+and+Store+1619+Lincoln+Blvd+Venice+CA+90291" rel="noopener">📍 Directions</a>
+<a class="util-btn" href="tel:+14243539841">☎ Tap to call</a>
+<button class="util-btn" type="button" id="share-btn">↗ Share</button>
+</div>
 <div class="trust reveal d2">
 <span><span class="stars" aria-hidden="true">★★★★★</span> <strong style="color:var(--ink)">4.8</strong> from 61 Google reviews</span>
 <span>✓ No kennels or cages</span>
@@ -469,6 +518,7 @@ h1 em{background:linear-gradient(transparent 62%,rgba(243,181,126,.75) 62%);padd
 <p class="error" id="err-phone" role="alert">Please add a valid phone number.</p></div>
 </div>
 
+<div class="pet-preview"><p class="pet-preview-label">🐾 Live preview — your pet profile card</p><div id="pet-preview-card"></div></div>
 <button class="btn btn-primary" type="submit">Send booking request <span aria-hidden="true">→</span></button>
 <p class="form-fine">Demo only — this form does not send or store anything. On the live site, requests would go straight to the salon.</p>
 </form>
@@ -484,6 +534,13 @@ h1 em{background:linear-gradient(transparent 62%,rgba(243,181,126,.75) 62%);padd
 <li><b>2</b><span>You get a reply confirming the one-dog time and final price. No payment until you say yes.</span></li>
 <li><b>3</b><span>Drop off on Lincoln Blvd, pick up a calm, clean dog — recurring visits already held if you chose them.</span></li>
 </ol>
+<div id="pet-success-card"></div>
+<div class="success-actions">
+<button class="btn btn-primary" type="button" id="copy-summary">Copy booking summary</button>
+<a class="btn" id="sms-summary" href="sms:+14243539841" style="background:rgba(255,250,240,.1);color:#fff7e8;border:1.5px solid rgba(255,247,232,.35)">Text summary to (424) 353-9841 · demo</a>
+<button class="btn" type="button" id="share-card" style="background:rgba(255,250,240,.1);color:#fff7e8;border:1.5px solid rgba(255,247,232,.35)">Share pet card</button>
+</div>
+<p class="form-fine" style="color:#a9c4b8">Demo: copying/texting only happens if you tap — this page sends nothing on its own.</p>
 <button class="btn btn-primary" type="button" id="again">Make another request</button>
 <p class="form-fine" style="color:#a9c4b8">Need it sooner? Call <a href="tel:+14243539841" style="color:var(--apricot);font-weight:800">(424) 353-9841</a>.</p>
 </div>
@@ -531,7 +588,35 @@ h1 em{background:linear-gradient(transparent 62%,rgba(243,181,126,.75) 62%);padd
 <div><h3>Services</h3><ul><li><a href="#prices">Full groom — from $95</a></li><li><a href="#prices">Bath — from $60</a></li><li><a href="#prices">Nails — $20</a></li><li><a href="#booking">Request booking</a></li></ul></div>
 </div>
 <p class="concept-note"><strong style="color:#fff7e8">Demo concept by Paul.</strong> This is a design preview showing what a Groomickey website could look like — it is not the salon’s official site. Their current domain is parked for sale, which is why the Google “website” link dead-ends today. Prices shown are the salon’s real from-prices, photos are Unsplash placeholders, and the booking form is a non-sending demo. Confirm hours and availability by phone at (424) 353-9841.</p>
+<a class="owner-link" href="?owner=1" id="owner-open">Owner View — what this fixes →</a>
 </div></footer>
+
+
+<div class="owner-overlay" id="owner-overlay" role="dialog" aria-modal="true" aria-labelledby="owner-title" hidden>
+<div class="owner-sheet">
+<button class="owner-close" type="button" id="owner-close" aria-label="Close Owner View">×</button>
+<p class="kicker">Owner View · Groomickey</p>
+<h2 id="owner-title">Your Google link is sending ready customers to a for-sale page.</h2>
+<h3>The trouble</h3>
+<p>Right now the “website” link on Groomickey’s Google listing goes to <strong>groomickey.com parked for sale</strong> — a domain-for-sale page, not your salon. Someone who found you, liked the 4.8★ reviews, and tapped to book hits a dead end instead of your prices and a booking form.</p>
+<h3>The fix on this page</h3>
+<ul>
+<li><strong>Booking in about a minute</strong> — real from-prices up front: bath from $60, full groom from $95, nails $20.</li>
+<li><strong>Breed / weight / temperament screening</strong> before you reply, so nervous, senior or matted-coat dogs arrive with a plan — fitting your one-dog-at-a-time, no-cages model.</li>
+<li><strong>Recurring slots</strong> (weekly / every 2 weeks / monthly) so regulars hold their rhythm instead of re-booking from scratch.</li>
+</ul>
+<h3>Launch list</h3>
+<ul>
+<li>Get <strong>your own domain back</strong> (groomickey.com) and point it here — or launch on a domain you control.</li>
+<li>Point the <strong>form to you</strong> — requests land where you actually check (your email/text), nothing sits in a demo.</li>
+<li>Update the <strong>Google profile website link</strong> to the live page so the tap that dead-ends today lands on booking.</li>
+<li>Turn <strong>SEO on</strong> for launch — this demo is intentionally noindex; the live version gets indexing, your real photos, and the local schema already built in.</li>
+</ul>
+<h3>Example math <span style="font-family:Inter,sans-serif;font-size:.85rem;color:var(--coral-d)">(example only — not a promise)</span></h3>
+<div class="owner-math"><p style="margin:0">Illustration using your real from-prices: if recurring regulars filled just <strong>2 quiet-day full grooms</strong> that would otherwise sit empty, that’s <strong>2 × from $95 = from $190</strong> for that day. Six regulars on an every-2-weeks rhythm is <strong>6 × from $95 = from $570 per cycle</strong> at the from-price. Actual totals depend on dog size, coat and what you confirm — the point is steadier, pre-screened regulars filling quiet days, not a revenue guarantee.</p></div>
+<p class="owner-close-line">Want me to turn this on for Groomickey — your domain, your inbox, your Google link fixed?</p>
+<div class="hero-actions"><a class="btn btn-primary" href="#booking" id="owner-try">Try the booking form</a><a class="btn btn-ghost" href="tel:+14243539841">☎ (424) 353-9841</a></div>
+</div></div>
 
 <nav class="sticky-cta" id="sticky-cta" aria-label="Quick actions">
 <a class="btn btn-primary" href="#booking">🐾 Request booking</a>
@@ -734,6 +819,89 @@ document.getElementById("again").addEventListener("click", function(){
   form.style.display = "";
   document.getElementById("pet").focus();
 });
+})();
+</script>
+
+<script>
+(function(){
+"use strict";
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+requestAnimationFrame(function(){document.body.classList.add("loaded");});
+/* scroll progress */
+var bar=document.getElementById("scroll-progress");
+function prog(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;bar.style.width=(max>0?(h.scrollTop/max)*100:0)+"%";}
+addEventListener("scroll",prog,{passive:true});prog();
+/* Thu status (only Thu hours are verified) */
+(function(){
+ var el=document.getElementById("thu-status"),txt=document.getElementById("thu-status-text");
+ try{
+  var parts=new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",weekday:"short",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date());
+  var o={};parts.forEach(function(x){o[x.type]=x.value;});
+  var mins=(parseInt(o.hour,10)%24)*60+parseInt(o.minute,10);
+  if(o.weekday==="Thu"){
+    if(mins>=600&&mins<1170){el.classList.add("open");txt.textContent="Open now Thu · until 7:30pm";}
+    else if(mins<600){txt.textContent="Thu · opens 10am today";}
+    else{txt.textContent="Thu hours ended 7:30pm · call for next opening";}
+  }else{txt.textContent="Thu 10am–7:30pm · call for today’s hours";}
+ }catch(e){txt.textContent="Thu 10am–7:30pm";}
+})();
+/* share fallback */
+function shareText(title,text,btn){
+ if(navigator.share){navigator.share({title:title,text:text,url:location.href}).catch(function(){});return;}
+ var done=function(btn){if(btn){var old=btn.textContent;btn.textContent="✓ Link copied";setTimeout(function(){btn.textContent=old;},2200);}};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text+" "+location.href).then(function(){done(btn||shareBtn);}).catch(function(){prompt("Copy this link:",location.href);});}
+ else{prompt("Copy this link:",location.href);}
+}
+var shareBtn=document.getElementById("share-btn");
+if(shareBtn)shareBtn.addEventListener("click",function(){shareText("Groomickey — Venice dog grooming","Groomickey in Venice: one dog at a time, no cages. Full groom from $95, bath from $60, nails $20.");});
+/* pet card */
+function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function val(id){var e=document.getElementById(id);return e?e.value.trim():"";}
+function chipVal(id){var c=document.querySelector("#"+id+" .chip[aria-pressed='true']");return c?c.getAttribute("data-value"):"";}
+function tempTags(){return Array.prototype.slice.call(document.querySelectorAll("#temp-chips .chip[aria-pressed='true']")).map(function(c){return c.textContent.trim();});}
+function petData(){
+ var rec=document.getElementById("recurring");
+ return{name:val("pet")||"Your dog",breed:val("breed")||"Breed to come",weight:val("weight")?val("weight")+" lbs":"Weight to come",service:chipVal("service-chips")||"Service to pick",day:val("day"),temps:tempTags(),notes:val("notes"),recurring:rec&&rec.checked?(chipVal("freq-chips")||"Every 2 weeks"):""};
+}
+function cardHTML(d){
+ var tags=['<span class="pet-tag hot">'+esc(d.service)+'</span>','<span class="pet-tag">'+esc(d.weight)+'</span>'];
+ d.temps.forEach(function(t){tags.push('<span class="pet-tag">'+esc(t)+'</span>');});
+ if(d.recurring)tags.push('<span class="pet-tag">↻ Recurring · '+esc(d.recurring)+'</span>');
+ if(d.day)tags.push('<span class="pet-tag">◷ '+esc(d.day)+'</span>');
+ return '<div class="pet-card"><div class="pc-kicker">Groomickey pet profile · Venice</div><div class="pc-name">'+esc(d.name)+' 🐾</div><div class="pc-sub">'+esc(d.breed)+' · one dog at a time, no cages</div><div class="pet-tags">'+tags.join("")+'</div><div class="pc-foot">1619 Lincoln Blvd, Venice · Thu 10am–7:30pm · (424) 353-9841</div></div>';
+}
+function summaryText(){
+ var d=petData();
+ return "Groomickey booking request (demo)\nOwner: "+(val("owner")||"-")+"\nPhone: "+(val("phone")||"-")+"\nPet: "+d.name+" · "+d.breed+" · "+d.weight+"\nService: "+d.service+"\nPreferred day: "+(d.day||"-")+"\nRecurring: "+(d.recurring?("Yes — "+d.recurring):"One-time")+(d.notes?"\nTemperament/notes: "+d.notes:"");
+}
+function renderPet(){
+ var d=petData(),html=cardHTML(d);
+ var prev=document.getElementById("pet-preview-card");if(prev)prev.innerHTML=html;
+ var succ=document.getElementById("pet-success-card");if(succ)succ.innerHTML=html;
+ var sms=document.getElementById("sms-summary");if(sms)sms.href="sms:+14243539841?&body="+encodeURIComponent(summaryText());
+}
+var form=document.getElementById("booking-form");
+if(form){form.addEventListener("input",renderPet);form.addEventListener("change",renderPet);form.addEventListener("click",function(){setTimeout(renderPet,0);});form.addEventListener("submit",function(){setTimeout(renderPet,0);});}
+renderPet();
+var copyBtn=document.getElementById("copy-summary");
+if(copyBtn)copyBtn.addEventListener("click",function(){
+ var t=summaryText();
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){copyBtn.textContent="✓ Summary copied";setTimeout(function(){copyBtn.textContent="Copy booking summary";},2200);});}
+ else{prompt("Copy your booking summary:",t);}
+});
+var shareCard=document.getElementById("share-card");
+if(shareCard)shareCard.addEventListener("click",function(){var d=petData();shareText(d.name+"’s Groomickey pet profile",d.name+" · "+d.breed+" · "+d.service+" at Groomickey, Venice — one dog at a time, no cages.",shareCard);});
+/* owner overlay */
+var overlay=document.getElementById("owner-overlay"),lastFocus=null;
+function openOwner(){lastFocus=document.activeElement;overlay.hidden=false;overlay.classList.add("open");document.body.style.overflow="hidden";document.getElementById("owner-close").focus();}
+function closeOwner(){overlay.classList.remove("open");overlay.hidden=true;document.body.style.overflow="";if(lastFocus)lastFocus.focus();}
+var openBtn=document.getElementById("owner-open");
+if(openBtn)openBtn.addEventListener("click",function(e){e.preventDefault();openOwner();});
+document.getElementById("owner-close").addEventListener("click",closeOwner);
+document.getElementById("owner-try").addEventListener("click",closeOwner);
+overlay.addEventListener("click",function(e){if(e.target===overlay)closeOwner();});
+addEventListener("keydown",function(e){if(e.key==="Escape"&&overlay.classList.contains("open"))closeOwner();});
+if(new URLSearchParams(location.search).get("owner")==="1")openOwner();
 })();
 </script>
 </body></html>

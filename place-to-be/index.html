@@ -375,11 +375,86 @@ section{position:relative}
 .sticky{box-shadow:0 22px 50px rgba(60,32,10,.38),inset 0 1px 0 #fff}
 @media(max-width:699px){.photo-strip figure:nth-child(2){transform:none}}
 @media(prefers-reduced-motion:reduce){.marquee{transform:none}.hero h1 em{transform:none}}
+
+/* ===== V4: owner view, live utility, box builder, motion ===== */
+#scroll-progress{position:fixed;top:0;left:0;height:4px;width:0;z-index:120;background:linear-gradient(90deg,var(--caramel),var(--butter));box-shadow:0 1px 8px rgba(66,36,10,.35);pointer-events:none}
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .65s var(--ease)}
+.btn:active{transform:translateY(1px) scale(.97)}
+.share-btn{min-height:46px;padding:.55rem 1.05rem;font-size:.92rem}
+.share-feedback{font-size:.88rem;font-weight:700;color:var(--butter2);min-height:1.2em}
+.visit-card .share-feedback{color:var(--ok)}
+.thu-status{display:inline-flex;align-items:center;gap:.45rem;font-weight:700}
+.thu-status::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--butter);flex:none;box-shadow:0 0 0 3px rgba(238,189,90,.25)}
+.thu-status.is-open::before{background:#7fb069}
+.thu-status.is-closed::before{background:#d98a7a}
+.box-builder{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem .9rem;background:var(--ink);color:var(--cream);border-radius:19px;padding:.95rem 1.05rem;margin:0 0 1.1rem}
+.box-builder strong{font-family:"Cormorant Garamond",serif;font-size:1.45rem;color:#fff;line-height:1}
+.box-builder .box-count-num{color:var(--butter);display:inline-block}
+.box-builder .box-count-num.pop{animation:pop .35s var(--ease)}
+.box-builder small{color:#e4d2b4;font-weight:600}
+.slot-chips{display:flex;flex-wrap:wrap;gap:.4rem;width:100%}
+.slot-chips .chip{min-height:44px;padding:.42rem .8rem;font-size:.86rem;background:transparent;color:var(--cream);border-color:rgba(247,220,157,.6)}
+.slot-chips .chip:hover{background:rgba(238,189,90,.25);color:#fff}
+.slot-chips .chip[aria-pressed="true"]{background:var(--butter);color:var(--ink);border-color:var(--butter)}
+.summary.pop-card{animation:cardpop .45s var(--ease)}
+@keyframes cardpop{35%{transform:scale(1.018);box-shadow:0 18px 44px rgba(66,36,10,.28)}}
+.summary-count-pop{display:inline-block}
+.summary-count-pop.pop{animation:pop .35s var(--ease)}
+/* owner overlay */
+.owner-backdrop{position:fixed;inset:0;z-index:110;background:rgba(24,12,5,.72);backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center;padding:0}
+.owner-backdrop.open{display:flex;animation:ownerfade .3s var(--ease)}
+@keyframes ownerfade{from{opacity:0}}
+.owner-panel{background:var(--paper);color:var(--ink);width:min(760px,100%);max-height:92svh;overflow:auto;border-radius:30px 30px 0 0;border:1.5px solid var(--ink);box-shadow:var(--shadow);padding:1.7rem 1.45rem 2rem;animation:ownerup .45s var(--ease)}
+@keyframes ownerup{from{opacity:0;transform:translateY(36px)}}
+.owner-panel h2{font-size:clamp(2.2rem,8vw,3.4rem);max-width:14ch}
+.owner-panel h2 em{font-style:italic;font-weight:500;color:var(--caramel)}
+.owner-panel h3{font-size:1.55rem;margin:1.5rem 0 .55rem}
+.owner-panel p,.owner-panel li{color:var(--muted)}
+.owner-panel ul{margin:.3rem 0 0;padding-left:1.25rem;display:grid;gap:.4rem}
+.owner-panel li strong{color:var(--ink)}
+.owner-top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+.owner-close{flex:none;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);background:var(--butter);color:var(--ink);font-size:1.35rem;line-height:1;cursor:pointer;transition:transform .2s var(--ease)}
+.owner-close:hover{transform:rotate(90deg) scale(1.05)}
+.owner-close:active{transform:scale(.94)}
+.owner-example{background:var(--butter2);border:1px dashed var(--caramel);border-radius:19px;padding:1.05rem 1.2rem;margin-top:1.4rem}
+.owner-example .ex-label{font-size:.68rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--caramel)}
+.owner-example p{margin:.45rem 0 0;color:var(--ink2)}
+.owner-close-line{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(1.7rem,6vw,2.4rem);line-height:1.1;color:var(--ink)!important;margin:1.6rem 0 0}
+body.owner-open{overflow:hidden}
+@media(min-width:700px){.owner-backdrop{align-items:center;padding:1.5rem}.owner-panel{border-radius:30px;padding:2.4rem 2.6rem}}
+/* load choreography */
+.ribbon{animation:dropin .7s var(--ease) both}
+@keyframes dropin{from{transform:translateY(-100%);opacity:0}}
+header.site{animation:fadein 1s var(--ease) .25s both}
+@keyframes fadein{from{opacity:0;transform:translateY(-14px)}}
+.hero-media{animation:herofade 1.4s var(--ease) both}
+@keyframes herofade{from{opacity:0;transform:scale(1.04)}}
+.hero-proof li{opacity:0;animation:rise .7s var(--ease) forwards}
+.hero-proof li:nth-child(1){animation-delay:.72s}.hero-proof li:nth-child(2){animation-delay:.84s}
+.hero-proof li:nth-child(3){animation-delay:.96s}.hero-proof li:nth-child(4){animation-delay:1.08s}
+.reveal{transition-duration:.85s;will-change:opacity,transform}
+.reveal.in{will-change:auto}
+@media(hover:hover) and (pointer:fine){
+  .btn:hover::after{transform:translateX(120%)}
+  .menu-photo:hover img,.visit-photo:hover img{transform:scale(1.07)}
+  .photo-strip figure:hover img{transform:scale(1.08)}
+  .final:hover img{transform:scale(1.03)}
+}
+.final img{transition:transform 1.4s var(--ease)}
+:focus-visible{outline:3px solid var(--butter);outline-offset:3px;box-shadow:0 0 0 6px rgba(34,20,12,.9)}
+@media(prefers-reduced-motion:reduce){
+  #scroll-progress{display:none}
+  .ribbon,header.site,.hero-media,.hero-proof li,.owner-backdrop.open,.owner-panel,.summary.pop-card{animation:none!important;opacity:1!important;transform:none!important}
+  .btn::after{display:none}
+  .menu-photo:hover img,.visit-photo:hover img,.photo-strip figure:hover img,.final:hover img{transform:none}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Bakery", "name": "The Place To Be", "description": "Family French bakery in Santa Monica since 2018. Butter croissant, almond croissant, pain au chocolat, ham and cheese croissant, quiche and sandwich parisien, baked with low-gluten (not gluten-free) flour.", "url": "https://demo-sites-phi-steel.vercel.app/place-to-be/", "image": "https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=1200&q=80&auto=format&fit=crop", "telephone": "+1-310-399-0743", "servesCuisine": "French", "foundingDate": "2018", "address": {"@type": "PostalAddress", "streetAddress": "2510B Main St", "addressLocality": "Santa Monica", "addressRegion": "CA", "postalCode": "90405", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 34.00302, "longitude": -118.48492}, "sameAs": ["https://www.instagram.com/theplacetobesm"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this preorder live yet?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet — this page is a concept demo, so the form sends nothing. Today, ordering ahead runs through DoorDash, Uber Eats, or a call to (310) 399-0743. The idea here is ordering direct: bakery price, your box set aside, pickup on Main Street."}}, {"@type": "Question", "name": "Why not just use a delivery app?", "acceptedAnswer": {"@type": "Answer", "text": "You can — but apps add markup and fees, and the pastry travels. Preordering direct means the bakery’s price at the counter, a box with your name on it, and a croissant that’s still warm."}}, {"@type": "Question", "name": "What about the low-gluten flour?", "acceptedAnswer": {"@type": "Answer", "text": "The bakery bakes with low-gluten flour. For a specific item or an allergy, add a note to your preorder or ask Matthieu when you call."}}, {"@type": "Question", "name": "Can I order for an office or brunch?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — switch the form to “Catering,” add a headcount and date, and note the occasion. Butter and almond croissants with a quiche travel very well."}}, {"@type": "Question", "name": "When are you closed?", "acceptedAnswer": {"@type": "Answer", "text": "Mondays. Thursday hours are 7:30am–3pm — and the good stuff goes early, which is rather the point of reserving."}}]}</script>
 </head>
 <body>
+<div id="scroll-progress" aria-hidden="true"></div>
 <div class="ribbon">Concept demo — <strong>preorders here are not sent.</strong> Call the bakery for a real order.</div>
 
 <header class="site">
@@ -422,7 +497,11 @@ section{position:relative}
       <p class="hero-micro rise d4">Not sure yet? <a href="#menu">See today’s case ↓</a> — takes 20 seconds.</p>
       <p class="hero-note rise d4" style="margin-top:.8rem">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-        Thu 7:30am–3pm · Closed Mondays · Low-gluten flour
+        <span class="thu-status" data-thu-status>Thu: 7:30am-3pm</span><span aria-hidden="true">·</span> Closed Mondays · Low-gluten flour
+      </p>
+      <p class="rise d4" style="margin:.9rem 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:.7rem">
+        <button class="btn btn-ghost share-btn" type="button" data-share>Share this bakery</button>
+        <span class="share-feedback" data-share-feedback aria-live="polite"></span>
       </p>
     </div>
   </div>
@@ -571,6 +650,17 @@ section{position:relative}
                 <button type="button" class="chip" data-preset="crew" aria-pressed="false">Feed the crew · mixed 8</button>
                 <button type="button" class="chip" data-preset="clear" aria-pressed="false">Start empty</button>
               </div>
+              <div class="box-builder" aria-live="polite">
+                <strong>Your box: <span class="box-count-num" id="box-count">4</span> <span id="box-count-word">items</span></strong>
+                <small id="box-slot-label">Pick a pickup slot — or tap one below.</small>
+                <div class="slot-chips" role="group" aria-label="Pickup slot">
+                  <button type="button" class="chip" data-slot="07:30" aria-pressed="false">7:30am</button>
+                  <button type="button" class="chip" data-slot="08:30" aria-pressed="false">8:30am</button>
+                  <button type="button" class="chip" data-slot="10:00" aria-pressed="false">10:00am</button>
+                  <button type="button" class="chip" data-slot="12:00" aria-pressed="false">12:00pm</button>
+                  <button type="button" class="chip" data-slot="14:00" aria-pressed="false">2:00pm</button>
+                </div>
+              </div>
               <div id="stepper-list"></div>
               <p class="error" id="items-error">Please add at least one item to your box.</p>
             </fieldset>
@@ -641,18 +731,21 @@ section{position:relative}
             <p><strong>Your next step:</strong> add a phone reminder for pickup, and bring your name — your box would be waiting behind the counter. Want a second box for someone? Start another request below.</p>
             <p><strong>Demo reminder:</strong> this request was not sent anywhere. Live, the bakery would confirm by phone — for a real order today, call <a href="tel:+13103990743">(310) 399-0743</a>.</p>
             <div class="actions">
+              <button class="btn btn-ghost" type="button" id="copy-summary-btn">Copy summary</button>
+              <a class="btn btn-butter" id="text-summary-btn" href="sms:+13103990743?&amp;body=">Text summary to bakery</a>
               <button class="btn btn-ghost" type="button" id="again-btn">Make another request</button>
-              <a class="btn btn-butter" href="tel:+13103990743">Call the bakery</a>
+              <a class="btn btn-ghost" href="tel:+13103990743">Call the bakery</a>
             </div>
+            <p style="margin-top:.9rem"><strong>Demo:</strong> “Text summary” opens your own messages app with the summary prefilled to (310) 399-0743 — you review it and send it yourself; nothing is sent automatically. <span id="copy-feedback" aria-live="polite" style="font-weight:700;color:var(--ok)"></span></p>
           </div>
         </div>
 
-        <aside class="summary reveal" aria-labelledby="summary-title" aria-live="polite">
+        <aside class="summary reveal" id="summary-card" aria-labelledby="summary-title" aria-live="polite">
           <h3 id="summary-title">Your box</h3>
           <p class="sub">Updates as you tap. The bakery confirms availability and total by phone — no app fees, ever.</p>
           <div id="summary-body"></div>
           <div class="summary-meta" id="summary-meta"></div>
-          <div class="summary-total"><span>Items reserved</span><strong id="summary-count">0</strong></div>
+          <div class="summary-total"><span>Items reserved</span><strong id="summary-count" class="summary-count-pop">0</strong></div>
         </aside>
       </div>
     </div>
@@ -675,7 +768,7 @@ section{position:relative}
           </div>
           <div class="visit-row">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            <div><strong>Thursday 7:30am–3pm</strong><span>Come early for almond croissants</span><br><span class="closed-pill">Closed Mondays</span></div>
+            <div><strong><span class="thu-status" data-thu-status>Thu: 7:30am-3pm</span></strong><span>Come early for almond croissants</span><br><span class="closed-pill">Closed Mondays</span></div>
           </div>
           <div class="visit-row">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg>
@@ -691,7 +784,10 @@ section{position:relative}
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.6rem">
             <a class="btn btn-ink" href="#preorder">Reserve pickup</a>
-            <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=The+Place+To+Be+2510B+Main+St+Santa+Monica+CA+90405" target="_blank" rel="noopener">Get directions</a>
+            <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=The+Place+To+Be%2C+2510B+Main+St%2C+Santa+Monica%2C+CA+90405" target="_blank" rel="noopener">Get directions</a>
+            <a class="btn btn-ghost" href="tel:+13103990743">Tap to call</a>
+            <button class="btn btn-ghost share-btn" type="button" data-share>Share</button>
+            <span class="share-feedback" data-share-feedback aria-live="polite"></span>
           </div>
         </div>
         <figure class="visit-photo reveal" style="margin:0">
@@ -751,7 +847,7 @@ section{position:relative}
       </div>
       <div>
         <strong style="color:#fff">Visit</strong>
-        <p style="margin:.6rem 0 0">2510B Main St<br>Santa Monica, CA 90405<br>Thu 7:30am–3pm · Closed Mondays</p>
+        <p style="margin:.6rem 0 0"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=The+Place+To+Be%2C+2510B+Main+St%2C+Santa+Monica%2C+CA+90405" target="_blank" rel="noopener">2510B Main St<br>Santa Monica, CA 90405</a><br><span data-thu-status>Thu: 7:30am-3pm</span> · Closed Mondays</p>
       </div>
       <div>
         <strong style="color:#fff">Say bonjour</strong>
@@ -762,9 +858,46 @@ section{position:relative}
       <span>Demo concept by Paul — not the bakery’s live website. Demo form sends nothing.</span>
       <span>Menu shown without prices; the bakery confirms totals by phone.</span>
       <span>Photos: Unsplash</span>
+      <span><a href="?owner=1" id="owner-link">Owner view</a></span>
     </div>
   </div>
 </footer>
+
+
+<div class="owner-backdrop" id="owner-backdrop" hidden>
+  <div class="owner-panel" id="owner-panel" role="dialog" aria-modal="true" aria-labelledby="owner-title">
+    <div class="owner-top">
+      <div><p class="eyebrow">Owner view · Matthieu</p>
+      <h2 id="owner-title">Here&rsquo;s what&rsquo;s broken, and what this <em>fixes.</em></h2></div>
+      <button class="owner-close" type="button" id="owner-close" aria-label="Close owner view">&times;</button>
+    </div>
+    <h3>The current trouble</h3>
+    <ul>
+      <li><strong>Your Google website link lands on &ldquo;domain expired.&rdquo;</strong> Someone searching for you, ready to order, hits a dead page instead of your bakery.</li>
+      <li><strong>Ordering ahead only runs through DoorDash / Uber Eats</strong> — so the apps take a cut and your customers pay markup and fees on top.</li>
+      <li><strong>The case sells out.</strong> Almond croissants go first, and there&rsquo;s no way for a regular to reserve theirs before they arrive.</li>
+    </ul>
+    <h3>What this page fixes</h3>
+    <ul>
+      <li><strong>Direct preorder / reserve:</strong> customers build a box, pick a pickup slot, and you confirm by phone — bakery price, no app in the middle.</li>
+      <li><strong>Catering requests</strong> with headcount and occasion, instead of a rushed call during the morning rush.</li>
+      <li><strong>Closed-Monday clarity</strong> up front, plus Thursday hours, tap-to-call, and directions to 2510B Main St — so nobody drives over on a Monday.</li>
+    </ul>
+    <h3>To put it live</h3>
+    <ul>
+      <li>Point <strong>your domain</strong> (theplacetobesm.com) at this page, renewed in your name.</li>
+      <li>The <strong>form sends to your phone/email</strong> — every preorder and catering request lands where you&rsquo;ll actually see it.</li>
+      <li>Your <strong>Google profile website link replaced</strong>, so search sends people here instead of the expired-domain page.</li>
+      <li><strong>SEO noindex switched off</strong> — this demo is hidden from Google on purpose; the live version wouldn&rsquo;t be.</li>
+    </ul>
+    <div class="owner-example">
+      <span class="ex-label">Example only</span>
+      <p>Example only, no promised numbers: if some orders that would have gone through an app come direct instead, the cut the app would have taken stays with the bakery — orders shifted &times; whatever cut you currently pay. Same idea with one reserved box on a day you&rsquo;re open: that box is sold before the case even opens, instead of depending on who walks in. Your real numbers would come from your real orders.</p>
+    </div>
+    <p class="owner-close-line">want me to put this live for you, or not really?</p>
+    <p style="margin-top:.8rem">— Paul</p>
+  </div>
+</div>
 
 <nav class="sticky" id="sticky" aria-label="Quick actions">
   <a class="main" href="#preorder" id="sticky-main">
@@ -797,7 +930,7 @@ section{position:relative}
     {id:"quiche",name:"Quiche",icon:"quiche",tag:"",sub:"Ask what’s baking today",desc:"A slice of the day’s quiche — equally at home at brunch, lunch, or a desk on Main Street."},
     {id:"parisien",name:"Sandwich Parisien",icon:"sandwich",tag:"Lunch",sub:"The Parisian way",desc:"The Parisian café staple, Santa Monica edition — simple, correct, made to order."}
   ];
-  var MAX = 48, qty = {};
+  var MAX = 48, qty = {}, lastSummary = "";
   ITEMS.forEach(function(it){ qty[it.id] = 0; });
   qty.butter = 2; qty.almond = 2; /* most-loved box, preselected — change anything */
 
@@ -844,6 +977,7 @@ section{position:relative}
   var stickyLabel = document.getElementById("sticky-label");
   var stickyBadge = document.getElementById("sticky-badge");
 
+  var prevTotal = null;
   function total(){ return ITEMS.reduce(function(s,it){ return s + qty[it.id]; }, 0); }
   function chosen(){ return ITEMS.filter(function(it){ return qty[it.id] > 0; }); }
   function esc(s){ return s.replace(/[<>&"]/g, ""); }
@@ -880,6 +1014,24 @@ section{position:relative}
           return '<li><span>' + it.name + '</span><span class="qty">× ' + qty[it.id] + '</span></li>';
         }).join("") + '</ul>';
     summaryCount.textContent = total();
+    var boxCount = document.getElementById("box-count");
+    if(boxCount){
+      boxCount.textContent = total();
+      document.getElementById("box-count-word").textContent = total() === 1 ? "item" : "items";
+      var tv = document.getElementById("pickup-time").value;
+      document.getElementById("box-slot-label").textContent = tv
+        ? "Pickup slot: " + fmtTime(tv) + " — tap another to change it."
+        : "Pick a pickup slot — or tap one below.";
+      document.querySelectorAll("[data-slot]").forEach(function(c){
+        c.setAttribute("aria-pressed", String(c.getAttribute("data-slot") === tv)); });
+    }
+    if(prevTotal !== null && prevTotal !== total()){
+      [summaryCount, boxCount].forEach(function(el){
+        if(!el) return; el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); });
+      var card = document.getElementById("summary-card");
+      if(card){ card.classList.remove("pop-card"); void card.offsetWidth; card.classList.add("pop-card"); }
+    }
+    prevTotal = total();
 
     var meta = ['<span><strong>' + orderType() + '</strong> · pickup at 2510B Main St</span>'];
     var dateVal = document.getElementById("pickup-date").value;
@@ -962,9 +1114,10 @@ section{position:relative}
       render();
       return;
     }
-    var timeChip = e.target.closest("[data-time]");
+    var timeChip = e.target.closest("[data-time],[data-slot]");
     if(timeChip){
-      document.getElementById("pickup-time").value = timeChip.getAttribute("data-time");
+      document.getElementById("pickup-time").value =
+        timeChip.getAttribute("data-time") || timeChip.getAttribute("data-slot");
       setError("pickup-time","time-error",false);
       render();
     }
@@ -1047,6 +1200,20 @@ section{position:relative}
       "<strong>Your box — " + total() + " item" + (total() === 1 ? "" : "s") + "</strong><ul>" + recapItems + "</ul>" + extra +
       (notes ? "<p style='margin:.6rem 0 0'>Note: " + esc(notes) + "</p>" : "");
 
+    var summaryLines = [
+      "Hi The Place To Be — " + orderType().toLowerCase() + " request (from the demo page, sending it myself):",
+      chosen().map(function(it){ return it.name + " x " + qty[it.id]; }).join(", "),
+      "Pickup: " + when + " at 2510B Main St, Santa Monica"
+    ];
+    if(orderType() === "Catering") summaryLines.push("For " + document.getElementById("headcount").value + " people" +
+      (document.getElementById("event-note").value.trim() ? " · " + document.getElementById("event-note").value.trim() : ""));
+    if(notes) summaryLines.push("Note: " + notes);
+    summaryLines.push("Name: " + document.getElementById("name").value.trim() +
+      " · Phone: " + document.getElementById("phone").value.trim());
+    lastSummary = summaryLines.join("\n");
+    document.getElementById("text-summary-btn").href =
+      "sms:+13103990743?&body=" + encodeURIComponent(lastSummary);
+    document.getElementById("copy-feedback").textContent = "";
     form.style.display = "none";
     var success = document.getElementById("success");
     success.classList.add("show");
@@ -1080,7 +1247,12 @@ section{position:relative}
   /* sticky CTA morph: compact after hero, hidden while at the form */
   var formSection = document.getElementById("preorder");
   var ticking = false;
+  var progressEl = document.getElementById("scroll-progress");
   function onScroll(){
+    if(progressEl){
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      progressEl.style.width = (max > 0 ? Math.min(100, window.scrollY / max * 100) : 0) + "%";
+    }
     document.body.classList.toggle("scrolled", window.scrollY > window.innerHeight * .75);
     var r = formSection.getBoundingClientRect();
     document.body.classList.toggle("at-form", r.top < window.innerHeight * .55 && r.bottom > window.innerHeight * .4);
@@ -1091,7 +1263,104 @@ section{position:relative}
     if(!ticking){ ticking = true; requestAnimationFrame(onScroll); }
   }, {passive:true});
 
+
+  /* ===== V4 live utility ===== */
+  /* Thu hours status: open/closed computed ONLY for Thursday (known 7:30-3);
+     other days just state Thu hours; Mondays are known closed. */
+  (function thuStatus(){
+    var now = new Date(), day = now.getDay(), mins = now.getHours() * 60 + now.getMinutes();
+    document.querySelectorAll("[data-thu-status]").forEach(function(el){
+      el.classList.remove("is-open","is-closed");
+      if(day === 4){
+        var open = mins >= 450 && mins < 900;
+        el.textContent = "Thu hours 7:30-3 · " + (open ? "Open now" : "Closed now");
+        el.classList.add(open ? "is-open" : "is-closed");
+      } else {
+        el.textContent = "Thu: 7:30am-3pm" + (day === 1 ? " · Closed Mondays" : "");
+      }
+    });
+  })();
+
+  /* share: native sheet, fallback copy link with feedback */
+  document.querySelectorAll("[data-share]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var canonical = document.querySelector('link[rel="canonical"]');
+      var url = canonical ? canonical.href : location.href;
+      var feedback = btn.parentElement.querySelector("[data-share-feedback]");
+      function say(msg){ if(feedback){ feedback.textContent = msg;
+        setTimeout(function(){ feedback.textContent = ""; }, 3200); } }
+      if(navigator.share){
+        navigator.share({title:"The Place To Be — French bakery, Santa Monica",
+          text:"Reserve croissants direct from The Place To Be on Main St, Santa Monica — skip the delivery apps.",
+          url:url}).catch(function(err){ if(err && err.name !== "AbortError") copyLink(); });
+      } else { copyLink(); }
+      function copyLink(){
+        function done(){ say("Link copied ✓"); }
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(url).then(done, function(){ say(url); });
+        } else {
+          var ta = document.createElement("textarea"); ta.value = url;
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); done(); } catch(e){ say(url); }
+          ta.remove();
+        }
+      }
+    });
+  });
+
+  /* copy summary on success */
+  document.getElementById("copy-summary-btn").addEventListener("click", function(){
+    var fb = document.getElementById("copy-feedback");
+    function done(){ fb.textContent = "Copied ✓"; }
+    if(navigator.clipboard && navigator.clipboard.writeText && lastSummary){
+      navigator.clipboard.writeText(lastSummary).then(done, function(){ fb.textContent = "Copy failed — use Text summary instead."; });
+    } else if(lastSummary){
+      var ta = document.createElement("textarea"); ta.value = lastSummary;
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch(e){ fb.textContent = "Copy failed — use Text summary instead."; }
+      ta.remove();
+    }
+  });
+
+  /* owner view overlay: footer link + ?owner=1, Esc, focus trap-ish */
+  var ownerBackdrop = document.getElementById("owner-backdrop");
+  var ownerPanel = document.getElementById("owner-panel");
+  var ownerLink = document.getElementById("owner-link");
+  var lastFocus = null;
+  function ownerFocusables(){
+    return Array.prototype.slice.call(ownerPanel.querySelectorAll(
+      'button,a[href],[tabindex]:not([tabindex="-1"])')).filter(function(el){ return !el.disabled; });
+  }
+  function openOwner(){
+    lastFocus = document.activeElement;
+    ownerBackdrop.hidden = false;
+    requestAnimationFrame(function(){ ownerBackdrop.classList.add("open"); });
+    document.body.classList.add("owner-open");
+    document.getElementById("owner-close").focus();
+  }
+  function closeOwner(){
+    ownerBackdrop.classList.remove("open");
+    ownerBackdrop.hidden = true;
+    document.body.classList.remove("owner-open");
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  if(ownerLink) ownerLink.addEventListener("click", function(e){ e.preventDefault(); openOwner(); });
+  document.getElementById("owner-close").addEventListener("click", closeOwner);
+  ownerBackdrop.addEventListener("click", function(e){ if(e.target === ownerBackdrop) closeOwner(); });
+  document.addEventListener("keydown", function(e){
+    if(ownerBackdrop.hidden) return;
+    if(e.key === "Escape"){ closeOwner(); return; }
+    if(e.key === "Tab"){
+      var f = ownerFocusables(); if(!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    }
+  });
+  if(new URLSearchParams(location.search).get("owner") === "1") openOwner();
+
   render();
+  onScroll();
 })();
 </script>
 </body>

@@ -167,12 +167,64 @@ footer b{font-family:Fraunces,serif;color:var(--cream);font-size:1.7rem}footer a
 .loss{background:#fdf0d9;border:1.5px solid #ecc27f;border-radius:16px;padding:13px 15px;font-weight:700;margin-top:18px}
 .card:first-child{outline:2.5px solid var(--sun);outline-offset:-2.5px}
 .badge-pop{position:absolute;right:14px;top:12px;background:var(--sun);color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:5px 11px;font-size:.75rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;z-index:1}
+/* V4: motion, live utility, order builder, owner view */
+#scrollProgress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--sage),var(--sun),var(--clay));z-index:80;transition:width .12s linear}
+.top,header{animation:loadDown .7s cubic-bezier(.2,.7,.2,1) both}header{animation-delay:.1s}
+@keyframes loadDown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 30%,rgba(255,246,232,.45) 50%,transparent 70%);transform:translateX(-130%);transition:transform .65s ease}
+.btn:hover::after{transform:translateX(130%)}
+.btn:active,.chip:active,.sticky a:active{transform:scale(.97)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.final img.bg{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.final:hover img.bg{transform:scale(1.06)}
+.live-row{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:18px}
+.status-pill{display:inline-flex;gap:8px;align-items:center;background:rgba(255,253,247,.96);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:8px 14px;font-weight:800;font-size:.9rem}
+.status-pill i{width:9px;height:9px;border-radius:50%;background:var(--sage);flex:none;box-shadow:0 0 0 4px #5c705033}
+.live-row .btn{padding:9px 16px;font-size:.92rem}
+.utility-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+.share-msg{font-weight:800;color:var(--olive);font-size:.92rem}
+.builder{background:linear-gradient(160deg,#fffdf7,#fdf0d9);border:2px solid var(--ink);border-radius:20px;padding:18px;margin:4px 0 18px;box-shadow:6px 6px 0 var(--sage)}
+.builder-head{display:flex;justify-content:space-between;gap:12px;align-items:start;flex-wrap:wrap}
+.builder h4{font-family:Fraunces,serif;font-size:1.35rem;margin:0;line-height:1.05}
+.builder .demo-tag{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--sun);border:1.5px solid var(--ink);border-radius:999px;padding:4px 10px}
+.builder-toggle{display:grid;grid-template-columns:1fr 1fr;background:var(--cream);border:1.5px solid var(--line);border-radius:999px;padding:4px;margin:14px 0}
+.builder-toggle button{border:0;background:transparent;border-radius:999px;padding:9px 6px;font:inherit;font-weight:800;cursor:pointer;color:var(--muted);transition:background .25s,color .25s,transform .15s}
+.builder-toggle button[aria-pressed="true"]{background:var(--olive);color:var(--cream)}
+.order-list{list-style:none;margin:12px 0;padding:0;display:grid;gap:8px}
+.order-list li{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:9px 12px;font-weight:700;animation:rise .35s ease both}
+.order-list .empty{color:var(--muted);font-weight:600;justify-content:center;text-align:center}
+.qty{display:inline-flex;gap:6px;align-items:center;flex:none}
+.qty button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--ink);background:var(--cream);font:inherit;font-weight:900;cursor:pointer;line-height:1}
+.qty button:hover{background:var(--sun)}
+.builder-meta{display:grid;gap:12px;margin-top:12px}
+.ready-est{background:var(--ink);color:var(--cream);border-radius:14px;padding:12px 14px;font-weight:700}
+.ready-est b{color:var(--sun)}
+.builder-note{font-size:.86rem;color:var(--muted);margin:10px 0 0;font-weight:600}
+.success-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.copy-msg{font-weight:800;color:var(--olive)}
+.owner-open{margin-top:20px;background:transparent;color:#f2c879;border:1.5px solid #f2c879;border-radius:999px;padding:11px 18px;font:inherit;font-weight:800;cursor:pointer;transition:background .25s,color .25s,transform .15s}
+.owner-open:hover{background:#f2c879;color:var(--ink)}.owner-open:active{transform:scale(.97)}
+.owner-overlay{position:fixed;inset:0;z-index:90;background:rgba(43,26,18,.72);backdrop-filter:blur(6px);display:grid;place-items:end center;padding:14px;overflow:auto}
+.owner-overlay[hidden]{display:none}
+.owner-panel{background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:28px;box-shadow:9px 9px 0 var(--sun);max-width:760px;width:100%;max-height:92svh;overflow:auto;padding:28px;animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+.owner-panel h2{font-size:clamp(2rem,7vw,3.2rem)}
+.owner-panel h3{font-size:1.4rem;margin:24px 0 8px}
+.owner-panel p,.owner-panel li{color:var(--muted);font-weight:600}
+.owner-panel ul{margin:8px 0;padding-left:20px;display:grid;gap:7px}
+.owner-close{float:right;width:42px;height:42px;border-radius:50%;border:2px solid var(--ink);background:var(--sun);font:inherit;font-size:1.2rem;font-weight:900;cursor:pointer}
+.owner-close:active{transform:scale(.94)}
+.example-box{background:#fdf0d9;border:1.5px dashed var(--clay);border-radius:18px;padding:16px 18px;margin-top:12px}
+.example-box p{margin:6px 0}
+.owner-close-line{font-family:Fraunces,serif;font-size:1.45rem;line-height:1.2;color:var(--ink)!important;margin-top:26px}
+@media(min-width:760px){.owner-overlay{place-items:center}.builder-meta{grid-template-columns:1fr 1fr;align-items:end}}
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
  .reveal,.rise{opacity:1;transform:none}.hero-media img{animation:none}
+ .btn::after{display:none}.btn:active,.chip:active{transform:none}.final:hover img.bg,.card:hover figure img{transform:none}
 }
 </style></head>
 <body>
+<div id="scrollProgress" aria-hidden="true"></div>
 <div class="top">Concept demo — not the live Boulevard Coffee website</div>
 <header><div class="wrap nav">
 <a class="logo" href="#top" aria-label="Boulevard Coffee home"><span class="mark" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2b1a12" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span><b>Boulevard</b><small>Coffee · Venice</small></span></a>
@@ -192,6 +244,7 @@ footer b{font-family:Fraunces,serif;color:var(--cream);font-size:1.7rem}footer a
 <p class="lede rise d2">Espresso, matcha, smoothies and pastries made in-house at Boulevard Coffee, 2321 Abbot Kinney Blvd. No digging through Instagram. Find it, order it, skip the line.</p>
 <div class="ctas rise d3"><a class="btn sun" href="#order">Order ahead — skip the line →</a><a class="btn ghost" href="#menu">See the menu</a></div>
 <p class="hero-note rise d4">★ 4.7 from 86 reviews · 2321 Abbot Kinney · House-made pastries &amp; syrups · Thu 6:30am–4pm</p>
+<div class="live-row rise d4"><span class="status-pill" id="thuStatus" role="status"><i aria-hidden="true"></i>Thu hours 6:30am–4pm · other days on Instagram</span><a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=2321+Abbot+Kinney+Blvd+Venice+CA+90291" target="_blank" rel="noopener">Directions →</a><button class="btn ghost share-btn" type="button">Share</button><span class="share-msg" aria-live="polite"></span></div>
 <p class="hero-note rise d4" style="font-weight:600">Pastries are gone when they're gone and the patio fills fast — order ahead and yours is held.</p>
 </div></div>
 
@@ -267,7 +320,19 @@ footer b{font-family:Fraunces,serif;color:var(--cream);font-size:1.7rem}footer a
 <div class="field"><label for="phone">Phone <span aria-hidden="true">*</span></label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" required placeholder="(310) 555-0100"><p class="err">Please add a valid phone number.</p></div>
 <div class="field"><label for="when" id="whenLabel">Pickup time <span aria-hidden="true">*</span></label><input id="when" type="time" required><p class="err">Please pick a time / date.</p></div>
 <div class="field"><label for="count" id="countLabel">How many drinks / items?</label><input id="count" type="number" inputmode="numeric" min="1" max="500" value="1"><p class="err">Enter a number of 1 or more.</p></div>
-<div class="field full"><p class="micro" id="microQ">Quick tap — what sounds good?</p><div class="chips" role="group" aria-labelledby="microQ"><button type="button" class="chip" data-add="1 latte">Latte</button><button type="button" class="chip" data-add="1 iced matcha">Iced matcha</button><button type="button" class="chip" data-add="1 smoothie">Smoothie</button><button type="button" class="chip" data-add="1 high-protein smoothie">High-protein</button><button type="button" class="chip" data-add="1 house-made pastry">House pastry</button><button type="button" class="chip" data-add="patio seat if available">Patio seat</button></div><label for="items" id="itemsLabel">What would you like? <span aria-hidden="true">*</span></label><textarea id="items" rows="3" required placeholder="e.g. 1 iced matcha with house syrup, 1 latte, 2 pastries"></textarea><p class="err">Tell us what you'd like.</p></div>
+<div class="field full"><p class="micro" id="microQ">Build your order — tap a drink or pastry</p>
+<div class="chips" role="group" aria-labelledby="microQ"><button type="button" class="chip" data-item="latte" aria-pressed="false">Latte</button><button type="button" class="chip" data-item="espresso" aria-pressed="false">Espresso</button><button type="button" class="chip" data-item="iced matcha" aria-pressed="false">Iced matcha</button><button type="button" class="chip" data-item="smoothie" aria-pressed="false">Smoothie</button><button type="button" class="chip" data-item="high-protein smoothie" aria-pressed="false">High-protein</button><button type="button" class="chip" data-item="house-made pastry" aria-pressed="false">House pastry</button></div>
+<div class="builder" aria-label="Order builder">
+<div class="builder-head"><h4 id="builderTitle">Your order card</h4><span class="demo-tag">Demo estimate</span></div>
+<div class="builder-toggle" role="group" aria-label="Builder type"><button type="button" id="builder-order" aria-pressed="true">Order ahead</button><button type="button" id="builder-catering" aria-pressed="false">Catering</button></div>
+<ul class="order-list" id="orderList" aria-live="polite"><li class="empty">Nothing yet — tap a chip above and your order builds here.</li></ul>
+<div class="builder-meta">
+<div><label for="pickupName" id="pickupNameLabel">Pickup name</label><input id="pickupName" autocomplete="name" autocapitalize="words" placeholder="Name for the cup"></div>
+<p class="ready-est" id="readyEst" role="status"><b>Demo estimate:</b> add a drink or pastry and a ready time appears here. Boulevard confirms the real pickup.</p>
+</div>
+<p class="builder-note">No prices shown — they weren't reliably verified, so none are invented here. Chips fill the box below; you can still type or edit it.</p>
+</div>
+<label for="items" id="itemsLabel">What would you like? <span aria-hidden="true">*</span></label><textarea id="items" rows="3" required placeholder="e.g. 1 iced matcha with house syrup, 1 latte, 2 pastries"></textarea><p class="err">Tell us what you'd like.</p></div>
 <div class="field full"><label for="notes">Notes</label><textarea id="notes" rows="2" placeholder="Allergies, milk preference, event details…"></textarea></div>
 </div></div>
 <p class="note">Demo-labeled concept: submitting shows a summary here only. No order is placed and no payment is taken.</p>
@@ -276,7 +341,8 @@ footer b{font-family:Fraunces,serif;color:var(--cream);font-size:1.7rem}footer a
 <h3>☀ Request ready (demo)</h3>
 <p style="margin:0;color:var(--muted)">Here's what Boulevard would receive:</p>
 <dl id="summary"></dl><p style="font-weight:800;margin:14px 0 0">What happens next</p><ol class="whatnext"><li><b>1.</b> Boulevard confirms your pickup / event.</li><li><b>2.</b> You arrive at 2321 Abbot Kinney Blvd — no line.</li><li><b>3.</b> Grab it to go, or take the patio and slow down.</li></ol>
-<button class="btn ghost" type="button" id="again">Start another request</button>
+<div class="success-actions"><button class="btn primary" type="button" id="copySummary">Copy summary</button><a class="btn ghost" href="https://instagram.com/boulevard.venice" target="_blank" rel="noopener">Message @boulevard.venice →</a><button class="btn ghost" type="button" id="again">Start another request</button><span class="copy-msg" id="copyMsg" aria-live="polite"></span></div>
+<p style="color:var(--muted);font-weight:600;margin:12px 0 0">No verified phone number is published for Boulevard, so there's no call/text button here — copy the summary or reach them on Instagram.</p>
 </div>
 </form>
 </div>
@@ -290,6 +356,7 @@ footer b{font-family:Fraunces,serif;color:var(--cream);font-size:1.7rem}footer a
 <div class="vcard reveal"><h3>🕡 Thursday 6:30am–4pm</h3><p>Early enough for first light, late enough for a slow afternoon. Some listings show a 6am open — check Instagram to confirm, and for other days' hours.</p></div>
 <div class="vcard reveal"><h3>📷 @boulevard.venice</h3><p>~10K followers, daily life from the bar. <a href="https://instagram.com/boulevard.venice" target="_blank" rel="noopener"><b>Follow along →</b></a></p></div>
 </div>
+<div class="utility-row reveal"><a class="btn primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=2321+Abbot+Kinney+Blvd+Venice+CA+90291" target="_blank" rel="noopener">Get directions →</a><button class="btn ghost share-btn" type="button">Share Boulevard</button><span class="share-msg" aria-live="polite"></span></div>
 
 <div class="faq" id="faq">
 <details class="reveal"><summary>Can I really skip the line?</summary><p>That's the point of order-ahead: send your order and pickup time, Boulevard confirms, and your drinks and pastries are ready when you arrive at 2321 Abbot Kinney Blvd.</p></details>
@@ -315,7 +382,34 @@ footer b{font-family:Fraunces,serif;color:var(--cream);font-size:1.7rem}footer a
 <p>2321 Abbot Kinney Blvd, Venice, CA 90291 · Thu 6:30am–4pm · <a href="https://instagram.com/boulevard.venice" target="_blank" rel="noopener">@boulevard.venice</a> · Co-founded by Billy Meakes</p>
 <p style="font-size:.92rem">Demo concept by Paul — a possible website for Boulevard Coffee, replacing a site made of two screenshot images (everything real buried on Instagram) with a findable menu, hours, and order-ahead / catering intake. Not the live site; details should be confirmed with the business before launch. No prices or phone number are shown because they weren't reliably verified.</p>
 <p class="credits">Photos: Unsplash (concept imagery, not Boulevard's own) — cafe interior, latte art, matcha, smoothies, croissants.</p>
+<button class="owner-open" type="button" id="ownerOpen">Owner view — for Billy →</button>
 </div></footer>
+
+<div class="owner-overlay" id="ownerOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="ownerTitle">
+<div class="owner-panel">
+<button class="owner-close" type="button" id="ownerClose" aria-label="Close owner view">×</button>
+<p class="kicker">Owner view · Boulevard Coffee</p>
+<h2 id="ownerTitle">Billy, here's the idea</h2>
+<h3>The trouble</h3>
+<p>Your site right now is two screenshot images — no menu, no hours, no ordering, no text for Google to find. Everything real is buried on Instagram, so a new customer on Abbot Kinney has to scroll a feed just to learn if you're open Thursday or what you pour. ~10K followers and 4.7★ from 86 reviews, and the front door online says almost nothing.</p>
+<h3>The fix</h3>
+<p>Menu, Thursday hours and order-ahead in five seconds, on one page: espresso, matcha, smoothies and house-made pastries up front, a tap-to-build order card so regulars skip the line, and a catering/events intake for the bigger orders that currently have nowhere to land.</p>
+<h3>Launch list</h3>
+<ul>
+<li>Confirm the real menu, prices, and hours for every day (only Thu 6:30am–4pm is verified here; some listings say 6am — your call which is right).</li>
+<li>Swap the concept photos for Boulevard's own — patio, bar, pastries.</li>
+<li>Pick where requests land: an inbox or form you actually check (no phone number is shown, because none was reliably verified).</li>
+<li>Point the Instagram bio link and Google listing at this page.</li>
+<li>Send one test order and one test catering request before it goes live.</li>
+</ul>
+<h3>Example math — example only, not a forecast</h3>
+<div class="example-box">
+<p><b>Example:</b> if 10 regulars a week order ahead instead of joining the line, that's roughly 40 skip-the-line orders a month kept (10 × 4 weeks) — orders that might otherwise walk past a busy patio.</p>
+<p><b>Example:</b> if the catering tab brings even a handful of enquiries a month, each one is a headcount-sized order instead of a single cup.</p>
+<p>No revenue figure is claimed here — multiply those example counts by your real average ticket, which only you know.</p>
+</div>
+<p class="owner-close-line">Want me to put your real menu and photos on this and launch it? — Paul</p>
+</div></div>
 
 <nav class="sticky" id="sticky" aria-label="Quick actions"><a href="#order">☀ Order ahead</a><a href="#menu">Menu</a></nav>
 
@@ -331,8 +425,11 @@ document.querySelectorAll('.reveal').forEach(function(el,i){
 });
 /* sticky CTA morph: full bar in hero, compact pill mid-page, hidden over form/footer */
 var sticky=document.getElementById('sticky'),order=document.getElementById('order');
+var progressEl=document.getElementById('scrollProgress');
 function onScroll(){
  var y=window.scrollY,vh=window.innerHeight;
+ var max=document.documentElement.scrollHeight-vh;
+ if(progressEl)progressEl.style.width=(max>0?Math.min(100,y/max*100):0)+'%';
  var r=order.getBoundingClientRect();
  var overForm=r.top<vh*.75&&r.bottom>vh*.25;
  sticky.classList.toggle('hide',overForm||y+vh>document.body.scrollHeight-220);
@@ -340,7 +437,7 @@ function onScroll(){
 }
 window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 /* form toggle */
-var mode='order',toggle=document.getElementById('toggle'),panel=document.getElementById('panelSwap');
+var mode='order',lastSummary='',toggle=document.getElementById('toggle'),panel=document.getElementById('panelSwap');
 var tabs={order:document.getElementById('tab-order'),catering:document.getElementById('tab-catering')};
 var when=document.getElementById('when'),whenLabel=document.getElementById('whenLabel'),
 countLabel=document.getElementById('countLabel'),itemsLabel=document.getElementById('itemsLabel'),
@@ -350,6 +447,12 @@ function setMode(m){
  tabs.order.setAttribute('aria-pressed',m==='order');
  tabs.catering.setAttribute('aria-pressed',m==='catering');
  toggle.classList.toggle('catering',m==='catering');
+ var bo=document.getElementById('builder-order'),bc=document.getElementById('builder-catering');
+ if(bo&&bc){bo.setAttribute('aria-pressed',m==='order');bc.setAttribute('aria-pressed',m==='catering');}
+ var bt=document.getElementById('builderTitle'),pl=document.getElementById('pickupNameLabel');
+ if(bt)bt.textContent=m==='order'?'Your order card':'Your catering card';
+ if(pl)pl.textContent=m==='order'?'Pickup name':'Event contact name';
+ if(typeof updateBuilder==='function')updateBuilder();
  panel.classList.add('swap');
  setTimeout(function(){
   if(m==='order'){
@@ -390,6 +493,8 @@ document.getElementById('reqForm').addEventListener('submit',function(e){
  if(count.value)rows.push([mode==='order'?'Items':'Headcount',count.value]);
  rows.push(['Request',items.value.trim()]);
  if(notes.value.trim())rows.push(['Notes',notes.value.trim()]);
+ lastSummary='Boulevard Coffee — '+(mode==='order'?'order ahead':'catering')+' (demo)\n'+rows.map(function(r){return r[0]+': '+r[1];}).join('\n')+'\n2321 Abbot Kinney Blvd, Venice, CA 90291';
+ var cm=document.getElementById('copyMsg');if(cm)cm.textContent='';
  var dl=document.getElementById('summary');dl.innerHTML='';
  rows.forEach(function(r){var dt=document.createElement('dt');dt.textContent=r[0];
   var dd=document.createElement('dd');dd.textContent=r[1];dl.append(dt,dd);});
@@ -398,7 +503,7 @@ document.getElementById('reqForm').addEventListener('submit',function(e){
 document.getElementById('again').addEventListener('click',function(){
  document.getElementById('reqForm').reset();
  document.querySelectorAll('.field.invalid').forEach(function(f){f.classList.remove('invalid')});
- document.querySelectorAll('.chip.on').forEach(function(c){c.classList.remove('on')});prog();
+ counts={};document.getElementById('pickupName').value='';updateBuilder();prog();
  document.getElementById('success').classList.remove('show');
  document.getElementById('name').focus();
 });
@@ -414,16 +519,122 @@ function prog(){
  if(bar)bar.style.width=pct+'%';
  if(plabel)plabel.textContent=done>=ids.length?'All set — one tap to send':(done?'Nice — step 2 of 2, almost there':"You're already started — step 1 of 2");
 }
+/* V4 order builder: chips -> order card, demo ready-time, pickup name, catering toggle */
+var counts={},pickupName=document.getElementById('pickupName'),nameInput=document.getElementById('name');
+function fmtTime(d){var h=d.getHours(),ap=h>=12?'pm':'am';h=h%12||12;var m=('0'+d.getMinutes()).slice(-2);return h+':'+m+ap;}
+function updateBuilder(){
+ var list=document.getElementById('orderList'),est=document.getElementById('readyEst'),total=0,parts=[];
+ if(!list)return;
+ list.innerHTML='';
+ Object.keys(counts).forEach(function(k){if(counts[k]>0){total+=counts[k];parts.push(counts[k]+' '+k);}});
+ if(!total){
+  var li=document.createElement('li');li.className='empty';
+  li.textContent='Nothing yet — tap a chip above and your order builds here.';list.appendChild(li);
+ }else{
+  Object.keys(counts).forEach(function(k){
+   if(!counts[k])return;
+   var li=document.createElement('li');
+   var label=document.createElement('span');label.textContent=k+' × '+counts[k];
+   var qty=document.createElement('span');qty.className='qty';
+   var minus=document.createElement('button');minus.type='button';minus.textContent='−';
+   minus.setAttribute('aria-label','Remove one '+k);
+   minus.addEventListener('click',function(){counts[k]=Math.max(0,counts[k]-1);updateBuilder();});
+   var plus=document.createElement('button');plus.type='button';plus.textContent='+';
+   plus.setAttribute('aria-label','Add one '+k);
+   plus.addEventListener('click',function(){counts[k]=Math.min(24,counts[k]+1);updateBuilder();});
+   qty.append(minus,plus);li.append(label,qty);list.appendChild(li);
+  });
+ }
+ document.querySelectorAll('.chip').forEach(function(ch){
+  var k=ch.getAttribute('data-item'),n=counts[k]||0;
+  ch.classList.toggle('on',n>0);ch.setAttribute('aria-pressed',n>0?'true':'false');
+  ch.textContent=ch.getAttribute('data-label')||k;
+  if(n)ch.textContent+=' × '+n;
+ });
+ if(parts.length){items.value=parts.join(', ');items.closest('.field').classList.remove('invalid');}
+ else if(items.dataset.fromBuilder==='1'){items.value='';}
+ items.dataset.fromBuilder=parts.length?'1':'';
+ var countInput=document.getElementById('count');
+ if(total&&mode==='order'&&countInput)countInput.value=total;
+ if(est){
+  if(mode==='catering'){
+   est.innerHTML='<b>Demo estimate:</b> catering is confirmed by date &amp; headcount — no ready time is promised here. Boulevard confirms the details.';
+  }else if(!total){
+   est.innerHTML='<b>Demo estimate:</b> add a drink or pastry and a ready time appears here. Boulevard confirms the real pickup.';
+  }else{
+   var mins=Math.min(25,8+2*(total-1));
+   var ready=new Date(Date.now()+mins*60000);
+   var who=pickupName&&pickupName.value.trim()?' for '+pickupName.value.trim():'';
+   est.textContent='';
+   var b=document.createElement('b');b.textContent='Demo estimate: ';
+   est.append(b,document.createTextNode('ready ~'+fmtTime(ready)+' ('+mins+' min, '+total+' item'+(total>1?'s':'')+')'+who+' — Boulevard confirms the actual pickup.'));
+  }
+ }
+ prog();
+}
 document.querySelectorAll('.chip').forEach(function(ch){
+ ch.setAttribute('data-label',ch.textContent.trim());
  ch.addEventListener('click',function(){
-  var add=ch.getAttribute('data-add'),cur=items.value.trim();
-  if(ch.classList.toggle('on')){items.value=cur?cur+', '+add:add;}
-  else{items.value=cur.replace(', '+add,'').replace(add,'').replace(/^,\s*/,'').trim();}
-  items.closest('.field').classList.remove('invalid');prog();
+  var k=ch.getAttribute('data-item');counts[k]=Math.min(24,(counts[k]||0)+1);updateBuilder();
  });
 });
+document.getElementById('builder-order').addEventListener('click',function(){setMode('order');});
+document.getElementById('builder-catering').addEventListener('click',function(){setMode('catering');});
+if(pickupName&&nameInput){
+ pickupName.addEventListener('input',function(){nameInput.value=pickupName.value;updateBuilder();});
+ nameInput.addEventListener('input',function(){if(pickupName.value!==nameInput.value)pickupName.value=nameInput.value;updateBuilder();});
+}
+setInterval(updateBuilder,60000);
 ['name','phone','when','items'].forEach(function(id){document.getElementById(id).addEventListener('input',prog);});
-prog();
+updateBuilder();
+/* V4 live utility: Thu-only status (only Thu hours verified) */
+(function(){
+ var el=document.getElementById('thuStatus');if(!el)return;
+ var now=new Date(),mins=now.getHours()*60+now.getMinutes(),txt;
+ if(now.getDay()!==4){txt='Thu hours 6:30am–4pm · other days: check @boulevard.venice';}
+ else if(mins<390){txt='Thu: opens 6:30am today (some listings say 6am — check Instagram)';}
+ else if(mins<960){txt='Thu: open now until 4pm · 2321 Abbot Kinney';}
+ else{txt='Thu: closed for today · Thu hours 6:30am–4pm · other days on Instagram';}
+ el.innerHTML='<i aria-hidden="true"></i>'+txt;
+})();
+/* V4 share with clipboard fallback */
+function copyText(text){
+ if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(text);
+ return new Promise(function(resolve,reject){
+  var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy')?resolve():reject(new Error('copy failed'));}
+  catch(e){reject(e);}ta.remove();
+ });
+}
+document.querySelectorAll('.share-btn').forEach(function(btn){
+ btn.addEventListener('click',function(){
+  var url=location.href.split('?')[0].split('#')[0];
+  var msg=btn.parentElement?btn.parentElement.querySelector('.share-msg'):null;
+  var data={title:'Boulevard Coffee — Abbot Kinney, Venice',text:'Boulevard Coffee, 2321 Abbot Kinney Blvd — menu, Thu hours & order ahead.',url:url};
+  function copied(){if(msg)msg.textContent='Link copied — send it to a friend.';}
+  function failed(){if(msg)msg.textContent='Copy this link: '+url;}
+  if(navigator.share){navigator.share(data).catch(function(){copyText(url).then(copied).catch(failed);});}
+  else{copyText(url).then(copied).catch(failed);}
+ });
+});
+/* V4 form success: copy summary (no call/text — no verified phone) */
+document.getElementById('copySummary').addEventListener('click',function(){
+ var msg=document.getElementById('copyMsg');
+ if(!lastSummary){if(msg)msg.textContent='Submit the form first.';return;}
+ copyText(lastSummary).then(function(){if(msg)msg.textContent='Copied — paste it into Instagram or notes.';})
+ .catch(function(){if(msg)msg.textContent='Copy failed — select the summary above instead.';});
+});
+/* V4 owner view overlay + ?owner=1 */
+var ownerOverlay=document.getElementById('ownerOverlay'),ownerOpen=document.getElementById('ownerOpen'),
+ownerClose=document.getElementById('ownerClose'),lastFocus=null;
+function openOwner(){lastFocus=document.activeElement;ownerOverlay.hidden=false;document.body.style.overflow='hidden';ownerClose.focus();}
+function closeOwner(){ownerOverlay.hidden=true;document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+if(ownerOpen)ownerOpen.addEventListener('click',openOwner);
+if(ownerClose)ownerClose.addEventListener('click',closeOwner);
+ownerOverlay.addEventListener('click',function(e){if(e.target===ownerOverlay)closeOwner();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ownerOverlay.hidden)closeOwner();});
+if(new URLSearchParams(location.search).get('owner')==='1')openOwner();
 })();
 </script>
 </body></html>

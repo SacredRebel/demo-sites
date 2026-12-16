@@ -467,10 +467,54 @@ footer{border-top:1px solid var(--line);padding:48px 0 36px;background:#0d0b09}
   .ticket{transform:none}.btn-brass::after{display:none}body::before{display:none}
   .step .bar i{width:var(--w,33%)}
 }
+
+/* ===== V4 additions: owner view, live utility, likely checks, motion ===== */
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:200;background:transparent;pointer-events:none}
+.scroll-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--brass),var(--brass2));transform:scaleX(0);transform-origin:left;will-change:transform}
+.thu-status{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(216,162,74,.55);border-radius:999px;padding:7px 12px;color:var(--brass2);background:rgba(20,17,12,.5)}
+.thu-status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--muted2);flex:0 0 auto}
+.thu-status.is-open::before{background:#7bc47f;box-shadow:0 0 0 4px rgba(123,196,127,.18);animation:pulse 2s ease-in-out infinite}
+.visit .thu-status{margin-top:10px}
+.share-status{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted);min-height:1.4em;margin:10px 0 0}
+.btn:active,.submit-btn:active,.header-call:active{transform:translateY(0) scale(.97)}
+.submit-btn,.sticky-cta .cta-main{position:relative;overflow:hidden}
+.submit-btn::after,.sticky-cta .cta-main::after{content:"";position:absolute;top:0;bottom:0;width:42%;left:-70%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg);transition:left .55s ease;pointer-events:none}
+.submit-btn:hover::after,.sticky-cta .cta-main:hover::after{left:125%}
+.proof-fig .imgbox:hover img,.visit-fig:hover img{transform:scale(1.06)}
+:focus-visible{outline:3px solid var(--brass2);outline-offset:3px}
+.ticket :focus-visible,.owner-card :focus-visible{outline-color:var(--brass-dark)}
+/* likely checks */
+.likely{margin:4px 0 20px;border:1.5px dashed #b3a078;border-left:5px solid var(--brass);border-radius:12px;background:#fdf6e3;padding:16px 18px;transition:opacity .35s ease,transform .35s ease}
+.likely[hidden]{display:none}
+.likely.pop{animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
+.likely h4{margin:0;font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass-dark)}
+.likely .likely-for{margin:6px 0 0;font-weight:700;color:#211a10}
+.likely ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:8px;color:#4c3f28}
+.likely li{display:flex;gap:10px;align-items:flex-start}
+.likely li::before{content:"→";color:var(--brass-dark);font-weight:700;flex:0 0 auto}
+.likely .disclaimer{margin:12px 0 0;padding-top:10px;border-top:1px solid #e7dbc0;font-size:13.5px;font-weight:600;color:#7c5310}
+/* owner view */
+.owner-open{font:inherit;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass2);background:none;border:1px dashed rgba(216,162,74,.6);border-radius:999px;padding:7px 13px;cursor:pointer;transition:transform .2s,background .2s}
+.owner-open:hover{background:rgba(216,162,74,.12);transform:translateY(-1px)}
+.owner-overlay{position:fixed;inset:0;z-index:250;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:22px 14px calc(22px + env(safe-area-inset-bottom));background:rgba(13,11,9,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.owner-overlay.open{display:flex}
+.owner-card{width:min(760px,100%);background:var(--paper);color:#211a10;border-radius:16px;border:1.5px solid var(--brass);box-shadow:0 40px 80px rgba(0,0,0,.55);padding:28px 26px 24px;animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+.owner-card .kicker{color:var(--brass-dark)}
+.owner-card h2{margin:10px 0 0;font-family:var(--disp);font-size:clamp(36px,8vw,54px);font-weight:700;text-transform:uppercase;line-height:.95}
+.owner-card h3{margin:26px 0 8px;font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--brass-dark)}
+.owner-card p,.owner-card li{color:#4c3f28}
+.owner-card ul,.owner-card ol{margin:0;padding-left:20px;display:grid;gap:7px}
+.owner-card strong{color:#211a10}
+.owner-math{border:1.5px solid #d8c9a4;border-left:5px solid var(--brass);border-radius:12px;background:#fffdf6;padding:16px 18px}
+.owner-math .big{font-family:var(--disp);font-size:34px;font-weight:700;line-height:1;color:#211a10}
+.owner-close-line{margin-top:24px;font-family:var(--disp);font-size:clamp(24px,5vw,32px);font-weight:700;text-transform:uppercase;line-height:1.05;color:#211a10}
+.owner-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+@media(prefers-reduced-motion:reduce){.scroll-progress i{transition:none}.likely.pop,.owner-card{animation:none}.proof-fig .imgbox:hover img,.visit-fig:hover img{transform:none}.submit-btn::after,.sticky-cta .cta-main::after{display:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#callback">Skip to callback form</a>
+<div class="scroll-progress" aria-hidden="true"><i id="scroll-progress-bar"></i></div>
 
 <header>
   <div class="wrap header-in">
@@ -526,6 +570,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 36px;background:#0d0b09}
           Call the shop</a>
       </div>
       <p class="hero-proof rise" style="--d:.66s"><b>Family since 1984</b><i aria-hidden="true"></i><span>4.8★ · 71 Google reviews</span><i aria-hidden="true"></i><span>1745 Abbot Kinney</span><i aria-hidden="true"></i><span>Thu 7:30am–5pm</span></p>
+      <p class="rise" style="--d:.74s;margin:14px 0 0"><span class="thu-status" id="thu-status-hero">Thu hours: 7:30am–5:00pm</span></p>
     </div>
 
     <div class="hero-card rise" style="--d:.65s" aria-hidden="true">
@@ -664,7 +709,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 36px;background:#0d0b09}
         <div class="scard-body">
           <h3>Repair</h3>
           <p>Something&rsquo;s broken, worn, or making a noise it didn&rsquo;t make last week. Describe what you&rsquo;re hearing, seeing or feeling — that&rsquo;s the fastest way to a straight answer.</p>
-          <a href="#callback" data-symptom="Noise">Describe the noise <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          <a href="#callback" data-symptom="Squeak when braking">Describe the noise <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
         </div>
       </article>
       <article class="scard reveal" style="--d:.24s">
@@ -793,15 +838,23 @@ footer{border-top:1px solid var(--line);padding:48px 0 36px;background:#0d0b09}
         <fieldset>
           <legend class="fl">What&rsquo;s it doing? <span class="req" aria-hidden="true">*</span></legend>
           <div class="chips" id="symptom-chips" aria-describedby="err-symptom">
+            <label class="chip"><input type="radio" name="symptom" value="Squeak when braking"><span>Squeak when braking</span></label>
             <label class="chip"><input type="radio" name="symptom" value="Won't start"><span>Won&rsquo;t start</span></label>
             <label class="chip"><input type="radio" name="symptom" value="Noise"><span>Noise</span></label>
-            <label class="chip"><input type="radio" name="symptom" value="Leak"><span>Leak</span></label>
-            <label class="chip"><input type="radio" name="symptom" value="Brakes"><span>Brakes</span></label>
+            <label class="chip"><input type="radio" name="symptom" value="Leak / puddle"><span>Leak / puddle</span></label>
             <label class="chip"><input type="radio" name="symptom" value="Check-engine light"><span>Check-engine light</span></label>
+            <label class="chip"><input type="radio" name="symptom" value="Shaking / vibration"><span>Shaking / vibration</span></label>
+            <label class="chip"><input type="radio" name="symptom" value="Steering / pulling"><span>Steering / pulling</span></label>
             <label class="chip"><input type="radio" name="symptom" value="Other"><span>Other</span></label>
           </div>
           <p class="error-msg" id="err-symptom">Pick the closest symptom — &ldquo;Other&rdquo; is fine.</p>
         </fieldset>
+        <div class="likely" id="likely-checks" aria-live="polite" hidden>
+          <h4>Likely checks</h4>
+          <p class="likely-for" id="likely-for"></p>
+          <ul id="likely-list"></ul>
+          <p class="disclaimer">The shop will confirm — this is not a diagnosis, and no price until they see the car.</p>
+        </div>
         <div class="field">
           <label class="fl" for="f-desc">Details, in your words</label>
           <p class="hint" id="desc-hint">When it happens, what it sounds or feels like, how long it&rsquo;s been going on.</p>
@@ -841,10 +894,13 @@ footer{border-top:1px solid var(--line);padding:48px 0 36px;background:#0d0b09}
           </ol>
         </div>
         <div class="success-actions">
-          <a class="btn btn-dark" href="tel:+13108223227">Call (310) 822-3227</a>
+          <a class="btn btn-dark" id="sms-btn" href="sms:+13108223227">Text this summary to (310) 822-3227</a>
+          <button class="btn btn-outline-dark" type="button" id="copy-summary-btn">Copy summary</button>
+          <a class="btn btn-outline-dark" href="tel:+13108223227">Call (310) 822-3227</a>
           <button class="btn btn-outline-dark" type="button" id="again-btn">Start another request</button>
         </div>
-        <p class="form-note">Concept demo — this request was not sent. In the live version, the shop calls you back to confirm the day.</p>
+        <p class="share-status" id="copy-status" role="status" aria-live="polite" style="color:#6d5f45"></p>
+        <p class="form-note">Demo: nothing was sent by this page. &ldquo;Text this summary&rdquo; opens your own messages app addressed to (310) 822-3227 with the work order filled in — nothing goes out until you press send there. In the live version, the shop receives it directly and calls you back to confirm the day.</p>
       </div>
 
       <div class="perf" aria-hidden="true"></div>
@@ -871,7 +927,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 36px;background:#0d0b09}
         <div class="vrow">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
           <div><div class="v-lbl">Hours</div><div class="v-val">Thursday · 7:30am – 5:00pm</div>
-          <div class="v-sub">Other days — call to confirm. Full hours to be confirmed with the shop before launch.</div></div>
+          <div class="v-sub">Other days — call to confirm. Full hours to be confirmed with the shop before launch.</div><span class="thu-status" id="thu-status-visit">Thu hours: 7:30am–5:00pm</span></div>
         </div>
         <div class="vrow">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
@@ -884,10 +940,12 @@ footer{border-top:1px solid var(--line);padding:48px 0 36px;background:#0d0b09}
           <div class="v-sub">Family-owned since 1984.</div></div>
         </div>
         <div class="visit-actions">
-          <a class="btn btn-brass" href="https://www.google.com/maps/search/?api=1&amp;query=1745+Abbot+Kinney+Blvd+Venice+CA+90291" target="_blank" rel="noopener">Get directions
+          <a class="btn btn-brass" href="https://www.google.com/maps/dir/?api=1&amp;destination=1745+Abbot+Kinney+Blvd+Venice+CA+90291" target="_blank" rel="noopener">Get directions
             <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
           <a class="btn btn-ghost" href="#callback">Request a callback</a>
+          <button class="btn btn-ghost" type="button" id="share-btn">Share this shop</button>
         </div>
+        <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
       </div>
       <figure class="visit-fig reveal-r">
         <img src="https://images.unsplash.com/photo-1625047509168-a7026f36de04?q=80&w=1400&auto=format&fit=crop"
@@ -962,9 +1020,49 @@ footer{border-top:1px solid var(--line);padding:48px 0 36px;background:#0d0b09}
       <span>William Leaf Automotive · Est. 1984</span>
       <span>Photos via <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></span>
       <span>Demo concept by Paul</span>
+      <button class="owner-open" type="button" id="owner-open" aria-haspopup="dialog">Owner view</button>
     </div>
   </div>
 </footer>
+
+
+<!-- owner view: footer button or ?owner=1 -->
+<div class="owner-overlay" id="owner-overlay" role="dialog" aria-modal="true" aria-labelledby="owner-h" hidden>
+  <div class="owner-card">
+    <span class="kicker">Owner view · For Alex</span>
+    <h2 id="owner-h">Built for William Leaf. Here&rsquo;s why.</h2>
+    <p>Paul built this concept for the family shop at <strong>1745 Abbot Kinney Blvd, Venice 90291</strong> — family since 1984, (310) 822-3227. This panel is only for the owner; customers just see the page behind it.</p>
+    <h3>The trouble</h3>
+    <ul>
+      <li><strong>Your website says &ldquo;Coming Soon.&rdquo;</strong> Someone who searches the shop today finds a placeholder — no services, no hours, no reason to trust it.</li>
+      <li><strong>Phone tag.</strong> Every job starts with a cold call, often while you&rsquo;re under a car. Miss it, and the driver may call the next shop.</li>
+      <li><strong>After hours, there&rsquo;s no way to describe the problem.</strong> A squeak, a leak, a no-start at 9pm has nowhere to go until morning — if they remember.</li>
+    </ul>
+    <h3>The fix on this page</h3>
+    <ul>
+      <li><strong>Callback triage work-order card:</strong> name, phone, car, symptom chip, plain-words details, preferred drop-off day — arriving together, before anyone picks up a phone.</li>
+      <li><strong>&ldquo;Likely checks&rdquo; in plain language</strong> (squeak when braking → pads/rotors inspection), clearly labeled <em>shop will confirm — not a diagnosis</em>, so the callback starts informed, not overpromised.</li>
+      <li><strong>Since 1984 up front:</strong> the rating, the boulevard, Thu 7:30am–5pm, tap-to-call and directions — the trust you already earned, finally visible.</li>
+    </ul>
+    <h3>Example math — example only, not a promise</h3>
+    <div class="owner-math">
+      <p class="big">1 captured after-hours callback a week</p>
+      <p>× 4 weeks ≈ <strong>4 extra work orders a month</strong> you can choose to take or pass on. That&rsquo;s the whole example — no revenue number invented, because the value depends on the job. Even one saved callback beats a &ldquo;Coming Soon&rdquo; page capturing zero.</p>
+    </div>
+    <h3>Launch list — what happens if you want it</h3>
+    <ol>
+      <li>Confirm full hours (only Thu 7:30am–5pm is shown until you confirm the rest).</li>
+      <li>Connect the work-order card to the shop — text/email to (310) 822-3227&rsquo;s inbox, so requests land where you&rsquo;ll see them.</li>
+      <li>Swap concept photos for real shop photos; confirm services in your words.</li>
+      <li>Point your real domain at it, remove the demo/noindex labels, and link it from your Google profile.</li>
+    </ol>
+    <p class="owner-close-line">Your name&rsquo;s been on Abbot Kinney since 1984. Your website should work as hard as the shop does.</p>
+    <div class="owner-actions">
+      <a class="btn btn-dark" href="#callback" id="owner-try">Try the work-order card</a>
+      <button class="btn btn-outline-dark" type="button" id="owner-close">Back to the page</button>
+    </div>
+  </div>
+</div>
 
 <!-- sticky mobile CTA: morphs after hero, hides at the form -->
 <div class="sticky-cta" id="sticky-cta">
@@ -1020,7 +1118,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 36px;background:#0d0b09}
   }
 
   /* symptom gauge + live stub */
-  var angles = { "Won't start": 62, "Noise": 18, "Leak": -8, "Brakes": 42, "Check-engine light": 52, "Other": -34 };
+  var angles = { "Squeak when braking": 42, "Won't start": 62, "Noise": 18, "Leak / puddle": -8, "Check-engine light": 52, "Shaking / vibration": 30, "Steering / pulling": 6, "Other": -34 };
   var needle = document.getElementById("symptom-needle");
   var gaugeRead = document.getElementById("gauge-read");
   var stubCar = document.getElementById("stub-car");
@@ -1169,6 +1267,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 36px;background:#0d0b09}
     summary.innerHTML = rows.map(function(r, i){
       return '<div style="--d:' + (i * 0.07) + 's"><dt>' + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>";
     }).join("");
+    if (window.__wlBuildSms) window.__wlBuildSms(rows);
     document.getElementById("success-lead").textContent =
       "Thanks, " + name.split(" ")[0] + " — here\u2019s exactly what the shop would receive:";
 
@@ -1192,6 +1291,101 @@ footer{border-top:1px solid var(--line);padding:48px 0 36px;background:#0d0b09}
     if (gaugeRead) gaugeRead.textContent = "pick a symptom \u2192";
     document.getElementById("f-name").focus();
   });
+  /* ===== V4: scroll progress ===== */
+  var progBar=document.getElementById("scroll-progress-bar"),progTick=false;
+  function updProg(){ if(progTick)return; progTick=true; requestAnimationFrame(function(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    progBar.style.transform="scaleX("+(max>0?Math.min(1,window.scrollY/max):0)+")"; progTick=false; }); }
+  window.addEventListener("scroll",updProg,{passive:true}); window.addEventListener("resize",updProg); updProg();
+
+  /* ===== V4: Thursday hours status (only Thu is confirmed) ===== */
+  function thuStatus(){
+    var parts={}; try{ new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",weekday:"short",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date()).forEach(function(x){parts[x.type]=x.value;}); }catch(e){}
+    var mins=(parseInt(parts.hour,10)%24)*60+parseInt(parts.minute,10), open=false, txt;
+    if(parts.weekday==="Thu"){
+      if(mins>=450&&mins<1020){ open=true; txt="Thu: open now · closes 5:00pm"; }
+      else if(mins<450){ txt="Thu: opens today 7:30am"; }
+      else { txt="Thu: closed for today · send a callback"; }
+    } else { txt="Thu hours: 7:30am–5:00pm · other days, call to confirm"; }
+    ["thu-status-hero","thu-status-visit"].forEach(function(id){ var el=document.getElementById(id); if(el){ el.textContent=txt; el.classList.toggle("is-open",open); } });
+  }
+  thuStatus(); setInterval(thuStatus,60000);
+
+  /* ===== V4: symptom -> likely checks (ticket updates live) ===== */
+  var CHECKS={
+    "Squeak when braking":["Brake pad thickness — front and rear","Rotor surface for scoring or glazing","Caliper movement and brake hardware"],
+    "Won't start":["Battery charge and cable connections","Starter draw — is it cranking, clicking, or silent?","Fuel and spark basics, then key/immobilizer if needed"],
+    "Noise":["Road test to pin down when it happens — speed, turning, bumps","Belts and pulleys under the hood","Wheel bearing and suspension play"],
+    "Leak / puddle":["Which fluid it is, and the level it's at","Hoses, seals and gaskets in that area","Clean-and-watch or pressure check to find the source"],
+    "Check-engine light":["Scan for codes — and the data stored with them","Test the system the code points to, not just clear it","Check for related wear before quoting anything"],
+    "Shaking / vibration":["Tire wear, balance and pressure","Brakes, if it shakes mainly when braking","Engine mounts and misfire, if it shakes at idle"],
+    "Steering / pulling":["Tire pressure and uneven tire wear","Alignment angles","Brake drag and suspension/steering play"],
+    "Other":["Reproduce it on a road test, in your words","Visual inspection of the area you describe","Scan for codes if any warning light is on"]
+  };
+  var likelyBox=document.getElementById("likely-checks"),likelyFor=document.getElementById("likely-for"),likelyList=document.getElementById("likely-list");
+  var lastSummary="";
+  function currentChecks(){
+    var sel=document.querySelector('input[name="symptom"]:checked'); if(!sel) return null;
+    var key=sel.value, d=(desc.value||"").toLowerCase();
+    if(/squeak|squeal|grind/.test(d)&&/brak|stop/.test(d)) key="Squeak when braking";
+    else if(/won'?t start|no start|dead|click/.test(d)&&key==="Other") key="Won't start";
+    else if(/leak|puddle|drip/.test(d)&&key==="Other") key="Leak / puddle";
+    return {symptom:sel.value,key:key,items:CHECKS[key]||CHECKS["Other"]};
+  }
+  function renderChecks(){
+    var c=currentChecks(); if(!c){ likelyBox.hidden=true; return; }
+    likelyFor.textContent="For \u201C"+c.symptom+"\u201D, the shop would likely check:";
+    likelyList.innerHTML=c.items.map(function(i){return "<li>"+esc(i)+"</li>";}).join("");
+    likelyBox.hidden=false;
+    likelyBox.classList.remove("pop"); void likelyBox.offsetWidth; likelyBox.classList.add("pop");
+  }
+  document.querySelectorAll('input[name="symptom"]').forEach(function(r){ r.addEventListener("change",renderChecks); });
+  desc.addEventListener("input",renderChecks);
+  document.querySelectorAll("[data-symptom]").forEach(function(l){ l.addEventListener("click",function(){ setTimeout(renderChecks,0); }); });
+  document.getElementById("again-btn").addEventListener("click",function(){ likelyBox.hidden=true; });
+
+  /* ===== V4: SMS / copy summary (demo-labeled) ===== */
+  window.__wlBuildSms=function(rows){
+    var c=currentChecks();
+    var lines=["Callback request — William Leaf Automotive (demo)"];
+    rows.forEach(function(r){ lines.push(r[0]+": "+r[1]); });
+    if(c) lines.push("Likely checks (shop to confirm, not a diagnosis): "+c.items.join("; "));
+    lastSummary=lines.join("\n");
+    var btn=document.getElementById("sms-btn");
+    if(btn) btn.href="sms:+13108223227?&body="+encodeURIComponent(lastSummary);
+  };
+  var copyBtn=document.getElementById("copy-summary-btn"),copyStatus=document.getElementById("copy-status");
+  if(copyBtn) copyBtn.addEventListener("click",function(){
+    function done(ok){ copyStatus.textContent=ok?"Summary copied — paste it anywhere.":"Copy didn't work here — use the text button instead."; }
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(lastSummary).then(function(){done(true);},function(){done(false);}); }
+    else done(false);
+  });
+
+  /* ===== V4: share with fallback ===== */
+  var shareBtn=document.getElementById("share-btn"),shareStatus=document.getElementById("share-status");
+  if(shareBtn) shareBtn.addEventListener("click",function(){
+    var data={title:"William Leaf Automotive — Venice",text:"Family-owned auto repair at 1745 Abbot Kinney Blvd, Venice, since 1984. Thu 7:30am–5pm · (310) 822-3227",url:location.href.split("?")[0].split("#")[0]};
+    if(navigator.share){ navigator.share(data).catch(function(){}); return; }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(data.text+" "+data.url).then(function(){ shareStatus.textContent="Link copied — paste it to share."; },
+        function(){ shareStatus.textContent="Copy this: "+data.url; });
+    } else { shareStatus.textContent="Copy this: "+data.url; }
+  });
+
+  /* ===== V4: owner view (footer button + ?owner=1) ===== */
+  var overlay=document.getElementById("owner-overlay"),ownerOpen=document.getElementById("owner-open"),
+      ownerClose=document.getElementById("owner-close"),ownerTry=document.getElementById("owner-try"),lastFocus=null;
+  function openOwner(){ lastFocus=document.activeElement; overlay.hidden=false; overlay.classList.add("open");
+    document.body.style.overflow="hidden"; ownerClose.focus(); }
+  function closeOwner(){ overlay.classList.remove("open"); overlay.hidden=true; document.body.style.overflow="";
+    if(lastFocus&&lastFocus.focus) lastFocus.focus(); }
+  if(ownerOpen) ownerOpen.addEventListener("click",openOwner);
+  if(ownerClose) ownerClose.addEventListener("click",closeOwner);
+  if(ownerTry) ownerTry.addEventListener("click",closeOwner);
+  overlay.addEventListener("click",function(e){ if(e.target===overlay) closeOwner(); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&overlay.classList.contains("open")) closeOwner(); });
+  if(/[?&]owner=1\b/.test(location.search)) openOwner();
+
 })();
 </script>
 </body>
