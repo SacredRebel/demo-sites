@@ -3,293 +3,365 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bombshell Salon — Santa Monica | Concept Demo</title>
-<meta name="description" content="Concept demo for Bombshell Salon, 2431 Main St, Santa Monica. Precision cuts, balayage, smoothing and scalp treatments.">
+<title>Bombshell Salon — Santa Monica | Demo Concept</title>
+<meta name="description" content="Demo concept for Bombshell Salon, 2431 Main St, Santa Monica. New here? Start with a consult, not a cold call. Precision cuts, balayage, smoothing and scalp treatments.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,700;1,900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --charcoal:#161210; --charcoal-2:#211a17; --ivory:#f7f1e8; --ivory-2:#efe4d3;
-  --gold:#c6a15b; --gold-dark:#7d5f28; --blush:#e9cdbd; --blush-2:#f3e0d2;
-  --ink:#1c1714; --muted:#5f554d; --line:rgba(22,18,16,.16); --line-light:rgba(247,241,232,.22);
-  --radius:22px; --shadow:0 24px 60px rgba(22,18,16,.18);
+  --charcoal:#14100e; --charcoal2:#211a16; --ivory:#f7f1e7; --ivory2:#efe3d0;
+  --gold:#c9a35f; --gold2:#e3c98f; --gold-dark:#7c5c24; --blush:#e8cdb8;
+  --ink:#1d1712; --muted:#63564b; --line:rgba(29,23,18,.16); --line-l:rgba(247,241,231,.24);
+  --radius:24px; --shadow:0 30px 70px rgba(20,16,14,.22);
+  --ease:cubic-bezier(.22,1,.36,1);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:"Manrope",system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--ivory);line-height:1.55;-webkit-font-smoothing:antialiased}
+body{margin:0;font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--ivory);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
 a{color:inherit}
-img,svg{display:block;max-width:100%}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
-.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
 .serif{font-family:"Playfair Display",Georgia,serif}
-.eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
-.demo-pill{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line-light);border-radius:999px;padding:.35rem .7rem;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--blush)}
-.demo-pill i{width:7px;height:7px;border-radius:50%;background:var(--gold);display:block}
+.eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.26em;text-transform:uppercase;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;border-radius:999px;padding:1rem 1.5rem;font-weight:800;font-size:.95rem;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:transform .35s var(--ease),background .25s ease,color .25s ease,border-color .25s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn svg{width:18px;height:18px;flex:none;transition:transform .35s var(--ease)}
+.btn:hover svg.arr{transform:translateX(4px)}
+.btn-gold{background:linear-gradient(120deg,var(--gold2),var(--gold));color:#1a130b}
+.btn-gold:hover{background:linear-gradient(120deg,#efd9a8,var(--gold2))}
+.btn-ghost{background:transparent;color:var(--ivory);border-color:var(--line-l)}
+.btn-ghost:hover{border-color:var(--gold);color:#fff}
+.btn-dark{background:var(--charcoal);color:var(--ivory)}
+.btn-dark:hover{background:var(--charcoal2)}
 
-/* Header */
-.topbar{background:var(--charcoal);color:var(--ivory);position:relative;z-index:20}
-.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0}
-.logo{display:flex;align-items:center;gap:.75rem;text-decoration:none}
-.logo-mark{width:42px;height:42px;border:1px solid var(--gold);border-radius:50% 50% 50% 8px;display:grid;place-items:center;font-family:"Playfair Display",serif;font-style:italic;font-weight:900;font-size:1.35rem;color:var(--gold);transform:rotate(-6deg)}
-.logo b{display:block;font-family:"Playfair Display",serif;font-size:1.05rem;letter-spacing:.08em;text-transform:uppercase;line-height:1}
-.logo span{display:block;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--blush);margin-top:.25rem}
-.top-meta{display:none;align-items:center;gap:1.4rem;font-size:.85rem;font-weight:600;color:#e8ddd0}
+/* ---------- Top bar ---------- */
+.topbar{position:absolute;inset:0 0 auto;z-index:30;color:var(--ivory)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 0}
+.logo{display:flex;align-items:center;gap:.8rem;text-decoration:none}
+.logo-mark{width:46px;height:46px;border:1px solid var(--gold);border-radius:50% 50% 50% 10px;display:grid;place-items:center;font-family:"Playfair Display",serif;font-style:italic;font-weight:900;font-size:1.5rem;color:var(--gold2);transform:rotate(-6deg);background:rgba(20,16,14,.35)}
+.logo b{display:block;font-family:"Playfair Display",serif;font-size:1.12rem;letter-spacing:.1em;text-transform:uppercase;line-height:1}
+.logo small{display:block;font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:var(--blush);margin-top:.3rem;font-weight:700}
+.top-meta{display:none;align-items:center;gap:1.6rem;font-size:.86rem;font-weight:700;color:#eadfce}
 .top-meta a{text-decoration:none}
 .top-meta a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;border-radius:999px;padding:.9rem 1.35rem;font-weight:800;font-size:.92rem;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform 200ms ease,background 200ms ease,color 200ms ease,border-color 200ms ease}
-.btn:hover{transform:translateY(-2px)}
-.btn-gold{background:var(--gold);color:#17120d}
-.btn-gold:hover{background:#d8b678}
-.btn-outline{background:transparent;color:var(--ivory);border-color:var(--line-light)}
-.btn-outline:hover{border-color:var(--gold);color:#fff}
-.btn-dark{background:var(--charcoal);color:var(--ivory)}
-.btn-dark:hover{background:#2c231e}
-.btn svg{width:18px;height:18px;flex:none}
+.top-cta{padding:.7rem 1.15rem;font-size:.88rem}
 
-/* Hero */
-.hero{background:radial-gradient(720px 520px at 88% -10%,rgba(198,161,91,.38),transparent 60%),radial-gradient(560px 420px at -10% 90%,rgba(233,205,189,.22),transparent 60%),var(--charcoal);color:var(--ivory);overflow:hidden;position:relative}
-.hero-grid{display:grid;gap:2.2rem;padding:3.2rem 0 3.6rem;position:relative}
-.hero-copy{position:relative;z-index:2}
-.hero h1{font-family:"Playfair Display",serif;font-weight:900;line-height:.86;letter-spacing:-.02em;margin:1rem 0 1.1rem;font-size:clamp(3.6rem,17vw,8.8rem);text-transform:uppercase}
-.hero h1 em{display:block;font-style:italic;font-weight:700;text-transform:none;letter-spacing:-.03em;color:var(--blush);font-size:.72em;margin-left:.08em}
-.hero h1 .gold{color:var(--gold)}
-.hero-lede{font-size:clamp(1.02rem,2.4vw,1.22rem);color:#e9dfd2;max-width:34rem;margin:0}
+/* ---------- Hero ---------- */
+.hero{position:relative;background:radial-gradient(820px 560px at 92% -12%,rgba(201,163,95,.42),transparent 60%),radial-gradient(620px 460px at -12% 96%,rgba(232,205,184,.2),transparent 60%),var(--charcoal);color:var(--ivory);overflow:hidden}
+.hero::after{content:"BOMBSHELL";position:absolute;left:-.02em;bottom:-.34em;font-family:"Playfair Display",serif;font-weight:900;font-size:clamp(6rem,19vw,17rem);line-height:1;letter-spacing:.01em;color:transparent;-webkit-text-stroke:1px rgba(227,201,143,.16);pointer-events:none;white-space:nowrap}
+.hero-grid{position:relative;z-index:2;display:grid;gap:2.6rem;padding:8.2rem 0 4.6rem}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.hero-copy>*{animation:rise .95s var(--ease) both}
+.hero-copy>*:nth-child(1){animation-delay:.05s}.hero-copy>*:nth-child(2){animation-delay:.16s}
+.hero-copy>*:nth-child(3){animation-delay:.28s}.hero-copy>*:nth-child(4){animation-delay:.4s}
+.hero-copy>*:nth-child(5){animation-delay:.52s}
+.demo-pill{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--line-l);border-radius:999px;padding:.4rem .8rem;font-size:.7rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--blush);background:rgba(247,241,231,.05)}
+.demo-pill i{width:7px;height:7px;border-radius:50%;background:var(--gold);display:block}
+.hero h1{font-family:"Playfair Display",serif;font-weight:900;line-height:.94;letter-spacing:-.02em;margin:1.3rem 0 1.2rem;font-size:clamp(2.9rem,9.5vw,6.4rem)}
+.hero h1 em{display:block;font-style:italic;font-weight:700;color:var(--gold2)}
+.hero-lede{font-size:clamp(1.02rem,2.4vw,1.22rem);color:#ecdfcd;max-width:33rem;margin:0}
 .hero-lede strong{color:#fff}
-.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.6rem}
-.hero-proof{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;margin-top:1.5rem;font-size:.9rem;font-weight:700;color:#f0e6d8}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.9rem}
+.hero-proof{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin-top:1.7rem;font-size:.92rem;font-weight:700;color:#f2e7d5}
 .hero-proof span{display:inline-flex;align-items:center;gap:.45rem}
 .hero-proof svg{width:17px;height:17px;color:var(--gold)}
-/* CSS/SVG art panel */
-.art{position:relative;min-height:430px;border-radius:180px 180px 24px 24px;overflow:hidden;background:linear-gradient(165deg,#3a2c24 0%,#1d1714 52%,#0f0d0c 100%);border:1px solid rgba(198,161,91,.45);box-shadow:var(--shadow)}
-.art::before{content:"";position:absolute;inset:18px;border:1px solid rgba(247,241,232,.28);border-radius:160px 160px 16px 16px;pointer-events:none;z-index:3}
-.art-glow{position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(233,205,189,.85),rgba(198,161,91,.28) 45%,transparent 70%);top:8%;left:50%;transform:translateX(-50%);filter:blur(2px)}
-.art-face{position:absolute;left:50%;top:15%;transform:translateX(-50%);width:min(72%,300px);z-index:2}
-.art-caption{position:absolute;left:1.4rem;right:1.4rem;bottom:1.3rem;z-index:4;display:flex;justify-content:space-between;align-items:flex-end;gap:1rem}
-.art-caption p{margin:0;font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(1.5rem,5vw,2.1rem);line-height:1.05;color:#fff}
-.art-caption small{font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:.68rem;color:var(--blush);text-align:right;line-height:1.7}
-.vertical{position:absolute;right:.2rem;top:50%;transform:rotate(90deg) translateX(50%);transform-origin:right center;font-size:.68rem;font-weight:800;letter-spacing:.34em;text-transform:uppercase;color:rgba(247,241,232,.55);white-space:nowrap;z-index:2}
+.hero-media{position:relative;animation:rise 1.1s var(--ease) .3s both}
+.arch{position:relative;border-radius:999px 999px 26px 26px;overflow:hidden;border:1px solid rgba(201,163,95,.55);box-shadow:var(--shadow);aspect-ratio:4/5;max-height:640px;width:100%}
+.arch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 52%,rgba(20,16,14,.72));pointer-events:none}
+.arch img{width:100%;height:100%;object-fit:cover;animation:kenburns 18s ease-in-out infinite alternate;will-change:transform}
+@keyframes kenburns{from{transform:scale(1) translateY(0)}to{transform:scale(1.14) translateY(-2.5%)}}
+.arch-frame{position:absolute;inset:16px -16px -16px 16px;border:1px solid rgba(227,201,143,.5);border-radius:999px 999px 26px 26px;pointer-events:none}
+.arch-cap{position:absolute;left:1.5rem;right:1.5rem;bottom:1.4rem;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:1rem}
+.arch-cap p{margin:0;font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(1.5rem,4.6vw,2.1rem);line-height:1.05;color:#fff}
+.arch-cap small{font-weight:800;letter-spacing:.2em;text-transform:uppercase;font-size:.66rem;color:var(--blush);text-align:right;line-height:1.8}
+.badge{position:absolute;top:6%;left:-14px;z-index:3;width:118px;height:118px}
+.badge .disc{position:absolute;inset:0;border-radius:50%;background:var(--gold);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.badge svg.ring{position:absolute;inset:6px;animation:spin 16s linear infinite}
+.badge svg.ring text{font-size:10.5px;font-weight:800;letter-spacing:2.6px;fill:#1a130b;text-transform:uppercase;font-family:"Manrope",sans-serif}
+.badge .star{position:absolute;inset:0;display:grid;place-items:center;font-family:"Playfair Display",serif;font-style:italic;font-weight:900;font-size:1.5rem;color:#1a130b}
+@keyframes spin{to{transform:rotate(360deg)}}
+.vertical{position:absolute;right:.4rem;top:52%;transform:rotate(90deg) translateX(50%);transform-origin:right center;font-size:.66rem;font-weight:800;letter-spacing:.38em;text-transform:uppercase;color:rgba(247,241,231,.5);white-space:nowrap;z-index:2}
 
-/* Marquee */
-.marquee{background:var(--gold);color:#1a140e;overflow:hidden;border-block:1px solid #1a140e}
-.marquee-track{display:flex;width:max-content;animation:marquee 26s linear infinite;padding:.72rem 0}
-.marquee-track span{display:inline-flex;align-items:center;gap:1.1rem;padding-right:1.1rem;font-family:"Playfair Display",serif;font-weight:700;font-style:italic;font-size:1.05rem;white-space:nowrap}
-.marquee-track b{font-family:"Manrope",sans-serif;font-style:normal;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase}
+/* ---------- Marquee ---------- */
+.marquee{background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold));color:#1a130b;overflow:hidden;border-block:1px solid #1a130b;position:relative;z-index:3}
+.marquee-track{display:flex;width:max-content;animation:marquee 28s linear infinite;padding:.8rem 0}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{display:inline-flex;align-items:center;gap:1.2rem;padding-right:1.2rem;font-family:"Playfair Display",serif;font-weight:700;font-style:italic;font-size:1.12rem;white-space:nowrap}
+.marquee-track b{font-family:"Manrope",sans-serif;font-style:normal;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase}
 @keyframes marquee{to{transform:translateX(-50%)}}
 
-/* Sections */
-section{padding:4.2rem 0}
-.section-head{display:grid;gap:.8rem;margin-bottom:2rem}
+/* ---------- Sections / reveal ---------- */
+section{padding:4.6rem 0}
+.section-head{display:grid;gap:.9rem;margin-bottom:2.2rem}
 .section-head .eyebrow{color:var(--gold-dark)}
-.section-head h2{font-family:"Playfair Display",serif;font-size:clamp(2.4rem,8vw,4.6rem);line-height:.95;margin:0;font-weight:900;letter-spacing:-.02em}
+.section-head h2{font-family:"Playfair Display",serif;font-size:clamp(2.5rem,8vw,4.7rem);line-height:.95;margin:0;font-weight:900;letter-spacing:-.02em}
 .section-head h2 em{font-style:italic;font-weight:700;color:var(--gold-dark)}
-.section-head p{margin:0;color:var(--muted);max-width:38rem;font-size:1.02rem}
+.section-head p.lede{margin:0;color:var(--muted);max-width:36rem;font-size:1.03rem}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .85s var(--ease),transform .85s var(--ease);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+.reveal-img{clip-path:inset(0 0 100% 0 round 22px);transition:clip-path 1.05s var(--ease);transition-delay:var(--d,0s)}
+.reveal-img.in{clip-path:inset(0 0 0 0 round 22px)}
 
-/* Stats */
-.stats{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fffaf2}
-.stat{padding:1.35rem;border-bottom:1px solid var(--line)}
+/* ---------- Proof ---------- */
+.proof{padding-bottom:1.2rem}
+.stats{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fffaf1;box-shadow:0 18px 44px rgba(20,16,14,.07)}
+.stat{padding:1.5rem 1.4rem;border-bottom:1px solid var(--line);transition:background .3s ease}
+.stat:hover{background:var(--ivory2)}
 .stat:nth-child(odd){border-right:1px solid var(--line)}
 .stat:nth-last-child(-n+2){border-bottom:0}
-.stat strong{font-family:"Playfair Display",serif;font-size:2.2rem;line-height:1;display:block}
-.stat span{display:block;margin-top:.45rem;color:var(--muted);font-size:.88rem;font-weight:600}
+.stat strong{font-family:"Playfair Display",serif;font-size:clamp(2rem,5vw,2.7rem);line-height:1;display:block;font-weight:900}
+.stat strong em{color:var(--gold-dark);font-style:italic}
+.stat span{display:block;margin-top:.55rem;color:var(--muted);font-size:.9rem;font-weight:600}
 
-/* Services */
-.services{background:var(--ivory)}
+/* ---------- Gallery ---------- */
+.gallery{padding-top:2.6rem}
+.gal-grid{display:grid;gap:1rem}
+.gal{position:relative;border-radius:22px;overflow:hidden;min-height:300px}
+.gal img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:transform 1.2s var(--ease)}
+.gal:hover img{transform:scale(1.07)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:2.4rem 1.3rem 1.15rem;color:#fff;background:linear-gradient(180deg,transparent,rgba(20,16,14,.78));font-family:"Playfair Display",serif;font-style:italic;font-size:1.35rem;line-height:1.15}
+.gal figcaption small{display:block;font-family:"Manrope",sans-serif;font-style:normal;font-size:.68rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--gold2);margin-bottom:.35rem}
+figure{margin:0}
+
+/* ---------- Services ---------- */
 .service-grid{display:grid;gap:1rem}
-.card{background:#fffaf2;border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;position:relative;overflow:hidden;transition:transform 250ms ease,box-shadow 250ms ease,border-color 250ms ease}
-.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:rgba(198,161,91,.7)}
-.card::after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:var(--blush-2);right:-70px;top:-70px;transition:transform 300ms ease}
-.card:hover::after{transform:scale(1.25)}
+.card{background:#fffaf1;border:1px solid var(--line);border-radius:var(--radius);padding:1.7rem;position:relative;overflow:hidden;transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .3s ease}
+.card::before{content:"";position:absolute;inset:auto -30% -55% auto;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(201,163,95,.4),transparent 68%);opacity:0;transform:scale(.6);transition:opacity .45s ease,transform .6s var(--ease)}
+.card::after{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transform:scaleX(0);transform-origin:left;transition:transform .55s var(--ease)}
+.card:hover{transform:translateY(-7px);box-shadow:var(--shadow);border-color:rgba(201,163,95,.75)}
+.card:hover::before{opacity:1;transform:scale(1)}
+.card:hover::after{transform:scaleX(1)}
 .card-top{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:1}
-.num{font-family:"Playfair Display",serif;font-style:italic;font-weight:900;font-size:2.6rem;color:var(--gold-dark);line-height:1}
-.icon{width:48px;height:48px;border-radius:50%;background:var(--charcoal);color:var(--gold);display:grid;place-items:center}
-.icon svg{width:23px;height:23px}
-.card h3{font-family:"Playfair Display",serif;font-size:1.75rem;margin:1.1rem 0 .5rem;position:relative;z-index:1}
+.num{font-family:"Playfair Display",serif;font-style:italic;font-weight:900;font-size:3rem;line-height:1;color:transparent;-webkit-text-stroke:1.4px var(--gold-dark);transition:color .4s ease}
+.card:hover .num{color:var(--gold-dark)}
+.icon{width:50px;height:50px;border-radius:50%;background:var(--charcoal);color:var(--gold2);display:grid;place-items:center;transition:transform .5s var(--ease)}
+.card:hover .icon{transform:rotate(-10deg) scale(1.08)}
+.icon svg{width:24px;height:24px}
+.card h3{font-family:"Playfair Display",serif;font-size:1.85rem;margin:1.15rem 0 .5rem;position:relative;z-index:1}
 .card p{margin:0;color:var(--muted);position:relative;z-index:1}
-.card a{display:inline-flex;gap:.4rem;align-items:center;margin-top:1.1rem;font-weight:800;font-size:.9rem;color:var(--gold-dark);text-decoration:none;position:relative;z-index:1}
+.card a{display:inline-flex;gap:.45rem;align-items:center;margin-top:1.2rem;font-weight:800;font-size:.92rem;color:var(--gold-dark);text-decoration:none;position:relative;z-index:1}
+.card a svg{width:16px;height:16px;transition:transform .35s var(--ease)}
 .card a:hover{text-decoration:underline;text-underline-offset:4px}
-.card a svg{width:16px;height:16px;transition:transform 200ms ease}
-.card a:hover svg{transform:translateX(3px)}
-.note{margin-top:1rem;font-size:.9rem;color:var(--muted)}
+.card a:hover svg{transform:translateX(4px)}
+.note{margin-top:1.2rem;font-size:.94rem;color:var(--muted)}
 .note strong{color:var(--ink)}
 
-/* Founder / visit */
-.dark{background:var(--charcoal);color:var(--ivory);position:relative;overflow:hidden}
-.dark::before{content:"B";position:absolute;right:-.12em;top:-.28em;font-family:"Playfair Display",serif;font-style:italic;font-weight:900;font-size:24rem;line-height:1;color:rgba(198,161,91,.10);pointer-events:none}
-.dark .section-head .eyebrow{color:var(--gold)}
-.dark .section-head h2 em{color:var(--blush)}
-.dark .section-head p{color:#ded2c3}
-.visit-grid{display:grid;gap:1rem;position:relative}
-.visit-card{border:1px solid var(--line-light);border-radius:var(--radius);padding:1.5rem;background:rgba(247,241,232,.045)}
-.visit-card .icon{background:var(--gold);color:#17120d}
-.visit-card h3{font-family:"Playfair Display",serif;font-size:1.55rem;margin:1rem 0 .45rem}
-.visit-card p{margin:0;color:#e3d8ca}
-.visit-card a{color:#fff;font-weight:800}
-.steps{display:grid;gap:0;margin-top:2rem;border-top:1px solid var(--line-light)}
-.step{display:grid;grid-template-columns:64px 1fr;gap:1rem;padding:1.25rem 0;border-bottom:1px solid var(--line-light)}
-.step b{font-family:"Playfair Display",serif;font-style:italic;font-size:1.8rem;color:var(--gold);line-height:1}
-.step h3{margin:0 0 .3rem;font-size:1.05rem}
-.step p{margin:0;color:#ded2c3}
+/* ---------- How it works ---------- */
+.how{background:var(--charcoal);color:var(--ivory);position:relative;overflow:hidden}
+.how::before{content:"B";position:absolute;right:-.1em;top:-.3em;font-family:"Playfair Display",serif;font-style:italic;font-weight:900;font-size:26rem;line-height:1;color:rgba(201,163,95,.09);pointer-events:none}
+.how .section-head .eyebrow{color:var(--gold2)}
+.how .section-head h2 em{color:var(--blush)}
+.how .section-head p.lede{color:#ded0bd}
+.steps{display:grid;gap:1rem;position:relative}
+.step{border:1px solid var(--line-l);border-radius:var(--radius);padding:1.8rem;background:rgba(247,241,231,.04);transition:transform .45s var(--ease),background .3s ease,border-color .3s ease}
+.step:hover{transform:translateY(-6px);background:rgba(247,241,231,.08);border-color:rgba(201,163,95,.6)}
+.step b{font-family:"Playfair Display",serif;font-style:italic;font-weight:900;font-size:2.6rem;line-height:1;color:var(--gold2);display:block}
+.step h3{font-family:"Playfair Display",serif;font-size:1.6rem;margin:1rem 0 .5rem}
+.step p{margin:0;color:#e2d5c2}
+.step .tag{display:inline-block;margin-top:1.1rem;font-size:.68rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--blush);border:1px solid var(--line-l);border-radius:999px;padding:.35rem .7rem}
 
-/* Form */
-.intake{background:linear-gradient(180deg,var(--blush-2),var(--ivory) 58%)}
-.intake-grid{display:grid;gap:2rem;align-items:start}
-.intake-copy{position:relative}
-.intake-copy blockquote{margin:1.6rem 0 0;padding:1.2rem 0 0;border-top:1px solid var(--line);font-family:"Playfair Display",serif;font-style:italic;font-size:1.45rem;line-height:1.3}
-.intake-copy cite{display:block;margin-top:.7rem;font-family:"Manrope",sans-serif;font-style:normal;font-size:.82rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-form{background:#fffdf8;border:1px solid var(--line);border-radius:28px;padding:1.35rem;box-shadow:var(--shadow)}
-.form-head{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start;margin-bottom:1.2rem}
-.form-head h3{font-family:"Playfair Display",serif;font-size:1.9rem;line-height:1;margin:0}
-.form-head p{margin:.45rem 0 0;color:var(--muted);font-size:.92rem}
-.demo-tag{flex:none;background:#17120d;color:var(--blush);border-radius:999px;padding:.35rem .65rem;font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
-.field{margin-bottom:1.05rem}
-label,legend{font-weight:800;font-size:.92rem;display:block;margin-bottom:.45rem}
-.hint{font-size:.85rem;color:var(--muted);margin:-.2rem 0 .55rem}
-input[type="text"],input[type="tel"],select,textarea{width:100%;border:1.5px solid #cfc2b2;border-radius:14px;background:#fff;padding:.92rem 1rem;font:inherit;color:var(--ink);transition:border-color 200ms ease,box-shadow 200ms ease}
+/* ---------- Intake ---------- */
+.intake{background:linear-gradient(180deg,var(--ivory2),var(--ivory) 55%)}
+.intake-grid{display:grid;gap:2.4rem;align-items:start}
+.intake-copy .eyebrow{color:var(--gold-dark)}
+.intake-copy h2{font-family:"Playfair Display",serif;font-size:clamp(2.6rem,8vw,4.5rem);line-height:.95;margin:.8rem 0 1rem;font-weight:900;letter-spacing:-.02em}
+.intake-copy h2 em{font-style:italic;font-weight:700;color:var(--gold-dark)}
+.intake-copy p{color:var(--muted);max-width:30rem}
+.intake-photo{position:relative;border-radius:22px;overflow:hidden;margin-top:1.8rem;min-height:280px}
+.intake-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.intake-photo:hover img{transform:scale(1.06)}
+.intake-photo figcaption{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:2.2rem 1.3rem 1.1rem;color:#fff;background:linear-gradient(180deg,transparent,rgba(20,16,14,.8));font-family:"Playfair Display",serif;font-style:italic;font-size:1.3rem}
+form{background:#fffdf7;border:1px solid var(--line);border-radius:30px;padding:1.5rem;box-shadow:var(--shadow);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+form.leaving{opacity:0;transform:translateY(16px) scale(.99);pointer-events:none}
+.form-head{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start;margin-bottom:1.3rem}
+.form-head h3{font-family:"Playfair Display",serif;font-size:2rem;line-height:1;margin:0}
+.form-head p{margin:.5rem 0 0;color:var(--muted);font-size:.92rem}
+.demo-tag{flex:none;background:var(--charcoal);color:var(--gold2);border-radius:999px;padding:.4rem .75rem;font-size:.68rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.field{margin-bottom:1.15rem}
+label,legend{font-weight:800;font-size:.94rem;display:block;margin-bottom:.5rem}
+.hint{font-size:.86rem;color:var(--muted);margin:-.15rem 0 .6rem}
+input[type="text"],input[type="tel"],textarea{width:100%;border:1.5px solid #cfc0ab;border-radius:14px;background:#fff;padding:.95rem 1rem;font:inherit;color:var(--ink);transition:border-color .25s ease,box-shadow .25s ease,transform .25s var(--ease)}
 textarea{min-height:104px;resize:vertical}
-input:hover,select:hover,textarea:hover{border-color:var(--gold)}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold-dark);box-shadow:0 0 0 3px rgba(198,161,91,.35)}
-[aria-invalid="true"]{border-color:#b3261e!important;box-shadow:0 0 0 3px rgba(179,38,30,.16)}
-.error{display:none;margin-top:.45rem;color:#8c1d18;font-size:.88rem;font-weight:700}
-.error.show{display:block}
-fieldset{border:0;padding:0;margin:0 0 1.05rem}
+input:hover,textarea:hover{border-color:var(--gold)}
+input:focus,textarea:focus{outline:none;border-color:var(--gold-dark);box-shadow:0 0 0 4px rgba(201,163,95,.3)}
+[aria-invalid="true"]{border-color:#b3261e!important;box-shadow:0 0 0 4px rgba(179,38,30,.15)}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.shake{animation:shake .32s ease 2}
+.error{display:none;margin-top:.5rem;color:#8c1d18;font-size:.88rem;font-weight:700}
+.error.show{display:block;animation:rise .4s var(--ease) both}
+fieldset{border:0;padding:0;margin:0 0 1.15rem}
 .chips{display:flex;flex-wrap:wrap;gap:.55rem}
 .chip{position:relative}
-.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
-.chip span{display:inline-flex;padding:.62rem .95rem;border:1.5px solid #cfc2b2;border-radius:999px;font-weight:800;font-size:.9rem;background:#fff;transition:all 200ms ease}
-.chip:hover span{border-color:var(--gold);transform:translateY(-1px)}
-.chip input:checked + span{background:var(--charcoal);color:var(--ivory);border-color:var(--charcoal)}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+.chip span{display:inline-flex;align-items:center;gap:.4rem;padding:.66rem 1.05rem;border:1.5px solid #cfc0ab;border-radius:999px;font-weight:800;font-size:.92rem;background:#fff;transition:transform .3s var(--ease),background .25s ease,color .25s ease,border-color .25s ease}
+.chip:hover span{border-color:var(--gold);transform:translateY(-2px)}
+.chip:active span{transform:scale(.96)}
+.chip input:checked + span{background:var(--charcoal);color:var(--gold2);border-color:var(--charcoal);transform:translateY(-1px)}
 .chip input:focus-visible + span{outline:3px solid var(--gold);outline-offset:3px}
-.upload{border:1.5px dashed #b9a68d;border-radius:16px;padding:1rem;background:#fffaf2}
+.upload{border:1.5px dashed #b39b72;border-radius:16px;padding:1.1rem;background:#fffaf1;transition:border-color .25s ease,background .25s ease}
+.upload:hover{border-color:var(--gold-dark);background:#fff6e6}
 .upload input{width:100%;font:inherit;font-size:.92rem}
 .preview{display:none;margin-top:1rem;gap:1rem;align-items:center}
-.preview.show{display:flex}
-.preview img{width:92px;height:92px;object-fit:cover;border-radius:16px;border:1px solid var(--line)}
+.preview.show{display:flex;animation:rise .5s var(--ease) both}
+.preview img{width:96px;height:96px;object-fit:cover;border-radius:16px;border:1px solid var(--line)}
 .preview p{margin:0;font-size:.9rem;color:var(--muted);word-break:break-word}
 .preview button{margin-top:.5rem;background:none;border:0;padding:0;font:inherit;font-weight:800;color:var(--gold-dark);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.submit{width:100%;padding:1rem 1.2rem;font-size:1rem}
-.form-foot{margin:.85rem 0 0;text-align:center;color:var(--muted);font-size:.86rem}
-.success{display:none;background:#fffdf8;border:1px solid rgba(198,161,91,.75);border-radius:28px;padding:1.6rem;box-shadow:var(--shadow)}
-.success.show{display:block}
-.success .icon{width:58px;height:58px}
-.success h3{font-family:"Playfair Display",serif;font-size:2.2rem;line-height:1;margin:1rem 0 .6rem}
+.submit{width:100%;padding:1.05rem 1.2rem;font-size:1rem}
+.form-foot{margin:.9rem 0 0;text-align:center;color:var(--muted);font-size:.87rem}
+.progress{display:flex;gap:.4rem;margin-bottom:1.3rem}
+.progress i{height:4px;flex:1;border-radius:99px;background:#e4d7c2;overflow:hidden;position:relative;display:block}
+.progress i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.progress i.done::after{transform:scaleX(1)}
+.success{display:none;background:#fffdf7;border:1px solid rgba(201,163,95,.8);border-radius:30px;padding:1.7rem;box-shadow:var(--shadow)}
+.success.show{display:block;animation:rise .7s var(--ease) both}
+.success .icon{width:60px;height:60px;background:var(--gold);color:#1a130b}
+.success h3{font-family:"Playfair Display",serif;font-size:2.3rem;line-height:1;margin:1.1rem 0 .6rem}
 .success p{color:var(--muted)}
-.summary{margin:1.2rem 0;border-top:1px solid var(--line)}
-.summary div{display:grid;grid-template-columns:118px 1fr;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
-.summary dt{font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.summary{margin:1.3rem 0;border-top:1px solid var(--line)}
+.summary div{display:grid;grid-template-columns:128px 1fr;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--line)}
+.summary dt{font-weight:800;font-size:.82rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
 .summary dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 .success-actions{display:flex;flex-wrap:wrap;gap:.7rem}
 
-/* Footer */
-footer{background:var(--charcoal);color:#ded2c3;padding:3rem 0 7.5rem}
-.footer-grid{display:grid;gap:1.6rem}
-.footer-brand{font-family:"Playfair Display",serif;font-size:2.4rem;line-height:.95;color:#fff;text-transform:uppercase}
+/* ---------- Visit / FAQ ---------- */
+.visit-grid{display:grid;gap:1rem;margin-bottom:2.6rem}
+.visit-card{border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;background:#fffaf1;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.visit-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.visit-card .icon{background:var(--gold);color:#1a130b}
+.visit-card h3{font-family:"Playfair Display",serif;font-size:1.6rem;margin:1rem 0 .45rem}
+.visit-card p{margin:0;color:var(--muted)}
+.visit-card a{color:var(--ink);font-weight:800}
+.faq{display:grid;gap:.8rem;max-width:860px}
+details{border:1px solid var(--line);border-radius:18px;background:#fffaf1;padding:0 1.3rem;transition:border-color .3s ease,background .3s ease}
+details[open]{border-color:rgba(201,163,95,.8);background:#fffdf7}
+summary{cursor:pointer;font-weight:800;padding:1.15rem 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary .plus{flex:none;width:30px;height:30px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold-dark);font-family:"Playfair Display",serif;font-size:1.2rem;line-height:1;transition:transform .45s var(--ease),background .3s ease}
+details[open] summary .plus{transform:rotate(45deg);background:var(--gold);color:#1a130b}
+details p{margin:0 0 1.2rem;color:var(--muted);max-width:42rem}
+
+/* ---------- Final CTA / footer ---------- */
+.final{position:relative;background:radial-gradient(760px 480px at 50% -20%,rgba(201,163,95,.45),transparent 62%),var(--charcoal);color:var(--ivory);text-align:center;overflow:hidden}
+.final h2{font-family:"Playfair Display",serif;font-size:clamp(2.7rem,9vw,5.6rem);line-height:.96;margin:1rem auto 1.1rem;font-weight:900;max-width:14ch}
+.final h2 em{font-style:italic;font-weight:700;color:var(--gold2)}
+.final p{color:#e6d8c3;max-width:34rem;margin:0 auto}
+.final .hero-actions{justify-content:center}
+footer{background:#0e0b09;color:#d9cbb6;padding:3.2rem 0 8.5rem}
+.footer-grid{display:grid;gap:1.8rem}
+.footer-brand{font-family:"Playfair Display",serif;font-size:2.5rem;line-height:.95;color:#fff;text-transform:uppercase;margin:0}
 .footer-brand em{display:block;font-style:italic;text-transform:none;color:var(--blush)}
 footer a{color:#fff;font-weight:700}
-.footer-small{border-top:1px solid var(--line-light);padding-top:1.2rem;font-size:.9rem;display:grid;gap:.5rem}
+.footer-small{border-top:1px solid var(--line-l);padding-top:1.3rem;margin-top:2.2rem;font-size:.9rem;display:grid;gap:.5rem}
+.footer-small a{color:var(--gold2);font-weight:600}
 
-/* Sticky mobile CTA */
-.sticky-cta{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;display:grid;grid-template-columns:1.45fr 1fr;gap:.6rem;padding:.55rem;background:rgba(22,18,16,.94);border:1px solid rgba(198,161,91,.5);border-radius:999px;box-shadow:0 18px 44px rgba(0,0,0,.32);backdrop-filter:blur(10px)}
-.sticky-cta a{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;border-radius:999px;padding:.82rem .7rem;font-weight:800;font-size:.9rem;text-decoration:none;transition:transform 200ms ease}
-.sticky-cta a:active{transform:scale(.98)}
-.sticky-cta .primary{background:var(--gold);color:#17120d}
-.sticky-cta .call{color:var(--ivory);border:1px solid var(--line-light)}
-.sticky-cta svg{width:17px;height:17px}
-
-/* Reveal */
-.reveal{opacity:0;transform:translateY(18px);transition:opacity 300ms ease,transform 300ms ease}
-.reveal.in{opacity:1;transform:none}
+/* ---------- Sticky CTA (morphs on scroll) ---------- */
+.sticky-cta{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;transform:translateX(-50%);display:flex;gap:.5rem;padding:.5rem;background:rgba(20,16,14,.92);border:1px solid rgba(201,163,95,.55);border-radius:999px;box-shadow:0 20px 48px rgba(0,0,0,.38);backdrop-filter:blur(12px);width:min(430px,calc(100% - 24px));transition:width .6s var(--ease),transform .6s var(--ease),opacity .45s ease,background .4s ease}
+.sticky-cta a{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;border-radius:999px;padding:.85rem .8rem;font-weight:800;font-size:.92rem;text-decoration:none;white-space:nowrap;overflow:hidden;transition:flex .6s var(--ease),opacity .4s ease,transform .3s var(--ease),padding .6s var(--ease)}
+.sticky-cta a:active{transform:scale(.97)}
+.sticky-cta .primary{background:linear-gradient(120deg,var(--gold2),var(--gold));color:#1a130b;flex:1}
+.sticky-cta .call{color:var(--ivory);border:1px solid var(--line-l);flex:0 0 0;opacity:0;padding-inline:0;border-width:0;pointer-events:none}
+.sticky-cta svg{width:17px;height:17px;flex:none}
+/* after scrolling past the hero: widen + reveal the call action */
+.sticky-cta.scrolled{width:min(520px,calc(100% - 24px))}
+.sticky-cta.scrolled .primary{flex:1.5}
+.sticky-cta.scrolled .call{flex:1;opacity:1;padding-inline:.8rem;border-width:1px;pointer-events:auto}
+/* while the form / final CTA is on screen: tuck away so it never covers submit */
+.sticky-cta.tucked{transform:translateX(-50%) translateY(140%);opacity:0;pointer-events:none}
 
 @media (min-width:720px){
   .top-meta{display:flex}
   .stats{grid-template-columns:repeat(4,1fr)}
   .stat{border-bottom:0;border-right:1px solid var(--line)}
   .stat:last-child{border-right:0}
+  .gal-grid{grid-template-columns:1.25fr 1fr 1fr}
+  .gal{min-height:420px}
+  .gal:first-child{min-height:420px}
   .service-grid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:repeat(3,1fr)}
   .visit-grid{grid-template-columns:repeat(3,1fr)}
-  form,.success{padding:2rem}
+  form,.success{padding:2.1rem}
   .footer-grid{grid-template-columns:1.4fr 1fr 1fr}
-  footer{padding-bottom:3rem}
-  .sticky-cta{display:none}
 }
 @media (min-width:980px){
-  .hero-grid{grid-template-columns:1.18fr .82fr;align-items:center;padding:4.8rem 0 5.2rem}
-  .art{min-height:590px}
+  .hero-grid{grid-template-columns:1.12fr .88fr;align-items:center;padding:9.5rem 0 6rem}
   .section-head{grid-template-columns:1.25fr .75fr;align-items:end}
-  .section-head p{justify-self:end}
-  .intake-grid{grid-template-columns:.85fr 1.15fr;gap:3.5rem}
+  .section-head p.lede{justify-self:end}
+  .intake-grid{grid-template-columns:.85fr 1.15fr;gap:3.6rem}
   .intake-copy{position:sticky;top:2rem}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  .marquee-track{animation:none;flex-wrap:wrap;width:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .arch img,.marquee-track,.badge svg.ring{animation:none}
+  .marquee-track{flex-wrap:wrap;width:auto}
   .reveal{opacity:1;transform:none}
+  .reveal-img{clip-path:none}
+  .hero-copy>*,.hero-media{animation:none}
 }
 </style>
 </head>
 <body>
 
 <header class="topbar">
-  <div class="wrap topbar-inner">
-    <a class="logo" href="#top" aria-label="Bombshell Salon home">
+  <div class="wrap topbar-in">
+    <a class="logo" href="#top" aria-label="Bombshell Salon — back to top">
       <span class="logo-mark" aria-hidden="true">B</span>
-      <span><b>Bombshell</b><span>Salon · Santa Monica</span></span>
+      <span><b>Bombshell</b><small>Salon · Santa Monica</small></span>
     </a>
     <nav class="top-meta" aria-label="Salon details">
-      <span>2431 Main St, Santa Monica 90405</span>
+      <span>2431 Main St, Santa Monica</span>
       <span>Thu 9am–7pm</span>
       <a href="tel:+13104500440">(310) 450-0440</a>
     </nav>
-    <a class="btn btn-gold" href="#intake" style="padding:.68rem 1rem">Request appointment</a>
+    <a class="btn btn-gold top-cta" href="#intake">Start a consult</a>
   </div>
 </header>
 
 <main id="top">
+
   <!-- HERO -->
   <div class="hero">
     <div class="wrap hero-grid">
-      <div class="hero-copy reveal">
-        <span class="demo-pill"><i aria-hidden="true"></i> Concept demo</span>
-        <h1>Bomb<span class="gold">shell</span><em>salon, Santa Monica</em></h1>
-        <p class="hero-lede">A premium Main Street salon led in the room by founder <strong>Eric Torres</strong> — precision cuts, balayage, smoothing and scalp care from a team of seven stylists.</p>
+      <div class="hero-copy">
+        <span class="demo-pill"><i aria-hidden="true"></i> Demo concept</span>
+        <h1>New here? Start with a consult, <em>not a cold call.</em></h1>
+        <p class="hero-lede">Tell Bombshell about your hair first — service, history, an inspiration photo — and let the salon come back prepared. Founder <strong>Eric Torres</strong> works in the salon with <strong>seven stylists</strong> on Main Street.</p>
         <div class="hero-actions">
-          <a class="btn btn-gold" href="#intake">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-            Request appointment
+          <a class="btn btn-gold" href="#intake">Start your consult
+            <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn btn-outline" href="tel:+13104500440">
+          <a class="btn btn-ghost" href="tel:+13104500440">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             (310) 450-0440
           </a>
         </div>
         <div class="hero-proof" aria-label="Salon highlights">
           <span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>4.7 · 106 reviews</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"/></svg>7 stylists</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"/></svg>Eric + 7 stylists</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>2431 Main St</span>
         </div>
       </div>
 
-      <div class="art reveal" role="img" aria-label="Editorial illustration of flowing hair in champagne gold and blush tones">
-        <div class="art-glow" aria-hidden="true"></div>
-        <svg class="art-face" viewBox="0 0 320 430" fill="none" aria-hidden="true">
-          <!-- flowing hair strands: pure SVG art, no external image -->
-          <path d="M160 18 C70 40 42 130 58 225 C70 300 48 360 78 412" stroke="#c6a15b" stroke-width="3" stroke-linecap="round"/>
-          <path d="M160 18 C250 40 278 130 262 225 C250 300 272 360 242 412" stroke="#e9cdbd" stroke-width="3" stroke-linecap="round"/>
-          <path d="M160 30 C92 58 72 140 88 228 C100 296 82 352 106 400" stroke="#f7f1e8" stroke-width="2" stroke-linecap="round" opacity=".75"/>
-          <path d="M160 30 C228 58 248 140 232 228 C220 296 238 352 214 400" stroke="#c6a15b" stroke-width="2" stroke-linecap="round" opacity=".8"/>
-          <path d="M160 44 C118 72 106 132 116 205 C124 268 112 330 132 382" stroke="#e9cdbd" stroke-width="2" stroke-linecap="round" opacity=".65"/>
-          <path d="M160 44 C202 72 214 132 204 205 C196 268 208 330 188 382" stroke="#f7f1e8" stroke-width="2" stroke-linecap="round" opacity=".55"/>
-          <ellipse cx="160" cy="150" rx="52" ry="68" stroke="#f7f1e8" stroke-width="2.5"/>
-          <path d="M132 146q10-7 20 0M168 146q10-7 20 0" stroke="#f7f1e8" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M160 152v22q-5 6 3 8M142 196q18 12 36 0" stroke="#e9cdbd" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M108 108q52-42 104 0" stroke="#c6a15b" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="160" cy="58" r="5" fill="#c6a15b"/>
-          <path d="M96 300q64 34 128 0" stroke="#c6a15b" stroke-width="2" stroke-linecap="round" opacity=".7"/>
-        </svg>
-        <div class="art-caption">
-          <p>Good hair,<br>done properly.</p>
-          <small>Main Street<br>Est. in the salon<br>Thu 9–7</small>
+      <div class="hero-media">
+        <div class="arch-frame" aria-hidden="true"></div>
+        <figure class="arch">
+          <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1200&q=80&auto=format&fit=crop" alt="Elegant salon interior with styling chairs and mirrors" fetchpriority="high">
+          <figcaption class="arch-cap">
+            <p>Good hair,<br>done properly.</p>
+            <small>Main Street<br>Santa Monica<br>Thu 9–7</small>
+          </figcaption>
+        </figure>
+        <div class="badge" aria-hidden="true">
+          <span class="disc"></span>
+          <svg class="ring" viewBox="0 0 120 120">
+            <defs><path id="badgeCircle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+            <text><textPath href="#badgeCircle">Bombshell · Santa Monica · </textPath></text>
+          </svg>
+          <span class="star">4.7★</span>
         </div>
       </div>
       <span class="vertical" aria-hidden="true">Precision · Colour · Care</span>
@@ -299,38 +371,56 @@ footer a{color:#fff;font-weight:700}
   <!-- MARQUEE -->
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track" id="marqueeTrack">
-      <span>Precision cuts <b>✦</b></span><span>Balayage <b>✦</b></span><span>Smoothing <b>✦</b></span><span>Scalp treatments <b>✦</b></span><span>Santa Monica <b>✦</b></span><span>7 stylists <b>✦</b></span>
+      <span>Precision cuts <b>✦</b></span><span>Balayage <b>✦</b></span><span>Smoothing <b>✦</b></span><span>Scalp treatments <b>✦</b></span><span>Main St, Santa Monica <b>✦</b></span><span>Eric + 7 stylists <b>✦</b></span>
     </div>
   </div>
 
   <!-- PROOF -->
-  <section aria-labelledby="proof-heading" style="padding-bottom:0">
+  <section class="proof" aria-labelledby="proof-heading">
     <div class="wrap">
       <div class="section-head reveal">
         <div>
           <p class="eyebrow">The salon</p>
-          <h2 id="proof-heading">Premium, <em>not precious.</em></h2>
+          <h2 id="proof-heading">Booked on reputation. <em>Easy to start.</em></h2>
         </div>
-        <p>What a new client needs up front: where you are, when to come, who is in the room, and how to start — without having to call just to ask the basics.</p>
+        <p class="lede">Everything a new client needs up front — where, when, who is in the room — plus a way in that does not start with explaining your hair history cold over the phone.</p>
       </div>
       <div class="stats reveal" aria-label="Bombshell Salon at a glance">
-        <div class="stat"><strong>4.7★</strong><span>Across 106 reviews</span></div>
+        <div class="stat"><strong>4.7<em>★</em></strong><span>Across 106 reviews</span></div>
         <div class="stat"><strong>7</strong><span>Stylists in the salon</span></div>
         <div class="stat"><strong>Eric</strong><span>Founder Eric Torres, working in salon</span></div>
-        <div class="stat"><strong>Thu</strong><span>9am–7pm · 2431 Main St, 90405</span></div>
+        <div class="stat"><strong>Thu</strong><span>9am–7pm · 2431 Main St, Santa Monica</span></div>
       </div>
     </div>
   </section>
 
+  <!-- GALLERY -->
+  <section class="gallery" aria-label="Salon imagery">
+    <div class="wrap gal-grid">
+      <figure class="gal reveal-img">
+        <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=1200&q=80&auto=format&fit=crop" alt="Client having her hair washed and styled in a salon" loading="lazy">
+        <figcaption><small>In the chair</small>The consult comes first.</figcaption>
+      </figure>
+      <figure class="gal reveal-img" style="--d:.15s">
+        <img src="https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?w=1200&q=80&auto=format&fit=crop" alt="Long, glossy styled hair" loading="lazy">
+        <figcaption><small>Colour &amp; finish</small>Light, placed by hand.</figcaption>
+      </figure>
+      <figure class="gal reveal-img" style="--d:.3s">
+        <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=1200&q=80&auto=format&fit=crop" alt="Stylist cutting a client's hair with precision" loading="lazy">
+        <figcaption><small>Precision</small>Shape before length.</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <!-- SERVICES -->
-  <section class="services" aria-labelledby="services-heading">
+  <section aria-labelledby="services-heading" style="padding-top:1.4rem">
     <div class="wrap">
       <div class="section-head reveal">
         <div>
           <p class="eyebrow">Services</p>
           <h2 id="services-heading">Start with <em>the hair.</em></h2>
         </div>
-        <p>Four clear ways in. Tell us where your hair is now and where you want it to go — the intake below does the rest. Pricing is confirmed with the salon, not guessed here.</p>
+        <p class="lede">Four clear ways in. Pick one in the consult form — or say “not sure” and describe the result. This concept lists no prices; the salon confirms details with you directly.</p>
       </div>
 
       <div class="service-grid">
@@ -338,67 +428,63 @@ footer a{color:#fff;font-weight:700}
           <div class="card-top"><span class="num">01</span><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"/></svg></span></div>
           <h3>Precision cuts</h3>
           <p>Shape first. A cut built around your texture, growth pattern and how you actually wear it day to day.</p>
-          <a href="#intake" data-service="Precision cut">Request a cut <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#intake" data-service="Precision cut">Start with a cut <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
 
-        <article class="card reveal">
-          <div class="card-top"><span class="num">02</span><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></span></div>
+        <article class="card reveal" style="--d:.12s">
+          <div class="card-top"><span class="num">02</span><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></span></div>
           <h3>Balayage</h3>
-          <p>Hand-painted light with a soft grow-out. Bring inspiration photos — we will talk honestly about what your hair can do.</p>
-          <a href="#intake" data-service="Balayage">Request balayage <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <p>Hand-painted light with a soft grow-out. Send an inspiration photo first — and your colour history, so the plan is honest.</p>
+          <a href="#intake" data-service="Balayage">Start with balayage <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
 
-        <article class="card reveal">
+        <article class="card reveal" style="--d:.12s">
           <div class="card-top"><span class="num">03</span><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4c6 5 10 11 16 16M4 10c4 3.4 7 6.6 10 10M14 4c-1 4 1 7 5 9"/></svg></span></div>
           <h3>Smoothing</h3>
-          <p>Less frizz, easier mornings. A smoothing conversation starts with your history — colour, heat and what has been done before.</p>
-          <a href="#intake" data-service="Smoothing">Request smoothing <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <p>Less frizz, easier mornings. The conversation starts with your history — colour, heat, and what has been done before.</p>
+          <a href="#intake" data-service="Smoothing">Start with smoothing <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
 
-        <article class="card reveal">
+        <article class="card reveal" style="--d:.24s">
           <div class="card-top"><span class="num">04</span><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c5-2 8-6.5 8-12V5l-8-3-8 3v5c0 5.5 3 10 8 12Z"/><path d="M9 12l2 2 4-4"/></svg></span></div>
           <h3>Scalp treatments</h3>
-          <p>Care at the root. Tell us what your scalp has been doing lately and we will match the treatment to it.</p>
-          <a href="#intake" data-service="Scalp treatment">Request scalp care <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <p>Care at the root. Say what your scalp has been doing lately and the treatment can be matched to it.</p>
+          <a href="#intake" data-service="Scalp treatment">Start with scalp care <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
       </div>
-      <p class="note reveal"><strong>Not sure which one?</strong> Choose “Not sure — advise me” in the intake and describe the result you want. That is a perfectly good place to start.</p>
+      <p class="note reveal"><strong>Not sure which one?</strong> Choose “Not sure — advise me” in the form and describe the result you want. That is a perfectly good place to start.</p>
     </div>
   </section>
 
-  <!-- VISIT / FOUNDER -->
-  <section class="dark" aria-labelledby="visit-heading">
+  <!-- HOW IT WORKS -->
+  <section class="how" aria-labelledby="how-heading">
     <div class="wrap">
       <div class="section-head reveal">
         <div>
-          <p class="eyebrow">Founder in the room</p>
-          <h2 id="visit-heading">Eric Torres, <em>on the floor.</em></h2>
+          <p class="eyebrow">How it works</p>
+          <h2 id="how-heading">No cold call. <em>Three easy steps.</em></h2>
         </div>
-        <p>Bombshell is not an absentee brand. Founder Eric Torres works in the salon with a team of seven stylists on Main Street in Santa Monica.</p>
+        <p class="lede">Today a new client has to phone and explain their hair from scratch. This flips it: the story arrives first, the salon replies ready.</p>
       </div>
-
-      <div class="visit-grid">
-        <article class="visit-card reveal">
-          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
-          <h3>Find us</h3>
-          <p>2431 Main St<br>Santa Monica, CA 90405</p>
+      <div class="steps">
+        <article class="step reveal">
+          <b>01</b>
+          <h3>Tell us your hair</h3>
+          <p>Pick a service, add your hair history and an inspiration photo, and tap the days that suit you. Two minutes, on your phone.</p>
+          <span class="tag">The consult form ↓</span>
         </article>
-        <article class="visit-card reveal">
-          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-          <h3>Thursday hours</h3>
-          <p>Thursday · 9am–7pm<br>Call to confirm availability for your visit.</p>
+        <article class="step reveal" style="--d:.15s">
+          <b>02</b>
+          <h3>We match your stylist</h3>
+          <p>With your history in hand, the salon can match you to the right stylist among the seven — before you ever sit down.</p>
+          <span class="tag">Eric + 7 stylists</span>
         </article>
-        <article class="visit-card reveal">
-          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
-          <h3>Prefer to talk?</h3>
-          <p><a href="tel:+13104500440">(310) 450-0440</a><br>Or send the intake and let the salon come back prepared.</p>
+        <article class="step reveal" style="--d:.3s">
+          <b>03</b>
+          <h3>We text to confirm</h3>
+          <p>You get a text back to lock in the day and time. Prefer to talk it through? Call <a href="tel:+13104500440" style="color:#fff;font-weight:800">(310) 450-0440</a> anytime.</p>
+          <span class="tag">No phone tag</span>
         </article>
-      </div>
-
-      <div class="steps reveal" aria-label="How a first visit works">
-        <div class="step"><b>01</b><div><h3>Tell us the hair story</h3><p>Service, history, inspiration photo and the days that suit you — two minutes, no phone tag.</p></div></div>
-        <div class="step"><b>02</b><div><h3>The salon replies prepared</h3><p>With your history in hand, the right stylist and timing can be matched before you sit down.</p></div></div>
-        <div class="step"><b>03</b><div><h3>Come in, consult, then cut</h3><p>Nothing starts until the plan for your hair makes sense to you in the chair.</p></div></div>
       </div>
     </div>
   </section>
@@ -407,52 +493,42 @@ footer a{color:#fff;font-weight:700}
   <section class="intake" id="intake" aria-labelledby="intake-heading">
     <div class="wrap intake-grid">
       <div class="intake-copy reveal">
-        <p class="eyebrow" style="color:var(--gold-dark)">New clients</p>
-        <h2 id="intake-heading" class="serif" style="font-size:clamp(2.5rem,8vw,4.4rem);line-height:.95;margin:.7rem 0 0;font-weight:900">Request an <em style="color:var(--gold-dark)">appointment.</em></h2>
-        <p style="color:var(--muted);max-width:30rem">This replaces “call and hope” with a proper first step: your service, your hair history and a photo of where you want to land.</p>
-        <blockquote>“The best first appointment starts before you walk in.”<cite>— The idea behind this concept</cite></blockquote>
+        <p class="eyebrow">New-client consult</p>
+        <h2 id="intake-heading">Send the hair story <em>first.</em></h2>
+        <p>This is the section to point new clients at: service, history, inspiration photo and preferred days — everything the salon would otherwise have to pull out of a cold phone call.</p>
+        <figure class="intake-photo reveal-img">
+          <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=1200&q=80&auto=format&fit=crop" alt="Professional salon tools laid out ready for styling" loading="lazy">
+          <figcaption>Prepared before you arrive.</figcaption>
+        </figure>
         <p class="note"><strong>Demo note:</strong> this form is a concept only. Nothing you enter here is sent or stored.</p>
       </div>
 
-      <div>
+      <div class="reveal" style="--d:.15s">
         <form id="intakeForm" novalidate aria-describedby="formDemoNote">
+          <div class="progress" aria-hidden="true"><i id="prog1"></i><i id="prog2"></i><i id="prog3"></i></div>
           <div class="form-head">
             <div>
-              <h3>New-client intake</h3>
+              <h3>Start your consult</h3>
               <p id="formDemoNote">Demo form — for concept review only. Nothing is sent.</p>
             </div>
             <span class="demo-tag">Demo</span>
           </div>
 
-          <div class="field">
-            <label for="name">Your name *</label>
-            <input id="name" name="name" type="text" autocomplete="name" placeholder="e.g. Jordan Lee" aria-describedby="nameError" required>
-            <p class="error" id="nameError" role="alert">Please add your name.</p>
-          </div>
-
-          <div class="field">
-            <label for="phone">Mobile phone *</label>
-            <p class="hint">So the salon can reply about timing.</p>
-            <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(310) 555-0123" aria-describedby="phoneError" required>
-            <p class="error" id="phoneError" role="alert">Please add a valid phone number (at least 10 digits).</p>
-          </div>
-
-          <div class="field">
-            <label for="service">Service you want *</label>
-            <select id="service" name="service" aria-describedby="serviceError" required>
-              <option value="">Choose a service…</option>
-              <option>Precision cut</option>
-              <option>Balayage</option>
-              <option>Smoothing</option>
-              <option>Scalp treatment</option>
-              <option>Not sure — advise me</option>
-            </select>
-            <p class="error" id="serviceError" role="alert">Please choose a service — “Not sure” is fine.</p>
-          </div>
+          <fieldset>
+            <legend>What are you coming in for? *</legend>
+            <div class="chips" id="serviceChips">
+              <label class="chip"><input type="radio" name="service" value="Precision cut"><span>Precision cut</span></label>
+              <label class="chip"><input type="radio" name="service" value="Balayage"><span>Balayage</span></label>
+              <label class="chip"><input type="radio" name="service" value="Smoothing"><span>Smoothing</span></label>
+              <label class="chip"><input type="radio" name="service" value="Scalp treatment"><span>Scalp treatment</span></label>
+              <label class="chip"><input type="radio" name="service" value="Not sure — advise me"><span>Not sure — advise me</span></label>
+            </div>
+            <p class="error" id="serviceError" role="alert">Please pick a service — “Not sure” is fine.</p>
+          </fieldset>
 
           <div class="field">
             <label for="history">Your hair history</label>
-            <p class="hint">Colour, bleach, smoothing, extensions, heat — anything done in the last year helps.</p>
+            <p class="hint">Colour, bleach, smoothing, extensions, heat — anything done in the last year helps the match.</p>
             <textarea id="history" name="history" placeholder="e.g. Balayage 8 months ago, box dye before that, I heat-style most days…"></textarea>
           </div>
 
@@ -473,7 +549,7 @@ footer a{color:#fff;font-weight:700}
 
           <fieldset>
             <legend>Preferred days *</legend>
-            <p class="hint">Pick any that usually work. The salon confirms actual availability.</p>
+            <p class="hint">Tap any that usually work. The salon confirms actual availability by text.</p>
             <div class="chips" id="dayChips">
               <label class="chip"><input type="checkbox" name="days" value="Monday"><span>Mon</span></label>
               <label class="chip"><input type="checkbox" name="days" value="Tuesday"><span>Tue</span></label>
@@ -487,28 +563,104 @@ footer a{color:#fff;font-weight:700}
           </fieldset>
 
           <div class="field">
-            <label for="note">First-visit note</label>
-            <p class="hint">Anything else? Timing, sensitivities, a hard stop, “please don’t take much length”…</p>
-            <textarea id="note" name="note" placeholder="e.g. First visit, a little nervous about going lighter. Afternoons are easiest."></textarea>
+            <label for="name">Your name *</label>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="e.g. Jordan Lee" aria-describedby="nameError" required>
+            <p class="error" id="nameError" role="alert">Please add your name.</p>
+          </div>
+
+          <div class="field">
+            <label for="phone">Mobile phone *</label>
+            <p class="hint">For the confirmation text.</p>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(310) 555-0123" aria-describedby="phoneError" required>
+            <p class="error" id="phoneError" role="alert">Please add a valid phone number (at least 10 digits).</p>
           </div>
 
           <button class="btn btn-dark submit" type="submit">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
-            Send request (demo)
+            Send consult request (demo)
           </button>
           <p class="form-foot">Concept demo only — submitting shows a summary here. Nothing leaves this page.</p>
         </form>
 
         <div class="success" id="success" tabindex="-1" role="status" aria-live="polite">
-          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
           <h3>That’s the idea.</h3>
-          <p><strong>Demo only — nothing was sent to Bombshell Salon.</strong> In the live version, this is exactly what the salon would receive before replying:</p>
+          <p><strong>Demo only — nothing was sent to Bombshell Salon.</strong> In the live version, this is exactly what the salon would receive before texting you back:</p>
           <dl class="summary" id="summary"></dl>
           <div class="success-actions">
             <a class="btn btn-gold" href="tel:+13104500440">Call (310) 450-0440</a>
             <button class="btn btn-dark" type="button" id="againBtn">Start again</button>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOURS / LOCATION / FAQ -->
+  <section aria-labelledby="visit-heading" style="padding-top:2.2rem">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">Visit</p>
+          <h2 id="visit-heading">Main Street, <em>Santa Monica.</em></h2>
+        </div>
+        <p class="lede">Founder Eric Torres works in the salon with a team of seven stylists. Here is what is confirmed — anything else, just ask.</p>
+      </div>
+
+      <div class="visit-grid">
+        <article class="visit-card reveal">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <h3>Find us</h3>
+          <p>2431 Main St<br>Santa Monica, CA 90405</p>
+        </article>
+        <article class="visit-card reveal" style="--d:.12s">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <h3>Thursday hours</h3>
+          <p>Thursday · 9am–7pm<br>Call to confirm availability and other days.</p>
+        </article>
+        <article class="visit-card reveal" style="--d:.24s">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <h3>Prefer to talk?</h3>
+          <p><a href="tel:+13104500440">(310) 450-0440</a><br>Or send the consult form and let the salon come back prepared.</p>
+        </article>
+      </div>
+
+      <div class="faq reveal" aria-label="Frequently asked questions">
+        <details>
+          <summary>What happens after I send the form?<span class="plus" aria-hidden="true">+</span></summary>
+          <p>The salon reads your service, hair history and inspiration photo, matches you with a stylist, and texts you to confirm a day and time. No explaining your hair cold on the phone. <em>(In this demo, nothing is actually sent — it shows you the summary instead.)</em></p>
+        </details>
+        <details>
+          <summary>Do I need an inspiration photo?<span class="plus" aria-hidden="true">+</span></summary>
+          <p>No — it is optional. It just helps: one photo of where you want your hair to land says more than five minutes of describing it.</p>
+        </details>
+        <details>
+          <summary>I don’t know which service I need.<span class="plus" aria-hidden="true">+</span></summary>
+          <p>Pick “Not sure — advise me” and describe the result in your hair-history note. That is exactly what the consult is for.</p>
+        </details>
+        <details>
+          <summary>What if my plans change?<span class="plus" aria-hidden="true">+</span></summary>
+          <p>Please give the salon as much notice as you can — a quick call to <a href="tel:+13104500440">(310) 450-0440</a> helps them offer the spot to someone else.</p>
+        </details>
+        <details>
+          <summary>Where are the prices?<span class="plus" aria-hidden="true">+</span></summary>
+          <p>This concept does not list prices. Ask the salon when they text or call to confirm, and they will walk you through it for your hair.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final" id="finalCta" aria-labelledby="final-heading">
+    <div class="wrap reveal">
+      <p class="eyebrow" style="color:var(--gold2)">Bombshell Salon · 2431 Main St</p>
+      <h2 id="final-heading">Your best hair starts <em>before the chair.</em></h2>
+      <p>Send the consult, get matched with a stylist, and walk in already understood.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#intake">Start your consult
+          <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="tel:+13104500440">Call (310) 450-0440</a>
       </div>
     </div>
   </section>
@@ -521,26 +673,26 @@ footer a{color:#fff;font-weight:700}
       <p>Precision cuts · Balayage · Smoothing · Scalp treatments</p>
     </div>
     <div>
-      <p class="eyebrow" style="color:var(--gold)">Visit</p>
+      <p class="eyebrow" style="color:var(--gold2)">Visit</p>
       <p>2431 Main St<br>Santa Monica, CA 90405<br>Thursday 9am–7pm</p>
     </div>
     <div>
-      <p class="eyebrow" style="color:var(--gold)">Contact</p>
-      <p><a href="tel:+13104500440">(310) 450-0440</a><br><a href="#intake">Request appointment</a></p>
+      <p class="eyebrow" style="color:var(--gold2)">Contact</p>
+      <p><a href="tel:+13104500440">(310) 450-0440</a><br><a href="#intake">Start your consult</a></p>
     </div>
   </div>
-  <div class="wrap footer-small" style="margin-top:2rem">
-    <span>Concept demo built for Bombshell Salon</span>
-    <span>Demo only — details shown are from the concept brief; confirm hours, pricing and availability with the salon.</span>
+  <div class="wrap footer-small">
+    <span><strong style="color:#fff">Demo concept by Paul</strong> — built for Bombshell Salon to show a new-client consult intake. Not the salon’s live website; nothing submitted here is sent or stored.</span>
+    <span>Concept imagery via <a href="https://unsplash.com" rel="noopener">Unsplash</a> (photos by the Unsplash community; not photos of Bombshell Salon). Details shown are from the concept brief — confirm hours, pricing and availability with the salon.</span>
   </div>
 </footer>
 
-<nav class="sticky-cta" aria-label="Quick actions">
+<nav class="sticky-cta" id="stickyCta" aria-label="Quick actions">
   <a class="primary" href="#intake">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-    Request appointment
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
+    Start your consult
   </a>
-  <a class="call" href="tel:+13104500440">
+  <a class="call" href="tel:+13104500440" aria-label="Call Bombshell Salon at (310) 450-0440">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
     Call
   </a>
@@ -551,12 +703,12 @@ footer a{color:#fff;font-weight:700}
   "use strict";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* Duplicate marquee content for a seamless loop */
+  /* Seamless marquee loop */
   var track = document.getElementById("marqueeTrack");
   if(track && !reduced){ track.innerHTML += track.innerHTML; }
 
-  /* Reveal on scroll */
-  var revealEls = document.querySelectorAll(".reveal");
+  /* Scroll-reveal with stagger (via --d custom property) */
+  var revealEls = document.querySelectorAll(".reveal, .reveal-img");
   if(reduced || !("IntersectionObserver" in window)){
     revealEls.forEach(function(el){ el.classList.add("in"); });
   } else {
@@ -564,17 +716,45 @@ footer a{color:#fff;font-weight:700}
       entries.forEach(function(entry){
         if(entry.isIntersecting){ entry.target.classList.add("in"); io.unobserve(entry.target); }
       });
-    }, {threshold:.12});
+    }, {threshold:.12, rootMargin:"0px 0px -6% 0px"});
     revealEls.forEach(function(el){ io.observe(el); });
   }
 
-  /* Service cards preselect the intake service */
-  var serviceSelect = document.getElementById("service");
-  document.querySelectorAll("[data-service]").forEach(function(link){
-    link.addEventListener("click", function(){
-      serviceSelect.value = link.getAttribute("data-service");
-      clearError(serviceSelect, "serviceError");
+  /* Sticky CTA morph: widens + reveals Call after the hero;
+     tucks away while the form or final CTA is on screen */
+  var sticky = document.getElementById("stickyCta");
+  var ticking = false;
+  function onScroll(){
+    sticky.classList.toggle("scrolled", window.scrollY > window.innerHeight * 0.55);
+    ticking = false;
+  }
+  window.addEventListener("scroll", function(){
+    if(!ticking){ ticking = true; window.requestAnimationFrame(onScroll); }
+  }, {passive:true});
+  onScroll();
+
+  if("IntersectionObserver" in window){
+    var tuckTargets = [document.getElementById("intake"), document.getElementById("finalCta")];
+    var visible = new Set();
+    var tuckIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){ visible.add(entry.target); } else { visible.delete(entry.target); }
+      });
+      sticky.classList.toggle("tucked", visible.size > 0);
+    }, {threshold:.18});
+    tuckTargets.forEach(function(el){ if(el){ tuckIo.observe(el); } });
+  }
+
+  /* Service cards preselect the matching chip */
+  function selectService(value){
+    document.querySelectorAll('input[name="service"]').forEach(function(radio){
+      radio.checked = (radio.value === value);
     });
+    document.getElementById("serviceError").classList.remove("show");
+    updateProgress();
+  }
+  document.querySelectorAll("[data-service]").forEach(function(link){
+    link.addEventListener("click", function(){ selectService(link.getAttribute("data-service")); });
   });
 
   /* Inspiration photo preview (client-side only) */
@@ -583,7 +763,6 @@ footer a{color:#fff;font-weight:700}
   var photoImg = document.getElementById("photoImg");
   var photoName = document.getElementById("photoName");
   var objectUrl = null;
-
   function clearPhoto(){
     if(objectUrl){ URL.revokeObjectURL(objectUrl); objectUrl = null; }
     photoInput.value = "";
@@ -602,28 +781,49 @@ footer a{color:#fff;font-weight:700}
   });
   document.getElementById("photoRemove").addEventListener("click", clearPhoto);
 
-  /* Validation helpers */
+  /* Progress segments: service / days / contact */
+  var nameInput = document.getElementById("name");
+  var phoneInput = document.getElementById("phone");
+  function updateProgress(){
+    var service = document.querySelector('input[name="service"]:checked');
+    var days = document.querySelectorAll('input[name="days"]:checked').length;
+    var contact = nameInput.value.trim().length >= 2 && phoneInput.value.replace(/\D/g,"").length >= 10;
+    document.getElementById("prog1").classList.toggle("done", !!service);
+    document.getElementById("prog2").classList.toggle("done", days > 0);
+    document.getElementById("prog3").classList.toggle("done", contact);
+  }
+
+  /* Validation */
   function setError(input, errorId, invalid){
     var err = document.getElementById(errorId);
     if(err){ err.classList.toggle("show", invalid); }
-    if(input){ input.setAttribute("aria-invalid", invalid ? "true" : "false"); }
+    if(input){
+      input.setAttribute("aria-invalid", invalid ? "true" : "false");
+      if(invalid && !reduced){
+        input.classList.remove("shake");
+        void input.offsetWidth;
+        input.classList.add("shake");
+      }
+    }
     return !invalid;
   }
-  function clearError(input, errorId){ setError(input, errorId, false); }
 
-  var form = document.getElementById("intakeForm");
-  var success = document.getElementById("success");
-  var summary = document.getElementById("summary");
-  var nameInput = document.getElementById("name");
-  var phoneInput = document.getElementById("phone");
-
-  [nameInput, phoneInput, serviceSelect].forEach(function(input){
-    input.addEventListener("input", function(){ input.setAttribute("aria-invalid","false"); });
-    input.addEventListener("change", function(){ input.setAttribute("aria-invalid","false"); });
+  document.querySelectorAll('input[name="service"]').forEach(function(radio){
+    radio.addEventListener("change", function(){
+      document.getElementById("serviceError").classList.remove("show");
+      updateProgress();
+    });
   });
   document.querySelectorAll('input[name="days"]').forEach(function(box){
     box.addEventListener("change", function(){
       document.getElementById("daysError").classList.remove("show");
+      updateProgress();
+    });
+  });
+  [nameInput, phoneInput].forEach(function(input){
+    input.addEventListener("input", function(){
+      input.setAttribute("aria-invalid","false");
+      updateProgress();
     });
   });
 
@@ -633,55 +833,64 @@ footer a{color:#fff;font-weight:700}
     });
   }
 
+  var form = document.getElementById("intakeForm");
+  var success = document.getElementById("success");
+  var summary = document.getElementById("summary");
+
   form.addEventListener("submit", function(event){
     event.preventDefault();
 
+    var serviceEl = document.querySelector('input[name="service"]:checked');
+    var days = Array.prototype.slice.call(document.querySelectorAll('input[name="days"]:checked'))
+      .map(function(box){ return box.value; });
     var name = nameInput.value.trim();
     var phone = phoneInput.value.trim();
     var digits = phone.replace(/\D/g, "");
-    var service = serviceSelect.value;
-    var days = Array.prototype.slice.call(document.querySelectorAll('input[name="days"]:checked'))
-      .map(function(box){ return box.value; });
 
     var checks = [
+      {ok:setError(null, "serviceError", !serviceEl), el:document.querySelector('input[name="service"]')},
+      {ok:setError(null, "daysError", days.length === 0), el:document.querySelector('input[name="days"]')},
       {ok:setError(nameInput, "nameError", name.length < 2), el:nameInput},
-      {ok:setError(phoneInput, "phoneError", digits.length < 10), el:phoneInput},
-      {ok:setError(serviceSelect, "serviceError", !service), el:serviceSelect},
-      {ok:setError(null, "daysError", days.length === 0), el:document.querySelector('input[name="days"]')}
+      {ok:setError(phoneInput, "phoneError", digits.length < 10), el:phoneInput}
     ];
     var firstBad = checks.filter(function(c){ return !c.ok; })[0];
     if(firstBad){ firstBad.el.focus(); return; }
 
     var history = document.getElementById("history").value.trim();
-    var note = document.getElementById("note").value.trim();
     var photoFile = photoInput.files && photoInput.files[0];
-
     var rows = [
+      ["Service", serviceEl.value],
+      ["Preferred days", days.join(", ")],
       ["Name", name],
       ["Phone", phone],
-      ["Service", service],
-      ["Preferred days", days.join(", ")],
       ["Hair history", history || "—"],
-      ["Inspiration photo", photoFile ? photoFile.name + " (previewed on device only)" : "None added"],
-      ["First-visit note", note || "—"]
+      ["Inspiration photo", photoFile ? photoFile.name + " (previewed on device only)" : "None added"]
     ];
     summary.innerHTML = rows.map(function(row){
       return "<div><dt>" + esc(row[0]) + "</dt><dd>" + esc(row[1]) + "</dd></div>";
     }).join("");
 
-    form.style.display = "none";
-    success.classList.add("show");
-    success.focus({preventScroll:false});
-    success.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"center"});
+    function showSuccess(){
+      form.style.display = "none";
+      form.classList.remove("leaving");
+      success.classList.add("show");
+      success.focus({preventScroll:true});
+      success.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"center"});
+    }
+    if(reduced){ showSuccess(); }
+    else { form.classList.add("leaving"); window.setTimeout(showSuccess, 420); }
   });
 
   document.getElementById("againBtn").addEventListener("click", function(){
     form.reset();
     clearPhoto();
+    updateProgress();
     success.classList.remove("show");
     form.style.display = "";
-    nameInput.focus();
+    form.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"center"});
   });
+
+  updateProgress();
 })();
 </script>
 </body>

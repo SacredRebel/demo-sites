@@ -1,198 +1,339 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Boulevard Coffee — Venice | Concept Demo</title>
-<meta name="description" content="Concept demo for Boulevard Coffee, 2321 Abbot Kinney Blvd, Venice. Espresso, matcha, smoothies and house-made pastries on the patio.">
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boulevard Coffee — Venice | Menu, Hours & Order Ahead</title>
+<meta name="description" content="Boulevard Coffee, 2321 Abbot Kinney Blvd, Venice. Espresso, matcha, smoothies and house-made pastries on the patio. Menu, hours and order-ahead in five seconds.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--cream:#fff6e8;--paper:#fffdf7;--ink:#2b1a12;--brown:#4a2c1a;--sage:#6f8262;--olive:#46573c;--sun:#e9a13b;--clay:#c96f3b;--line:#e7d8bf;--muted:#6b5748;--r:22px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Outfit,system-ui,sans-serif;line-height:1.55;padding-bottom:78px}
+:root{--cream:#fff6e8;--paper:#fffdf7;--ink:#2b1a12;--brown:#4a2c1a;--sage:#6f8262;--olive:#3f5236;--sun:#e9a13b;--clay:#c96f3b;--line:#e7d8bf;--muted:#6b5748;--r:24px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Outfit,system-ui,sans-serif;line-height:1.55;padding-bottom:84px;overflow-x:hidden}
 a{color:inherit}:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:8px}
-.wrap{width:min(1120px,100% - 36px);margin:auto}
-.top{background:var(--ink);color:#ffe9c4;text-align:center;font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:9px 14px}
-header{position:sticky;top:0;z-index:20;background:rgba(255,246,232,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.wrap{width:min(1140px,100% - 36px);margin:auto}
+.top{background:var(--ink);color:#ffe9c4;text-align:center;font-size:.8rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:9px 14px;position:relative;z-index:30}
+header{position:sticky;top:0;z-index:25;background:rgba(255,246,232,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0}
 .logo{display:flex;align-items:center;gap:11px;text-decoration:none}.mark{width:44px;height:44px;border-radius:50%;background:var(--sun);display:grid;place-items:center;border:2px solid var(--ink);flex:none}
-.logo b{font-family:Fraunces,serif;font-size:1.28rem;line-height:.95;display:block}.logo small{letter-spacing:.18em;text-transform:uppercase;font-size:.65rem;font-weight:800;color:var(--olive)}
-.links{display:none;gap:22px;font-weight:700;font-size:.94rem}.links a{text-decoration:none}.links a:hover{color:var(--clay)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:2px solid var(--ink);border-radius:999px;padding:12px 20px;font-weight:800;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s,color .2s;font-family:inherit;font-size:1rem}
-.btn:hover{transform:translateY(-2px)}.btn.primary{background:var(--ink);color:#fff6e8}.btn.sun{background:var(--sun);color:var(--ink)}.btn.ghost{background:transparent;color:var(--ink)}
-.hero{padding:42px 0 34px;overflow:hidden}
-.eyebrow{display:inline-flex;gap:8px;align-items:center;background:#e9efdd;border:1px solid #cbd8b8;color:var(--olive);font-weight:800;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
-h1,h2,h3{font-family:Fraunces,serif;line-height:.98;margin:0}h1{font-size:clamp(3.2rem,13vw,6.8rem);font-weight:900;letter-spacing:-.03em;margin:18px 0}h1 em{color:var(--clay);font-weight:600}
-.lede{font-size:1.14rem;color:var(--muted);max-width:34rem}.hero-grid{display:grid;gap:34px}
-.meta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}.chip{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-weight:700;font-size:.9rem}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.art{position:relative;min-height:430px;background:linear-gradient(180deg,#f7d99a 0%,#f3e2ba 52%,#dfe6cf 52.2%,#b9c7a3 100%);border:2px solid var(--ink);border-radius:190px 190px 28px 28px;overflow:hidden;box-shadow:10px 10px 0 var(--sage)}
-.art svg{position:absolute;inset:0;width:100%;height:100%}
-.badge{position:absolute;left:18px;bottom:18px;background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:12px 14px;max-width:250px;box-shadow:5px 5px 0 rgba(43,26,18,.9)}
-.badge b{font-family:Fraunces,serif;font-size:1.05rem}.badge p{margin:2px 0 0;font-size:.88rem;color:var(--muted)}
-.marquee{background:var(--olive);color:#fff6e8;overflow:hidden;padding:13px 0;transform:rotate(-1deg) scale(1.02);margin:18px 0 8px}
-.track{display:flex;gap:34px;width:max-content;animation:slide 26s linear infinite;font-family:Fraunces,serif;font-size:1.25rem;white-space:nowrap}
+.mark svg{animation:spin 24s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.logo b{font-family:Fraunces,serif;font-size:1.3rem;line-height:.95;display:block}.logo small{letter-spacing:.18em;text-transform:uppercase;font-size:.64rem;font-weight:800;color:var(--olive)}
+.links{display:none;gap:24px;font-weight:700}.links a{text-decoration:none}.links a:hover{color:var(--clay)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:2px solid var(--ink);border-radius:999px;padding:13px 22px;font-weight:800;text-decoration:none;cursor:pointer;transition:transform .22s,box-shadow .22s,background .22s;font-family:inherit;font-size:1rem}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(43,26,18,.18)}
+.btn.primary{background:var(--ink);color:var(--cream)}.btn.sun{background:var(--sun);color:var(--ink)}.btn.ghost{background:rgba(255,253,247,.85)}
+/* HERO */
+.hero{position:relative;min-height:88svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero-media{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.hero-media img{width:100%;height:100%;object-fit:cover;animation:kenburns 22s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1) translateY(0)}to{transform:scale(1.12) translateY(-2.5%)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(43,26,18,.08) 30%,rgba(43,26,18,.55) 68%,rgba(43,26,18,.88))}
+.hero-in{padding:120px 0 54px;color:var(--cream);width:min(1140px,100% - 36px);margin:auto}
+.rise{opacity:0;transform:translateY(28px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.rise.d1{animation-delay:.12s}.rise.d2{animation-delay:.26s}.rise.d3{animation-delay:.4s}.rise.d4{animation-delay:.55s}
+@keyframes rise{to{opacity:1;transform:none}}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:rgba(255,246,232,.92);color:var(--olive);font-weight:800;font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;padding:8px 14px;border-radius:999px}
+h1,h2,h3{font-family:Fraunces,serif;line-height:.97;margin:0}
+h1{font-size:clamp(3.4rem,12vw,7.2rem);font-weight:900;letter-spacing:-.03em;margin:20px 0 16px;text-wrap:balance}
+h1 em{color:var(--sun);font-weight:600}
+.lede{font-size:clamp(1.08rem,2.6vw,1.3rem);max-width:36rem;color:#ffeeda;margin:0}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero-note{margin-top:16px;font-weight:700;color:#ffe9c4}
+.steam{position:absolute;right:6%;bottom:34%;z-index:1;opacity:.9;pointer-events:none}
+.steam path{stroke-dasharray:60;animation:steam 3.4s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:1.1s}
+@keyframes steam{0%{stroke-dashoffset:60;opacity:0}35%{opacity:.95}100%{stroke-dashoffset:-60;opacity:0}}
+/* PROOF + MARQUEE */
+.proof{background:var(--paper);border-bottom:1px solid var(--line)}
+.proof-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;padding:22px 0}
+.proof-grid div{text-align:center;padding:8px}.proof-grid b{font-family:Fraunces,serif;font-size:1.55rem;display:block;line-height:1.05}
+.proof-grid span{color:var(--muted);font-size:.9rem;font-weight:600}
+.marquee{background:var(--olive);color:var(--cream);overflow:hidden;padding:14px 0;transform:rotate(-1.1deg) scale(1.03);margin:26px 0 4px}
+.track{display:flex;gap:36px;width:max-content;animation:slide 28s linear infinite;font-family:Fraunces,serif;font-size:1.3rem;white-space:nowrap}
 @keyframes slide{to{transform:translateX(-50%)}}
-section{padding:58px 0}.kicker{letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--clay);font-size:.78rem}
-h2{font-size:clamp(2.3rem,8vw,4rem);letter-spacing:-.02em;margin:10px 0 14px}.sub{color:var(--muted);max-width:38rem;font-size:1.05rem}
-.menu{display:grid;gap:16px;margin-top:30px}
-.card{background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r);padding:24px;transition:transform .22s,box-shadow .22s}.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(74,44,26,.12)}
-.icon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;margin-bottom:16px}.i1{background:#f7ddb2}.i2{background:#dfe8cf}.i3{background:#f3cdb5}.i4{background:#e8dcc3}
-.card h3{font-size:1.55rem;margin-bottom:8px}.card p{color:var(--muted);margin:0}.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}.tags span{font-size:.8rem;font-weight:700;background:var(--cream);border:1px solid var(--line);padding:5px 9px;border-radius:999px}
-.split{display:grid;gap:22px;align-items:stretch}
-.panel{border-radius:28px;padding:30px}.panel.dark{background:var(--ink);color:#fff6e8}.panel.dark p{color:#e8d8c2}.panel.light{background:#e9efdd;border:1.5px solid #cbd8b8}
-.panel h3{font-size:2rem;margin-bottom:12px}.list{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:13px}.list li{display:flex;gap:11px;align-items:flex-start}.list svg{flex:none;margin-top:3px}
-.visit{display:grid;gap:16px;margin-top:28px}.visit .card{display:flex;gap:16px}.visit .icon{margin:0;flex:none}
-.formwrap{background:var(--paper);border:2px solid var(--ink);border-radius:30px;padding:26px;box-shadow:8px 8px 0 var(--sun)}
-.toggle{display:grid;grid-template-columns:1fr 1fr;background:var(--cream);border:1.5px solid var(--line);border-radius:999px;padding:5px;margin:20px 0 24px}
-.toggle button{border:0;background:transparent;padding:12px 8px;border-radius:999px;font:inherit;font-weight:800;cursor:pointer;color:var(--muted);transition:.2s}
-.toggle button[aria-pressed="true"]{background:var(--ink);color:#fff6e8}
+/* SECTIONS */
+section{padding:64px 0}.kicker{letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--clay);font-size:.78rem;margin:0}
+h2{font-size:clamp(2.4rem,8vw,4.2rem);letter-spacing:-.02em;margin:10px 0 14px;text-wrap:balance}h2 em{color:var(--clay)}
+.sub{color:var(--muted);max-width:40rem;font-size:1.07rem;margin:0}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.menu{display:grid;gap:18px;margin-top:34px}
+.card{background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 20px 38px rgba(74,44,26,.16)}
+.card figure{margin:0;height:210px;overflow:hidden;position:relative}
+.card figure img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.card:hover figure img{transform:scale(1.09)}
+.card figure figcaption{position:absolute;left:14px;bottom:12px;background:rgba(255,246,232,.94);border-radius:999px;padding:5px 12px;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--olive)}
+.card-body{padding:22px}.card h3{font-size:1.6rem;margin-bottom:8px}.card p{color:var(--muted);margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}.tags span{font-size:.8rem;font-weight:700;background:var(--cream);border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+/* STEPS */
+.steps-wrap{background:var(--ink);color:var(--cream);border-radius:36px;padding:40px 26px;position:relative;overflow:hidden}
+.steps-wrap .sub{color:#e8d8c2}.steps-wrap .kicker{color:var(--sun)}
+.steps{display:grid;gap:18px;margin-top:32px}
+.step{background:rgba(255,246,232,.07);border:1px solid rgba(255,233,196,.25);border-radius:22px;padding:24px;transition:transform .3s,background .3s}
+.step:hover{transform:translateY(-5px);background:rgba(255,246,232,.12)}
+.step .num{font-family:Fraunces,serif;font-size:2.6rem;font-weight:900;color:var(--sun);line-height:1}
+.step h3{font-size:1.45rem;margin:12px 0 8px}.step p{color:#e8d8c2;margin:0}
+.sun-deco{position:absolute;right:-70px;top:-70px;opacity:.28;animation:spin 50s linear infinite;pointer-events:none}
+/* FORM */
+.split{display:grid;gap:30px;align-items:start}
+.list{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px;color:var(--muted);font-weight:600}
+.list li{display:flex;gap:11px}.list svg{flex:none;margin-top:3px}
+.formwrap{background:var(--paper);border:2px solid var(--ink);border-radius:30px;padding:26px;box-shadow:9px 9px 0 var(--sun)}
+.toggle{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--cream);border:1.5px solid var(--line);border-radius:999px;padding:5px;margin:20px 0 24px}
+.toggle .pill{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);background:var(--ink);border-radius:999px;transition:transform .38s cubic-bezier(.3,.8,.3,1)}
+.toggle.catering .pill{transform:translateX(100%)}
+.toggle button{position:relative;z-index:1;border:0;background:transparent;padding:12px 8px;border-radius:999px;font:inherit;font-weight:800;cursor:pointer;color:var(--muted);transition:color .3s}
+.toggle button[aria-pressed="true"]{color:var(--cream)}
+.panel-swap{transition:opacity .25s,transform .25s}.panel-swap.swap{opacity:0;transform:translateY(8px)}
 .grid{display:grid;gap:16px}label{font-weight:800;font-size:.92rem;display:block;margin-bottom:7px}label span{color:var(--clay)}
-input,select,textarea{width:100%;border:1.5px solid #d8c6a8;background:#fffdf7;border-radius:14px;padding:13px 14px;font:inherit;color:var(--ink)}
-input:focus,select:focus,textarea:focus{outline:3px solid #f2c879;border-color:var(--clay)}
-.err{color:#a12c1a;font-size:.86rem;font-weight:700;margin-top:5px;display:none}.field.invalid input,.field.invalid textarea{border-color:#a12c1a}.field.invalid .err{display:block}
-.note{font-size:.88rem;color:var(--muted);background:var(--cream);border:1px dashed #d8c6a8;border-radius:14px;padding:12px 14px}
-.success{display:none;background:#e9efdd;border:1.5px solid var(--sage);border-radius:18px;padding:20px;margin-top:20px}.success.show{display:block}.success h3{font-size:1.5rem;margin-bottom:8px}.success dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:14px 0}.success dt{font-weight:800}.success dd{margin:0}
-footer{background:var(--ink);color:#e8d8c2;padding:44px 0 34px}footer b{font-family:Fraunces,serif;color:#fff6e8;font-size:1.6rem}footer a{color:#f2c879}
-.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:grid;grid-template-columns:1.35fr 1fr;gap:10px;background:rgba(255,253,247,.94);backdrop-filter:blur(10px);border:1.5px solid var(--line);border-radius:999px;padding:7px;box-shadow:0 12px 32px rgba(43,26,18,.22)}
-.sticky a{text-align:center;text-decoration:none;font-weight:800;border-radius:999px;padding:12px 8px}.sticky a:first-child{background:var(--ink);color:#fff6e8}.sticky a:last-child{color:var(--ink)}
-@media(min-width:760px){body{padding-bottom:0}.links{display:flex}.hero{padding:70px 0 54px}.hero-grid{grid-template-columns:1.08fr .92fr;align-items:center}.menu{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr 1fr}.full{grid-column:1/-1}.visit{grid-template-columns:repeat(3,1fr)}.sticky{display:none}.formwrap{padding:38px}}
-@media(min-width:1020px){.menu{grid-template-columns:repeat(4,1fr)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-</style>
-</head>
+input,textarea{width:100%;border:1.5px solid #d8c6a8;background:var(--paper);border-radius:14px;padding:13px 14px;font:inherit;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus{outline:none;border-color:var(--clay);box-shadow:0 0 0 4px #f2c87966}
+.err{color:#a12c1a;font-size:.86rem;font-weight:700;margin:5px 0 0;display:none}
+.field.invalid input,.field.invalid textarea{border-color:#a12c1a}.field.invalid .err{display:block}
+.note{font-size:.88rem;color:var(--muted);background:var(--cream);border:1px dashed #d8c6a8;border-radius:14px;padding:12px 14px;margin:16px 0}
+.success{display:none;background:#e9efdd;border:1.5px solid var(--sage);border-radius:18px;padding:20px;margin-top:20px}
+.success.show{display:block;animation:rise .55s ease}.success h3{font-size:1.55rem;margin-bottom:8px}
+.success dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:14px 0}.success dt{font-weight:800}.success dd{margin:0}
+/* VISIT / FAQ */
+.visit{display:grid;gap:16px;margin-top:30px}
+.vcard{background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r);padding:24px;transition:transform .3s,box-shadow .3s}
+.vcard:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(74,44,26,.12)}
+.vcard h3{font-size:1.35rem;margin-bottom:6px}.vcard p{color:var(--muted);margin:0}
+.faq{margin-top:26px;display:grid;gap:12px}
+details{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:18px 20px}
+summary{font-weight:800;cursor:pointer;font-family:Fraunces,serif;font-size:1.12rem}
+details p{color:var(--muted);margin:10px 0 0}
+/* FINAL */
+.final{position:relative;border-radius:36px;overflow:hidden;padding:64px 28px;color:var(--cream);text-align:center;isolation:isolate}
+.final img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.final::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(43,26,18,.72)}
+.final h2{color:var(--cream)}.final p{color:#ffeeda;max-width:34rem;margin:0 auto}
+.final .ctas{justify-content:center}
+footer{background:var(--ink);color:#e8d8c2;padding:46px 0 36px;margin-top:64px}
+footer b{font-family:Fraunces,serif;color:var(--cream);font-size:1.7rem}footer a{color:#f2c879}
+.credits{font-size:.82rem;color:#bda98f}
+/* STICKY CTA morph */
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:grid;grid-template-columns:1.4fr 1fr;gap:8px;background:rgba(255,253,247,.95);backdrop-filter:blur(12px);border:1.5px solid var(--line);border-radius:999px;padding:7px;box-shadow:0 14px 34px rgba(43,26,18,.25);transition:transform .45s cubic-bezier(.3,.8,.3,1),opacity .45s}
+.sticky a{text-align:center;text-decoration:none;font-weight:800;border-radius:999px;padding:13px 8px;transition:background .3s}
+.sticky a:first-child{background:var(--ink);color:var(--cream)}
+.sticky.compact{left:auto;grid-template-columns:auto}
+.sticky.compact a:last-child{display:none}
+.sticky.hide{transform:translateY(120%);opacity:0;pointer-events:none}
+@media(min-width:760px){
+ body{padding-bottom:0}.links{display:flex}.proof-grid{grid-template-columns:repeat(4,1fr)}
+ .menu{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(3,1fr)}
+ .split{grid-template-columns:1fr 1.05fr}.grid{grid-template-columns:1fr 1fr}.full{grid-column:1/-1}
+ .visit{grid-template-columns:repeat(3,1fr)}.formwrap{padding:38px}.steps-wrap{padding:52px 44px}
+ .sticky{left:auto;right:22px;bottom:22px;width:380px}
+ .sticky.compact{width:auto}
+}
+@media(min-width:1040px){.menu{grid-template-columns:repeat(4,1fr)}.card figure{height:190px}}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ .reveal,.rise{opacity:1;transform:none}.hero-media img{animation:none}
+}
+</style></head>
 <body>
 <div class="top">Concept demo — not the live Boulevard Coffee website</div>
 <header><div class="wrap nav">
 <a class="logo" href="#top" aria-label="Boulevard Coffee home"><span class="mark" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2b1a12" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span><b>Boulevard</b><small>Coffee · Venice</small></span></a>
-<nav class="links" aria-label="Main"><a href="#menu">Menu</a><a href="#house">House-made</a><a href="#visit">Visit</a><a href="#order">Order ahead</a></nav>
+<nav class="links" aria-label="Main"><a href="#menu">Menu</a><a href="#how">Order ahead</a><a href="#visit">Visit</a><a href="#faq">FAQ</a></nav>
 <a class="btn sun" href="#order">Order ahead</a>
 </div></header>
 
 <main id="top">
-<div class="wrap hero"><div class="hero-grid">
-<div>
-<span class="eyebrow">☀ Abbot Kinney · Patio mornings</span>
-<h1>Slow coffee,<br><em>sunny</em> Venice<br>mornings.</h1>
-<p class="lede">Espresso, matcha, smoothies and pastries made in-house — on the patio at 2321 Abbot Kinney Blvd. Order ahead, skip the wait, stay for the sun.</p>
-<div class="meta"><span class="chip">★ 4.7 · 86 reviews</span><span class="chip">Thu 6:30am–4pm</span><span class="chip">House-made syrups</span><span class="chip">Patio seating</span></div>
-<div class="ctas"><a class="btn primary" href="#order">Order ahead →</a><a class="btn ghost" href="https://instagram.com/boulevard.venice" target="_blank" rel="noopener">@boulevard.venice</a></div>
-<p style="color:var(--muted);font-size:.92rem">Co-founded by Billy Meakes · ~10K on Instagram</p>
-</div>
-<div class="art" role="img" aria-label="Illustration of a sunny Venice coffee patio with a cup, umbrella and palm leaves">
-<svg viewBox="0 0 500 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<circle cx="365" cy="118" r="62" fill="#e9a13b" stroke="#2b1a12" stroke-width="3"/>
-<g stroke="#2b1a12" stroke-width="3" stroke-linecap="round"><path d="M365 28v-14M365 222v-14M275 118h-14M469 118h-14M301 54l-10-10M439 192l-10-10M429 54l10-10M291 192l10-10"/></g>
-<path d="M40 300 Q130 230 250 300 T470 300" fill="none" stroke="#46573c" stroke-width="5" stroke-linecap="round"/>
-<g fill="#6f8262" stroke="#2b1a12" stroke-width="2.5"><ellipse cx="92" cy="268" rx="34" ry="15" transform="rotate(-28 92 268)"/><ellipse cx="180" cy="252" rx="34" ry="15" transform="rotate(18 180 252)"/><ellipse cx="330" cy="258" rx="34" ry="15" transform="rotate(-18 330 258)"/><ellipse cx="422" cy="272" rx="34" ry="15" transform="rotate(26 422 272)"/></g>
-<path d="M250 318 L128 420 Q250 382 372 420 Z" fill="#c96f3b" stroke="#2b1a12" stroke-width="3" stroke-linejoin="round"/>
-<path d="M250 318v150" stroke="#2b1a12" stroke-width="5" stroke-linecap="round"/>
-<ellipse cx="250" cy="478" rx="118" ry="16" fill="#fff6e8" stroke="#2b1a12" stroke-width="3"/>
-<g><path d="M198 424h92l-10 52H208z" fill="#fffdf7" stroke="#2b1a12" stroke-width="3" stroke-linejoin="round"/><path d="M290 436q34 4 24 24q-8 16-30 10" fill="none" stroke="#2b1a12" stroke-width="3"/><path d="M222 402q10-14 0-28M252 402q10-14 0-28" fill="none" stroke="#6f8262" stroke-width="4" stroke-linecap="round"/><circle cx="244" cy="450" r="13" fill="#e9a13b" stroke="#2b1a12" stroke-width="2.5"/></g>
-<g fill="#fffdf7" stroke="#2b1a12" stroke-width="2.5"><circle cx="112" cy="150" r="7"/><circle cx="150" cy="112" r="5"/><circle cx="72" cy="196" r="5"/></g>
-</svg>
-<div class="badge"><b>Made here, not shipped in.</b><p>Pastries &amp; syrups from our own kitchen, every morning.</p></div>
-</div>
+<!-- HERO -->
+<div class="hero">
+<div class="hero-media"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=1800&auto=format&fit=crop" alt="Warm sunlit coffee shop interior with wooden tables, ready for a slow Venice morning" fetchpriority="high"></div>
+<svg class="steam" width="70" height="110" viewBox="0 0 70 110" fill="none" stroke="#fff6e8" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M22 100 q12-18 0-36 q-12-18 0-36"/><path d="M48 100 q12-18 0-36 q-12-18 0-36"/></svg>
+<div class="hero-in">
+<span class="eyebrow rise">☀ Abbot Kinney · Patio mornings</span>
+<h1 class="rise d1">Menu, hours,<br>order ahead —<br><em>in five seconds.</em></h1>
+<p class="lede rise d2">Espresso, matcha, smoothies and pastries made in-house at Boulevard Coffee, 2321 Abbot Kinney Blvd. No digging through Instagram. Find it, order it, skip the line.</p>
+<div class="ctas rise d3"><a class="btn sun" href="#order">Order ahead — skip the line →</a><a class="btn ghost" href="#menu">See the menu</a></div>
+<p class="hero-note rise d4">★ 4.7 from 86 reviews · Thu 6:30am–4pm · House-made pastries &amp; syrups</p>
 </div></div>
 
-<div class="marquee" aria-hidden="true"><div class="track"><span>Espresso ✦ Matcha ✦ Smoothies ✦ House-made pastries ✦ Patio ✦ Abbot Kinney ✦&nbsp;</span><span>Espresso ✦ Matcha ✦ Smoothies ✦ House-made pastries ✦ Patio ✦ Abbot Kinney ✦&nbsp;</span></div></div>
+<!-- PROOF -->
+<div class="proof"><div class="wrap proof-grid">
+<div><b>4.7 ★</b><span>86 reviews</span></div>
+<div><b>Abbot Kinney</b><span>2321 Blvd, Venice</span></div>
+<div><b>House-made</b><span>Pastries &amp; syrups</span></div>
+<div><b>~10K</b><span>@boulevard.venice</span></div>
+</div></div>
 
+<div class="marquee" aria-hidden="true"><div class="track">
+<span>Espresso ✦ Matcha ✦ Smoothies ✦ High-protein ✦ House-made pastries ✦ Patio ✦ Abbot Kinney ✦&nbsp;</span>
+<span>Espresso ✦ Matcha ✦ Smoothies ✦ High-protein ✦ House-made pastries ✦ Patio ✦ Abbot Kinney ✦&nbsp;</span>
+</div></div>
+
+<!-- MENU -->
 <section id="menu"><div class="wrap">
-<p class="kicker">The board</p><h2>What we pour &amp; bake</h2>
-<p class="sub">The highlights regulars come back for. Full board in store — ask us what's fresh today.</p>
+<p class="kicker reveal">The board</p>
+<h2 class="reveal">What we pour <em>&amp; bake</em></h2>
+<p class="sub reveal">The highlights regulars come back for — finally on a page, not buried in a feed. Full board in store; ask what's fresh today.</p>
 <div class="menu">
-<article class="card"><div class="icon i1"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4a2c1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg></div><h3>Espresso drinks</h3><p>The classics, pulled properly — straight, milky, iced, however your morning goes.</p><div class="tags"><span>Espresso</span><span>Latte</span><span>Cappuccino</span><span>Iced</span></div></article>
-<article class="card"><div class="icon i2"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#46573c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 10-10 3-.5 6 0 6 0s-.5 7-3 11c-1.6 2.6-4 4-6 4Z"/><path d="M4 21c4-6 8-10 12-12"/></svg></div><h3>Matcha</h3><p>Whisked to order, earthy and bright — lovely with our house-made syrups.</p><div class="tags"><span>Hot</span><span>Iced</span><span>House syrups</span></div></article>
-<article class="card"><div class="icon i3"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8a3d16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l-1.5 18h-9Z"/><path d="M6.5 10h11M14 3l3-2"/></svg></div><h3>Smoothies &amp; protein</h3><p>Fresh-blended smoothies, including our high-protein line for post-beach, post-workout mornings.</p><div class="tags"><span>Fresh-blended</span><span>High-protein</span></div></article>
-<article class="card"><div class="icon i4"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4a2c1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 6 0 0 1 16 0c0 5-3 10-8 10S4 15 4 10Z"/><path d="M8 10c1 2 1 5 0 7M16 10c-1 2-1 5 0 7M12 8v10"/></svg></div><h3>House-made pastries</h3><p>Baked in-house and gone when they're gone. Get here early — or order ahead.</p><div class="tags"><span>Baked daily</span><span>While they last</span></div></article>
+<article class="card reveal"><figure><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=900&auto=format&fit=crop" alt="Latte with rosetta latte art in a ceramic cup" loading="lazy"><figcaption>Espresso</figcaption></figure>
+<div class="card-body"><h3>Espresso drinks</h3><p>The classics, pulled properly — straight, milky, iced, however your morning goes. Sweeten it with a syrup we made here.</p><div class="tags"><span>Espresso</span><span>Latte</span><span>Cappuccino</span><span>Iced</span></div></div></article>
+
+<article class="card reveal"><figure><img src="https://images.unsplash.com/photo-1536256263959-770b48d82b0a?q=80&w=900&auto=format&fit=crop" alt="Bright green matcha latte being whisked and poured" loading="lazy"><figcaption>Matcha</figcaption></figure>
+<div class="card-body"><h3>Matcha</h3><p>Whisked to order, earthy and bright. Lovely hot, lovely iced, lovely with house-made syrup.</p><div class="tags"><span>Hot</span><span>Iced</span><span>House syrups</span></div></div></article>
+
+<article class="card reveal"><figure><img src="https://images.unsplash.com/photo-1505252585461-04db1eb84625?q=80&w=900&auto=format&fit=crop" alt="Colorful fresh smoothies in glass jars with fruit" loading="lazy"><figcaption>Smoothies</figcaption></figure>
+<div class="card-body"><h3>Smoothies &amp; protein</h3><p>Fresh-blended smoothies, including our high-protein line — post-beach, post-workout, or just because.</p><div class="tags"><span>Fresh-blended</span><span>High-protein</span></div></div></article>
+
+<article class="card reveal"><figure><img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=900&auto=format&fit=crop" alt="Golden flaky croissants fresh from the oven" loading="lazy"><figcaption>House-made</figcaption></figure>
+<div class="card-body"><h3>House-made pastries</h3><p>Baked in-house and gone when they're gone. Get here early — or order ahead and we'll hold yours.</p><div class="tags"><span>Baked in-house</span><span>While they last</span></div></div></article>
 </div></div></section>
 
-<section id="house" style="padding-top:10px"><div class="wrap"><div class="split">
-<div class="panel dark"><p class="kicker" style="color:#f2c879">House-made, honestly</p><h3>Syrups &amp; pastries from our kitchen</h3><p>No mystery bottles, no day-old case. What sweetens your drink and sits beside it was made here.</p>
+<!-- HOW -->
+<section id="how" style="padding-top:8px"><div class="wrap">
+<div class="steps-wrap reveal">
+<svg class="sun-deco" width="240" height="240" viewBox="0 0 24 24" fill="none" stroke="#e9a13b" stroke-width=".7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+<p class="kicker">Skip the line</p>
+<h2>How order-ahead works</h2>
+<p class="sub">Everything used to live on Instagram — menu, hours, all of it. Now it's here, and your coffee can be waiting instead of the other way around.</p>
+<div class="steps">
+<div class="step"><div class="num">1</div><h3>Tell us your order</h3><p>Drinks, pastries, pickup time, name and phone. Thirty seconds, no account, no app.</p></div>
+<div class="step"><div class="num">2</div><h3>We confirm back</h3><p>Boulevard confirms your pickup — or your catering date and headcount for events.</p></div>
+<div class="step"><div class="num">3</div><h3>Grab &amp; go (or stay)</h3><p>Skip the queue on Abbot Kinney, then take it to the patio and let the morning slow down.</p></div>
+</div></div></div></section>
+
+<!-- ORDER FORM -->
+<section id="order" style="padding-top:8px"><div class="wrap"><div class="split">
+<div class="reveal">
+<p class="kicker">Order ahead · Catering &amp; events</p>
+<h2>Your usual, <em>waiting for you</em></h2>
+<p class="sub">Co-founded by Billy Meakes, Boulevard is a neighborhood ritual — patio, house-made everything, ~10K people following along. This page just makes the ritual easier to join.</p>
 <ul class="list">
-<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e9a13b" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>House-made syrups for espresso &amp; matcha</li>
-<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e9a13b" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Pastries baked in-house</li>
-<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e9a13b" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>High-protein smoothie line</li></ul></div>
-<div class="panel light"><p class="kicker">The patio</p><h3>Abbot Kinney, at table height</h3><p style="color:var(--muted)">Grab a seat outside, watch the boulevard go by, let the morning take its time. Dogs, laptops, second coffees — all part of the ritual.</p>
-<div class="ctas"><a class="btn primary" href="https://instagram.com/boulevard.venice" target="_blank" rel="noopener">See it on Instagram</a></div>
-<p style="color:var(--muted);font-size:.92rem">★ 4.7 from 86 reviews · ~10K followers at @boulevard.venice</p></div>
-</div></div></section>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6f8262" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Order ahead for pickup at 2321 Abbot Kinney Blvd</li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6f8262" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Catering &amp; events — coffee, matcha and pastries for your crew</li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6f8262" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Demo form — nothing is sent or charged</li>
+</ul></div>
 
-<section id="visit" style="padding-top:10px"><div class="wrap">
-<p class="kicker">Visit</p><h2>Find the sun</h2>
-<div class="visit">
-<div class="card"><div class="icon i1"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4a2c1a" stroke-width="2" stroke-linecap="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div><div><h3 style="font-size:1.25rem">2321 Abbot Kinney Blvd</h3><p>Venice, CA 90291</p></div></div>
-<div class="card"><div class="icon i2"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#46573c" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><h3 style="font-size:1.25rem">Thursday hours</h3><p>6:30am–4pm<br><small>Check Instagram for daily hours.</small></p></div></div>
-<div class="card"><div class="icon i3"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8a3d16" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="#8a3d16"/></svg></div><div><h3 style="font-size:1.25rem">@boulevard.venice</h3><p><a href="https://instagram.com/boulevard.venice" target="_blank" rel="noopener">Follow along →</a></p></div></div>
-</div></div></section>
-
-<section id="order" style="padding-top:10px"><div class="wrap"><div class="split" style="align-items:start">
-<div><p class="kicker">Skip the line · Feed the crew</p><h2>Order ahead, or bring Boulevard to your event</h2>
-<p class="sub">Tell us what you need and when. We'll confirm back — pastries for the office, coffee for a gathering, or just your usual waiting on the counter.</p>
-<ul class="list" style="color:var(--muted)">
-<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6f8262" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Order ahead for pickup on Abbot Kinney</li>
-<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6f8262" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Catering &amp; events — coffee, matcha, pastries</li>
-<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6f8262" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Demo form — nothing is sent or charged</li></ul></div>
-
-<div class="formwrap">
-<h3 style="font-size:1.7rem">Start a request</h3>
-<p style="color:var(--muted);margin:6px 0 0">Demo only — this form shows how it would work.</p>
-<div class="toggle" role="group" aria-label="Request type">
+<div class="formwrap reveal">
+<h3 style="font-size:1.75rem">Start a request</h3>
+<p style="color:var(--muted);margin:6px 0 0">Demo only — this shows exactly how it would work.</p>
+<div class="toggle" id="toggle" role="group" aria-label="Request type">
+<span class="pill" aria-hidden="true"></span>
 <button type="button" id="tab-order" aria-pressed="true">Order ahead</button>
 <button type="button" id="tab-catering" aria-pressed="false">Catering &amp; events</button>
 </div>
-<form id="reqForm" novalidate>
+<form id="reqForm" novalidate><div class="panel-swap" id="panelSwap">
 <div class="grid">
-<div class="field"><label for="name">Your name <span aria-hidden="true">*</span></label><input id="name" name="name" autocomplete="name" required placeholder="e.g. Maya"><p class="err" id="err-name">Please add your name.</p></div>
-<div class="field"><label for="phone">Phone <span aria-hidden="true">*</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="(310) 555-0100"><p class="err" id="err-phone">Please add a valid phone number.</p></div>
-<div class="field" id="whenField"><label for="when" id="whenLabel">Pickup time <span aria-hidden="true">*</span></label><input id="when" name="when" type="time" required><p class="err" id="err-when">Please pick a time / date.</p></div>
-<div class="field"><label for="count" id="countLabel">How many drinks / items?</label><input id="count" name="count" type="number" min="1" max="500" placeholder="e.g. 2"><p class="err" id="err-count">Enter a number of 1 or more.</p></div>
-<div class="field full"><label for="items" id="itemsLabel">What would you like? <span aria-hidden="true">*</span></label><textarea id="items" name="items" rows="3" required placeholder="e.g. 1 iced matcha with house syrup, 1 latte, 2 pastries"></textarea><p class="err" id="err-items">Tell us what you'd like.</p></div>
-<div class="field full"><label for="notes">Notes</label><textarea id="notes" name="notes" rows="2" placeholder="Allergies, milk preference, event details…"></textarea></div>
-</div>
-<p class="note" style="margin:16px 0">Demo-labeled concept: submitting shows a summary here only. No order is placed and no payment is taken.</p>
+<div class="field"><label for="name">Your name <span aria-hidden="true">*</span></label><input id="name" autocomplete="name" required placeholder="e.g. Maya"><p class="err">Please add your name.</p></div>
+<div class="field"><label for="phone">Phone <span aria-hidden="true">*</span></label><input id="phone" type="tel" autocomplete="tel" required placeholder="(310) 555-0100"><p class="err">Please add a valid phone number.</p></div>
+<div class="field"><label for="when" id="whenLabel">Pickup time <span aria-hidden="true">*</span></label><input id="when" type="time" required><p class="err">Please pick a time / date.</p></div>
+<div class="field"><label for="count" id="countLabel">How many drinks / items?</label><input id="count" type="number" min="1" max="500" placeholder="e.g. 2"><p class="err">Enter a number of 1 or more.</p></div>
+<div class="field full"><label for="items" id="itemsLabel">What would you like? <span aria-hidden="true">*</span></label><textarea id="items" rows="3" required placeholder="e.g. 1 iced matcha with house syrup, 1 latte, 2 pastries"></textarea><p class="err">Tell us what you'd like.</p></div>
+<div class="field full"><label for="notes">Notes</label><textarea id="notes" rows="2" placeholder="Allergies, milk preference, event details…"></textarea></div>
+</div></div>
+<p class="note">Demo-labeled concept: submitting shows a summary here only. No order is placed and no payment is taken.</p>
 <button class="btn primary" type="submit" style="width:100%" id="submitBtn">Request pickup →</button>
 <div class="success" id="success" role="status" aria-live="polite" tabindex="-1">
-<h3>☀ Request ready (demo)</h3><p style="margin:0;color:var(--muted)">Here's what Boulevard would receive:</p>
+<h3>☀ Request ready (demo)</h3>
+<p style="margin:0;color:var(--muted)">Here's what Boulevard would receive:</p>
 <dl id="summary"></dl>
 <button class="btn ghost" type="button" id="again">Start another request</button>
 </div>
 </form>
 </div>
 </div></div></section>
+
+<!-- VISIT + FAQ -->
+<section id="visit" style="padding-top:8px"><div class="wrap">
+<p class="kicker reveal">Visit</p><h2 class="reveal">Find the sun</h2>
+<div class="visit">
+<div class="vcard reveal"><h3>📍 2321 Abbot Kinney Blvd</h3><p>Venice, CA 90291 — patio seating out front, boulevard going by.</p></div>
+<div class="vcard reveal"><h3>🕡 Thursday 6:30am–4pm</h3><p>Early enough for first light, late enough for a slow afternoon. Check Instagram for other days' hours.</p></div>
+<div class="vcard reveal"><h3>📷 @boulevard.venice</h3><p>~10K followers, daily life from the bar. <a href="https://instagram.com/boulevard.venice" target="_blank" rel="noopener"><b>Follow along →</b></a></p></div>
+</div>
+
+<div class="faq" id="faq">
+<details class="reveal"><summary>Can I really skip the line?</summary><p>That's the point of order-ahead: send your order and pickup time, Boulevard confirms, and your drinks and pastries are ready when you arrive at 2321 Abbot Kinney Blvd.</p></details>
+<details class="reveal"><summary>What's made in-house?</summary><p>Pastries and syrups are house-made. Espresso drinks, matcha, and smoothies — including a high-protein line — round out the board.</p></details>
+<details class="reveal"><summary>Do you cater events?</summary><p>Use the Catering &amp; events tab above: event date, headcount, and what you're picturing. Boulevard confirms back with details.</p></details>
+<details class="reveal"><summary>Where do I see daily specials &amp; hours?</summary><p>On Instagram at <a href="https://instagram.com/boulevard.venice" target="_blank" rel="noopener">@boulevard.venice</a> — and now, the essentials live here too, so you don't have to scroll a feed to find them.</p></details>
+</div>
+</div></section>
+
+<!-- FINAL CTA -->
+<section style="padding-top:8px;padding-bottom:0"><div class="wrap">
+<div class="final reveal">
+<img class="bg" src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=1600&auto=format&fit=crop" alt="" loading="lazy" aria-hidden="true">
+<p class="kicker" style="color:var(--sun)">Boulevard Coffee · Venice</p>
+<h2>See you on the patio</h2>
+<p>Order ahead, skip the line, stay for the sun. Or follow the daily ritual on Instagram.</p>
+<div class="ctas"><a class="btn sun" href="#order">Order ahead →</a><a class="btn ghost" href="https://instagram.com/boulevard.venice" target="_blank" rel="noopener">@boulevard.venice</a></div>
+</div></div></section>
 </main>
 
 <footer><div class="wrap">
 <b>Boulevard Coffee</b>
-<p>2321 Abbot Kinney Blvd, Venice, CA 90291 · Thu 6:30am–4pm · <a href="https://instagram.com/boulevard.venice" target="_blank" rel="noopener">@boulevard.venice</a></p>
-<p style="font-size:.9rem">Concept demo built to show a possible website for Boulevard Coffee — replacing a site made of two screenshot images with a real menu, visit info, and order-ahead / catering intake. Not the live site; details should be confirmed with the business before launch. No prices or phone number are shown because they weren't reliably verified.</p>
+<p>2321 Abbot Kinney Blvd, Venice, CA 90291 · Thu 6:30am–4pm · <a href="https://instagram.com/boulevard.venice" target="_blank" rel="noopener">@boulevard.venice</a> · Co-founded by Billy Meakes</p>
+<p style="font-size:.92rem">Demo concept by Paul — a possible website for Boulevard Coffee, replacing a site made of two screenshot images (everything real buried on Instagram) with a findable menu, hours, and order-ahead / catering intake. Not the live site; details should be confirmed with the business before launch. No prices or phone number are shown because they weren't reliably verified.</p>
+<p class="credits">Photos: Unsplash (concept imagery, not Boulevard's own) — cafe interior, latte art, matcha, smoothies, croissants.</p>
 </div></footer>
 
-<nav class="sticky" aria-label="Quick actions"><a href="#order">Order ahead</a><a href="https://instagram.com/boulevard.venice" target="_blank" rel="noopener">Instagram</a></nav>
+<nav class="sticky" id="sticky" aria-label="Quick actions"><a href="#order">☀ Order ahead</a><a href="#menu">Menu</a></nav>
 
 <script>
 (function(){
-var mode='order';
+/* scroll reveal */
+var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
+ es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+},{threshold:.14,rootMargin:'0px 0px -6% 0px'}):null;
+document.querySelectorAll('.reveal').forEach(function(el,i){
+ el.style.transitionDelay=(i%4)*70+'ms';
+ if(io)io.observe(el);else el.classList.add('in');
+});
+/* sticky CTA morph: full bar in hero, compact pill mid-page, hidden over form/footer */
+var sticky=document.getElementById('sticky'),order=document.getElementById('order');
+function onScroll(){
+ var y=window.scrollY,vh=window.innerHeight;
+ var r=order.getBoundingClientRect();
+ var overForm=r.top<vh*.75&&r.bottom>vh*.25;
+ sticky.classList.toggle('hide',overForm||y+vh>document.body.scrollHeight-220);
+ sticky.classList.toggle('compact',y>vh*.85);
+}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+/* form toggle */
+var mode='order',toggle=document.getElementById('toggle'),panel=document.getElementById('panelSwap');
 var tabs={order:document.getElementById('tab-order'),catering:document.getElementById('tab-catering')};
 var when=document.getElementById('when'),whenLabel=document.getElementById('whenLabel'),
 countLabel=document.getElementById('countLabel'),itemsLabel=document.getElementById('itemsLabel'),
 submitBtn=document.getElementById('submitBtn'),items=document.getElementById('items');
-function setMode(m){mode=m;
- tabs.order.setAttribute('aria-pressed',m==='order');tabs.catering.setAttribute('aria-pressed',m==='catering');
- if(m==='order'){whenLabel.innerHTML='Pickup time <span aria-hidden="true">*</span>';when.type='time';
-  countLabel.textContent='How many drinks / items?';itemsLabel.innerHTML='What would you like? <span aria-hidden="true">*</span>';
-  items.placeholder='e.g. 1 iced matcha with house syrup, 1 latte, 2 pastries';submitBtn.textContent='Request pickup →';}
- else{whenLabel.innerHTML='Event date <span aria-hidden="true">*</span>';when.type='date';
-  countLabel.textContent='Headcount';itemsLabel.innerHTML='What are you picturing? <span aria-hidden="true">*</span>';
-  items.placeholder='e.g. Coffee + pastries for a morning shoot, matcha bar if possible';submitBtn.textContent='Request catering →';}
- document.getElementById('success').classList.remove('show');}
+function setMode(m){
+ if(m===mode)return;mode=m;
+ tabs.order.setAttribute('aria-pressed',m==='order');
+ tabs.catering.setAttribute('aria-pressed',m==='catering');
+ toggle.classList.toggle('catering',m==='catering');
+ panel.classList.add('swap');
+ setTimeout(function(){
+  if(m==='order'){
+   whenLabel.innerHTML='Pickup time <span aria-hidden="true">*</span>';when.type='time';
+   countLabel.textContent='How many drinks / items?';
+   itemsLabel.innerHTML='What would you like? <span aria-hidden="true">*</span>';
+   items.placeholder='e.g. 1 iced matcha with house syrup, 1 latte, 2 pastries';
+   submitBtn.textContent='Request pickup →';
+  }else{
+   whenLabel.innerHTML='Event date <span aria-hidden="true">*</span>';when.type='date';
+   countLabel.textContent='Headcount';
+   itemsLabel.innerHTML='What are you picturing? <span aria-hidden="true">*</span>';
+   items.placeholder='e.g. Coffee + pastries for a morning shoot, matcha if possible';
+   submitBtn.textContent='Request catering →';
+  }
+  when.value='';panel.classList.remove('swap');
+ },240);
+ document.getElementById('success').classList.remove('show');
+}
 tabs.order.addEventListener('click',function(){setMode('order')});
 tabs.catering.addEventListener('click',function(){setMode('catering')});
 function check(id,ok){var f=document.getElementById(id).closest('.field');f.classList.toggle('invalid',!ok);return ok;}
-document.getElementById('reqForm').addEventListener('submit',function(e){e.preventDefault();
+document.getElementById('reqForm').addEventListener('submit',function(e){
+ e.preventDefault();
  var name=document.getElementById('name'),phone=document.getElementById('phone'),
- count=document.getElementById('count'),notes=document.getElementById('notes');
- var ok=true;
+ count=document.getElementById('count'),notes=document.getElementById('notes'),ok=true;
  ok=check('name',name.value.trim().length>0)&&ok;
  ok=check('phone',phone.value.replace(/\D/g,'').length>=7)&&ok;
  ok=check('when',when.value!=='')&&ok;
@@ -202,22 +343,25 @@ document.getElementById('reqForm').addEventListener('submit',function(e){e.preve
  var whenText=when.value;
  if(mode==='order'){var p=when.value.split(':');var h=+p[0],ap=h>=12?'pm':'am';h=h%12||12;whenText=h+':'+p[1]+ap;}
  else{whenText=new Date(when.value+'T12:00:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'});}
- var rows=[['Type',mode==='order'?'Order ahead':'Catering & events'],['Name',name.value.trim()],['Phone',phone.value.trim()],
- [mode==='order'?'Pickup':'Event date',whenText]];
+ var rows=[['Type',mode==='order'?'Order ahead':'Catering & events'],['Name',name.value.trim()],
+ ['Phone',phone.value.trim()],[mode==='order'?'Pickup':'Event date',whenText]];
  if(count.value)rows.push([mode==='order'?'Items':'Headcount',count.value]);
  rows.push(['Request',items.value.trim()]);
  if(notes.value.trim())rows.push(['Notes',notes.value.trim()]);
  var dl=document.getElementById('summary');dl.innerHTML='';
  rows.forEach(function(r){var dt=document.createElement('dt');dt.textContent=r[0];
   var dd=document.createElement('dd');dd.textContent=r[1];dl.append(dt,dd);});
- var s=document.getElementById('success');s.classList.add('show');s.focus();});
+ var s=document.getElementById('success');s.classList.add('show');s.focus();
+});
 document.getElementById('again').addEventListener('click',function(){
  document.getElementById('reqForm').reset();
  document.querySelectorAll('.field.invalid').forEach(function(f){f.classList.remove('invalid')});
- document.getElementById('success').classList.remove('show');document.getElementById('name').focus();});
+ document.getElementById('success').classList.remove('show');
+ document.getElementById('name').focus();
+});
 ['name','phone','when','count','items'].forEach(function(id){
- document.getElementById(id).addEventListener('input',function(){this.closest('.field').classList.remove('invalid')});});
+ document.getElementById(id).addEventListener('input',function(){this.closest('.field').classList.remove('invalid')});
+});
 })();
 </script>
-</body>
-</html>
+</body></html>
