@@ -1,0 +1,1083 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>William Leaf Automotive — Venice, CA | Maintenance, Repair, Overhaul &amp; Diagnostics</title>
+<meta name="description" content="Family-owned since 1984 on Abbot Kinney Blvd, Venice. Maintenance, repair, overhaul and diagnostics. Tell us what the car is doing and request a callback.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12100d;
+    --ink-2:#1a1712;
+    --ink-3:#221d16;
+    --cream:#f3ecdc;
+    --cream-2:#e9dfc9;
+    --paper:#f7f1e2;
+    --brass:#d8a24a;
+    --brass-2:#e8bc6d;
+    --brass-dark:#7c5310;
+    --muted:#c9bda2;
+    --muted-2:#a99a7e;
+    --line:rgba(243,236,220,.16);
+    --line-strong:rgba(243,236,220,.34);
+    --error:#b3261e;
+    --ok:#276738;
+    --radius:18px;
+    --font-display:"Barlow Condensed","Arial Narrow",sans-serif;
+    --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--ink);color:var(--cream);
+    font-family:var(--font-body);font-size:16px;line-height:1.55;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    padding-bottom:86px;
+  }
+  ::selection{background:var(--brass);color:var(--ink)}
+  img,svg{display:block;max-width:100%}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--brass-2);outline-offset:3px;border-radius:4px}
+  .skip-link{
+    position:absolute;left:16px;top:-64px;z-index:200;background:var(--brass);color:var(--ink);
+    font-family:var(--font-mono);font-size:13px;font-weight:600;padding:10px 14px;border-radius:8px;
+    text-decoration:none;transition:transform 200ms ease,opacity 200ms ease;
+  }
+  .skip-link:focus{top:12px}
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+  .mono{font-family:var(--font-mono)}
+  .kicker{
+    font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--brass);
+  }
+  .js .reveal{opacity:0;transform:translateY(14px)}
+  .js .reveal.in{opacity:1;transform:none;transition:opacity 260ms ease,transform 260ms ease}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(18,16,13,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-in{display:flex;align-items:center;gap:14px;padding:12px 0}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto;min-width:0}
+  .brand-mark{
+    flex:0 0 auto;width:42px;height:42px;border:1.5px solid var(--brass);border-radius:50%;
+    display:grid;place-items:center;color:var(--brass);position:relative;
+  }
+  .brand-mark::after{content:"";position:absolute;inset:3px;border:1px solid rgba(216,162,74,.4);border-radius:50%}
+  .brand-mark svg{width:20px;height:20px}
+  .brand-name{font-family:var(--font-display);font-weight:700;font-size:21px;letter-spacing:.06em;line-height:1;text-transform:uppercase;white-space:nowrap}
+  .brand-sub{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.3em;color:var(--muted);text-transform:uppercase;margin-top:3px}
+  nav.main{display:none;gap:26px}
+  nav.main a{
+    font-family:var(--font-mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--muted);text-decoration:none;padding:6px 2px;transition:opacity 180ms ease,transform 180ms ease;
+  }
+  nav.main a:hover{color:var(--cream)}
+  .header-call{
+    display:inline-flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap;
+    font-family:var(--font-mono);font-size:12.5px;font-weight:600;letter-spacing:.04em;
+    border:1px solid var(--line-strong);border-radius:999px;padding:9px 14px;
+    transition:transform 180ms ease,opacity 180ms ease;
+  }
+  .header-call svg{width:15px;height:15px;color:var(--brass)}
+  .header-call:hover{transform:translateY(-1px);border-color:var(--brass)}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(720px 420px at 85% -10%,rgba(216,162,74,.16),transparent 62%),
+      linear-gradient(rgba(243,236,220,.045) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(243,236,220,.045) 1px,transparent 1px),
+      var(--ink);
+    background-size:auto,44px 44px,44px 44px,auto;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-in{padding:44px 0 0;display:grid;gap:36px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:20px}
+  .hero-meta .dot{width:5px;height:5px;border-radius:50%;background:var(--brass)}
+  .hero-meta span{font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  h1{
+    margin:0;font-family:var(--font-display);font-weight:700;text-transform:uppercase;
+    font-size:clamp(72px,21vw,168px);line-height:.84;letter-spacing:.005em;
+  }
+  h1 .line-2{display:block}
+  h1 .outline{
+    display:block;color:transparent;
+    -webkit-text-stroke:2px var(--cream);
+    font-size:.62em;letter-spacing:.14em;margin-top:10px;
+  }
+  @supports not (-webkit-text-stroke:1px black){h1 .outline{color:var(--muted)}}
+  .hero-sub{margin:24px 0 0;font-size:18px;line-height:1.55;color:var(--muted);max-width:34em}
+  .hero-sub strong{color:var(--cream);font-weight:600}
+  .rating-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:22px}
+  .stars{display:flex;gap:2px;color:var(--brass)}
+  .stars svg{width:18px;height:18px}
+  .rating-row .score{font-family:var(--font-display);font-size:26px;font-weight:700;line-height:1}
+  .rating-row .rating-note{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    font-weight:700;font-size:16px;text-decoration:none;border-radius:999px;
+    padding:15px 24px;border:1.5px solid transparent;cursor:pointer;
+    transition:transform 180ms ease,opacity 180ms ease;
+  }
+  .btn svg{width:18px;height:18px;flex:0 0 auto}
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:translateY(0)}
+  .btn-brass{background:var(--brass);color:#1c1407}
+  .btn-brass:hover{background:var(--brass-2)}
+  .btn-ghost{border-color:var(--line-strong);color:var(--cream);background:rgba(243,236,220,.03)}
+  .btn-ghost svg{color:var(--brass)}
+  .btn-ghost:hover{border-color:var(--brass)}
+
+  /* blueprint plate */
+  .plate{
+    position:relative;border:1px solid var(--line-strong);border-radius:var(--radius);
+    background:
+      linear-gradient(rgba(216,162,74,.07) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(216,162,74,.07) 1px,transparent 1px),
+      linear-gradient(160deg,var(--ink-3),var(--ink-2) 60%);
+    background-size:28px 28px,28px 28px,auto;
+    padding:20px 20px 0;overflow:hidden;
+  }
+  .plate::before,.plate::after{
+    content:"+";position:absolute;font-family:var(--font-mono);color:var(--brass);font-size:16px;line-height:1;
+  }
+  .plate::before{top:10px;left:12px}
+  .plate::after{top:10px;right:12px}
+  .plate-head{display:flex;justify-content:space-between;gap:12px;padding:2px 18px 0}
+  .plate-head span{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .plate-head span:last-child{color:var(--brass)}
+  .gauge-wrap{position:relative;max-width:420px;margin:6px auto 0}
+  .gauge{width:100%;height:auto}
+  .needle{transform-origin:50% 82%;transform-box:fill-box;transform:rotate(-38deg)}
+  .js .needle{transition:transform 300ms ease 120ms}
+  .js body.loaded .needle,.needle.set{transform:rotate(24deg)}
+  .stamp{
+    position:absolute;right:2%;top:6%;width:92px;height:92px;border-radius:50%;
+    border:1.5px solid var(--brass);color:var(--brass);
+    display:grid;place-items:center;text-align:center;transform:rotate(10deg);
+    background:rgba(18,16,13,.55);
+  }
+  .stamp::after{content:"";position:absolute;inset:5px;border:1px dashed rgba(216,162,74,.55);border-radius:50%}
+  .stamp b{font-family:var(--font-display);font-size:21px;line-height:.95;letter-spacing:.05em;display:block}
+  .stamp small{font-family:var(--font-mono);font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;display:block;margin-top:3px}
+  .plate-specs{
+    display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin:14px -20px 0;
+  }
+  .plate-specs div{padding:13px 14px;border-right:1px solid var(--line)}
+  .plate-specs div:last-child{border-right:0}
+  .plate-specs dt{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted-2)}
+  .plate-specs dd{margin:3px 0 0;font-family:var(--font-display);font-size:19px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;line-height:1.05}
+  .road{
+    margin:0 -20px;height:34px;position:relative;background:#0c0a08;border-top:1px solid var(--line);
+    display:flex;align-items:center;justify-content:space-between;padding:0 20px;
+  }
+  .road::before{
+    content:"";position:absolute;left:0;right:0;top:50%;height:3px;transform:translateY(-50%);
+    background:repeating-linear-gradient(90deg,var(--brass) 0 26px,transparent 26px 48px);opacity:.75;
+  }
+  .road span{
+    position:relative;background:#0c0a08;padding:0 10px;
+    font-family:var(--font-mono);font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);
+  }
+  .road span:last-child{color:var(--brass)}
+
+  /* service strip */
+  .strip{border-bottom:1px solid var(--line);background:var(--ink-2)}
+  .strip-in{
+    display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;
+    padding:14px 0;font-family:var(--font-display);font-weight:600;font-size:19px;
+    letter-spacing:.22em;text-transform:uppercase;text-align:center;
+  }
+  .strip-in i{font-style:normal;color:var(--brass);font-size:13px}
+
+  /* ---------- sections ---------- */
+  section{padding:64px 0}
+  .section-head{max-width:640px;margin-bottom:36px}
+  .section-head h2{
+    margin:12px 0 0;font-family:var(--font-display);font-weight:700;text-transform:uppercase;
+    font-size:clamp(40px,9vw,64px);line-height:.95;letter-spacing:.01em;
+  }
+  .section-head p{margin:14px 0 0;color:var(--muted);font-size:17px}
+  .section-index{
+    display:flex;align-items:center;gap:14px;
+  }
+  .section-index::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  /* proof */
+  .proof-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .proof-cell{background:var(--ink-2);padding:24px 20px}
+  .proof-cell .big{font-family:var(--font-display);font-size:52px;font-weight:700;line-height:.95;color:var(--cream)}
+  .proof-cell .big em{font-style:normal;color:var(--brass)}
+  .proof-cell .lbl{margin-top:8px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);line-height:1.7}
+  .proof-note{margin-top:16px;color:var(--muted);font-size:15.5px;max-width:44em}
+  .proof-note strong{color:var(--cream)}
+
+  /* services */
+  .service-list{border-top:1px solid var(--line)}
+  .service{
+    display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;
+    padding:28px 4px;border-bottom:1px solid var(--line);
+    transition:transform 220ms ease,opacity 220ms ease;
+  }
+  .service:hover{transform:translateX(4px)}
+  .service-num{font-family:var(--font-mono);font-size:12px;color:var(--brass);letter-spacing:.14em;padding-top:10px}
+  .service-icon{
+    width:52px;height:52px;border:1px solid var(--line-strong);border-radius:14px;
+    display:grid;place-items:center;color:var(--brass);background:var(--ink-2);
+  }
+  .service-icon svg{width:26px;height:26px}
+  .service h3{
+    margin:0;font-family:var(--font-display);font-size:clamp(32px,7vw,46px);font-weight:700;
+    text-transform:uppercase;line-height:1;letter-spacing:.02em;
+  }
+  .service p{margin:9px 0 0;color:var(--muted);max-width:36em}
+  .service-body{display:grid;gap:14px}
+  .fineprint{margin-top:18px;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:var(--muted-2);line-height:1.8}
+
+  /* process */
+  .process{background:var(--ink-2);border-block:1px solid var(--line)}
+  .steps{display:grid;gap:14px}
+  .step{
+    position:relative;border:1px solid var(--line);border-radius:var(--radius);
+    background:var(--ink);padding:24px 22px 22px;overflow:hidden;
+  }
+  .step::before{
+    content:attr(data-step);position:absolute;right:8px;top:-14px;
+    font-family:var(--font-display);font-size:96px;font-weight:700;line-height:1;
+    color:transparent;-webkit-text-stroke:1.5px rgba(216,162,74,.35);
+  }
+  @supports not (-webkit-text-stroke:1px black){.step::before{color:rgba(216,162,74,.22)}}
+  .step .step-tag{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--brass)}
+  .step h3{margin:10px 0 0;font-family:var(--font-display);font-size:30px;font-weight:700;text-transform:uppercase;line-height:1.02;max-width:9em}
+  .step p{margin:10px 0 0;color:var(--muted);max-width:26em;position:relative}
+
+  /* ---------- intake / work order ---------- */
+  .intake-grid{display:grid;gap:36px;align-items:start}
+  .intake-copy h2{
+    margin:12px 0 0;font-family:var(--font-display);font-weight:700;text-transform:uppercase;
+    font-size:clamp(42px,10vw,68px);line-height:.94;
+  }
+  .intake-copy p{color:var(--muted);font-size:17px;margin:16px 0 0;max-width:32em}
+  .intake-points{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+  .intake-points li{
+    display:flex;gap:14px;align-items:flex-start;padding:15px 2px;border-bottom:1px solid var(--line);color:var(--muted);
+  }
+  .intake-points svg{width:20px;height:20px;color:var(--brass);flex:0 0 auto;margin-top:2px}
+  .intake-points strong{color:var(--cream);font-weight:600}
+  .demo-pill{
+    display:inline-flex;align-items:center;gap:8px;margin-top:24px;
+    font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--brass-2);border:1px dashed rgba(216,162,74,.6);border-radius:999px;padding:8px 14px;
+  }
+  .demo-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--brass)}
+
+  .ticket{
+    background:var(--paper);color:#211a10;border-radius:6px;position:relative;
+    box-shadow:0 30px 60px rgba(0,0,0,.45),0 4px 14px rgba(0,0,0,.35);
+    transform:rotate(-.4deg);
+  }
+  .ticket::before{
+    content:"";position:absolute;inset:0;border-radius:6px;pointer-events:none;
+    background:
+      linear-gradient(rgba(33,26,16,.035) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(33,26,16,.035) 1px,transparent 1px);
+    background-size:26px 26px;
+  }
+  .ticket-head{
+    position:relative;display:flex;justify-content:space-between;gap:12px;align-items:flex-start;
+    padding:22px 24px 16px;border-bottom:2px solid #211a10;
+  }
+  .ticket-head .wo{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--brass-dark);font-weight:600}
+  .ticket-head h3{margin:5px 0 0;font-family:var(--font-display);font-size:34px;font-weight:700;text-transform:uppercase;line-height:.95}
+  .ticket-head .ticket-no{font-family:var(--font-mono);font-size:11px;color:#6d5f45;text-align:right;line-height:1.7;white-space:nowrap}
+  .ticket-head .ticket-no b{color:#211a10}
+  form{position:relative;padding:20px 24px 24px}
+  .field{margin-bottom:18px}
+  .field-row{display:grid;gap:18px}
+  label.field-label,legend.field-label{
+    display:block;font-family:var(--font-mono);font-size:11px;font-weight:600;
+    letter-spacing:.16em;text-transform:uppercase;color:#4c3f28;margin-bottom:8px;padding:0;
+  }
+  .req{color:var(--error)}
+  .hint{font-size:13px;color:#6d5f45;margin:-2px 0 8px}
+  input[type="text"],input[type="tel"],textarea{
+    width:100%;font:inherit;font-size:16px;color:#211a10;background:#fffdf6;
+    border:1.5px solid #c9b995;border-radius:10px;padding:13px 14px;
+    transition:border-color 180ms ease,box-shadow 180ms ease;
+  }
+  textarea{resize:vertical;min-height:96px}
+  input::placeholder,textarea::placeholder{color:#7d6c4a}
+  input:focus,textarea:focus{outline:none;border-color:var(--brass-dark);box-shadow:0 0 0 3px rgba(216,162,74,.4)}
+  input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--error);box-shadow:0 0 0 3px rgba(179,38,30,.18)}
+  fieldset{border:0;margin:0 0 18px;padding:0;min-width:0}
+  .chips{display:flex;flex-wrap:wrap;gap:9px}
+  .chip{position:relative}
+  .chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+  .chip span{
+    display:inline-flex;align-items:center;gap:8px;cursor:pointer;
+    font-size:15px;font-weight:600;color:#3a2f1c;background:#fffdf6;
+    border:1.5px solid #c9b995;border-radius:999px;padding:10px 16px;
+    transition:transform 160ms ease,opacity 160ms ease,background-color 160ms ease,color 160ms ease,border-color 160ms ease;
+  }
+  .chip span::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid #b3a078;flex:0 0 auto}
+  .chip:hover span{transform:translateY(-1px);border-color:var(--brass-dark)}
+  .chip input:checked + span{background:#211a10;color:var(--cream);border-color:#211a10}
+  .chip input:checked + span::before{background:var(--brass);border-color:var(--brass)}
+  .chip input:focus-visible + span{outline:3px solid var(--brass-dark);outline-offset:3px}
+  .chips[aria-invalid="true"] .chip span{border-color:var(--error)}
+  .error-msg{display:none;margin-top:8px;font-size:13.5px;font-weight:600;color:var(--error)}
+  .error-msg.show{display:block}
+  .char-count{font-family:var(--font-mono);font-size:11px;color:#8a7a58;text-align:right;margin-top:6px}
+  .form-error-summary{
+    display:none;border:1.5px solid var(--error);background:rgba(179,38,30,.07);
+    border-radius:10px;padding:13px 15px;margin-bottom:18px;font-size:14.5px;color:#7c1a14;
+  }
+  .form-error-summary.show{display:block}
+  .form-error-summary strong{display:block;margin-bottom:2px}
+  .submit-btn{
+    width:100%;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    background:#211a10;color:var(--cream);border:0;border-radius:999px;cursor:pointer;
+    font:inherit;font-size:17px;font-weight:700;padding:16px 22px;
+    transition:transform 180ms ease,opacity 180ms ease;
+  }
+  .submit-btn svg{width:19px;height:19px;color:var(--brass)}
+  .submit-btn:hover{transform:translateY(-2px)}
+  .submit-btn:active{transform:none}
+  .form-note{margin:14px 0 0;text-align:center;font-family:var(--font-mono);font-size:11px;letter-spacing:.05em;color:#6d5f45;line-height:1.8}
+  .perf{
+    height:0;border-top:2px dashed #c9b995;margin:0 24px;position:relative;
+  }
+  .ticket-foot{position:relative;padding:14px 24px 20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .ticket-foot span{font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#8a7a58}
+
+  .success{display:none;position:relative;padding:26px 24px 24px}
+  .success.show{display:block;animation:rise 260ms ease}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .success-badge{
+    width:56px;height:56px;border-radius:50%;background:var(--ok);color:#fff;
+    display:grid;place-items:center;margin-bottom:16px;
+  }
+  .success-badge svg{width:28px;height:28px}
+  .success h3{margin:0;font-family:var(--font-display);font-size:36px;font-weight:700;text-transform:uppercase;line-height:.98}
+  .success > p{color:#4c3f28;margin:10px 0 0}
+  .summary{margin:20px 0 0;border:1.5px solid #d8c9a4;border-radius:12px;overflow:hidden;background:#fffdf6}
+  .summary div{display:grid;grid-template-columns:118px 1fr;gap:12px;padding:11px 15px;border-bottom:1px solid #eadfc4}
+  .summary div:last-child{border-bottom:0}
+  .summary dt{font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#8a7a58;padding-top:3px}
+  .summary dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+  .success-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .btn-dark{background:#211a10;color:var(--cream)}
+  .btn-outline-dark{border-color:#b3a078;color:#211a10;background:transparent}
+  .success .form-note{text-align:left}
+
+  /* visit */
+  .visit{background:var(--ink-2);border-top:1px solid var(--line)}
+  .visit-grid{display:grid;gap:20px}
+  .visit-card{border:1px solid var(--line);border-radius:var(--radius);background:var(--ink);padding:26px 24px}
+  .visit-card h3{margin:0 0 18px;font-family:var(--font-display);font-size:30px;font-weight:700;text-transform:uppercase}
+  .visit-rows{display:grid}
+  .visit-row{display:flex;gap:16px;padding:15px 0;border-top:1px solid var(--line);align-items:flex-start}
+  .visit-row:first-of-type{border-top:0;padding-top:2px}
+  .visit-row svg{width:21px;height:21px;color:var(--brass);flex:0 0 auto;margin-top:2px}
+  .visit-row .v-lbl{font-family:var(--font-mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted-2)}
+  .visit-row .v-val{font-size:17px;font-weight:600;margin-top:2px;line-height:1.45}
+  .visit-row .v-sub{color:var(--muted);font-size:14.5px;margin-top:2px}
+  .visit-row a{text-decoration:none;border-bottom:1px solid rgba(216,162,74,.55)}
+  .visit-row a:hover{color:var(--brass-2)}
+  .map-card{padding:0;overflow:hidden;display:flex;flex-direction:column}
+  .map-art{flex:1;min-height:260px;background:
+      linear-gradient(rgba(243,236,220,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(243,236,220,.05) 1px,transparent 1px),var(--ink-3);
+    background-size:34px 34px,34px 34px,auto;position:relative}
+  .map-art svg{width:100%;height:100%;position:absolute;inset:0}
+  .map-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:15px 20px;border-top:1px solid var(--line)}
+  .map-foot span{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .map-foot a{color:var(--brass);text-decoration:none;font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+  .map-foot a:hover{color:var(--brass-2)}
+
+  /* footer */
+  footer{border-top:1px solid var(--line);padding:48px 0 36px;background:#0d0b09}
+  .footer-grid{display:grid;gap:28px}
+  .footer-brand .brand-name{font-size:30px}
+  .footer-brand p{color:var(--muted);margin:12px 0 0;max-width:30em}
+  .footer-col h4{margin:0 0 12px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--brass)}
+  .footer-col p,.footer-col a{color:var(--muted);font-size:15px;line-height:1.9;text-decoration:none}
+  .footer-col a:hover{color:var(--cream)}
+  .concept-note{
+    margin-top:36px;border:1px dashed rgba(216,162,74,.45);border-radius:12px;padding:16px 18px;
+    font-size:13.5px;color:var(--muted);line-height:1.7;
+  }
+  .concept-note strong{color:var(--brass-2)}
+  .footer-base{
+    margin-top:24px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;
+    font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);
+  }
+
+  /* sticky mobile CTA */
+  .sticky-cta{
+    position:fixed;left:0;right:0;bottom:0;z-index:110;
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(18,16,13,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-top:1px solid var(--line-strong);
+    display:grid;grid-template-columns:1.35fr 1fr;gap:10px;
+    transition:transform 240ms ease,opacity 240ms ease;
+  }
+  .sticky-cta.hidden{transform:translateY(110%);opacity:0;pointer-events:none}
+  .sticky-cta a{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border-radius:999px;padding:14px 12px;font-weight:700;font-size:15.5px;text-decoration:none;text-align:center;
+  }
+  .sticky-cta svg{width:17px;height:17px;flex:0 0 auto}
+  .sticky-cta .cta-main{background:var(--brass);color:#1c1407}
+  .sticky-cta .cta-call{border:1.5px solid var(--line-strong);color:var(--cream)}
+  .sticky-cta .cta-call svg{color:var(--brass)}
+
+  /* ---------- larger screens ---------- */
+  @media (min-width:720px){
+    body{padding-bottom:0}
+    .sticky-cta{display:none}
+    nav.main{display:flex}
+    .proof-grid{grid-template-columns:repeat(4,1fr)}
+    .steps{grid-template-columns:repeat(3,1fr)}
+    .field-row{grid-template-columns:1fr 1fr}
+    .visit-grid{grid-template-columns:1fr 1.15fr}
+    .footer-grid{grid-template-columns:1.6fr 1fr 1fr}
+    section{padding:84px 0}
+  }
+  @media (min-width:1024px){
+    .hero-in{grid-template-columns:1.08fr .92fr;align-items:center;padding:72px 0 64px;gap:56px}
+    .hero-copy{padding-bottom:8px}
+    .intake-grid{grid-template-columns:.92fr 1.08fr;gap:64px}
+    .service{grid-template-columns:64px 72px 1fr;gap:24px;padding:34px 8px}
+    .service-body{display:block}
+    .service h3{margin-top:2px}
+  }
+  @media (max-width:1023px){
+    .service{grid-template-columns:auto 1fr}
+    .service-icon{display:none}
+    .hero-in{padding-bottom:44px}
+  }
+  @media (max-width:560px){
+    .brand{gap:10px}
+    .brand-mark{width:38px;height:38px}
+    .brand-name{font-size:18px}
+    .brand-sub{font-size:8.5px;letter-spacing:.24em}
+    .header-call{font-size:11.5px;padding:8px 11px;gap:6px}
+    .plate-specs dd{font-size:16.5px}
+    .ticket-head h3{font-size:29px}
+    .summary div{grid-template-columns:104px 1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+    .js .reveal{opacity:1;transform:none}
+    .needle{transform:rotate(24deg)}
+    .ticket{transform:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#callback">Skip to callback form</a>
+
+<header>
+  <div class="wrap header-in">
+    <a class="brand" href="#top" aria-label="William Leaf Automotive — home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      </span>
+      <span>
+        <span class="brand-name">William Leaf</span>
+        <span class="brand-sub" style="display:block">Automotive · Venice</span>
+      </span>
+    </a>
+    <nav class="main" aria-label="Page sections">
+      <a href="#services">Services</a>
+      <a href="#how">How it works</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a class="header-call" href="tel:+13108223227">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      (310) 822-3227
+    </a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <div class="hero-meta">
+          <span>Abbot Kinney Blvd</span><span class="dot" aria-hidden="true"></span>
+          <span>Venice, CA</span><span class="dot" aria-hidden="true"></span>
+          <span>Est. 1984</span>
+        </div>
+        <h1>William <span class="line-2">Leaf</span> <span class="outline">Automotive</span></h1>
+        <p class="hero-sub"><strong>Family-owned since 1984</strong> on Abbot Kinney. Maintenance, repair, overhaul and diagnostics — tell us what the car is doing, and we&rsquo;ll call you back before you drive over.</p>
+        <div class="rating-row" aria-label="Rated 4.8 out of 5 from 71 reviews">
+          <span class="stars" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.94 6.36 6.96.8-5.16 4.73 1.38 6.86L12 17.27l-6.12 3.48 1.38-6.86L2.1 9.16l6.96-.8z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.94 6.36 6.96.8-5.16 4.73 1.38 6.86L12 17.27l-6.12 3.48 1.38-6.86L2.1 9.16l6.96-.8z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.94 6.36 6.96.8-5.16 4.73 1.38 6.86L12 17.27l-6.12 3.48 1.38-6.86L2.1 9.16l6.96-.8z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.94 6.36 6.96.8-5.16 4.73 1.38 6.86L12 17.27l-6.12 3.48 1.38-6.86L2.1 9.16l6.96-.8z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.94 6.36 6.96.8-5.16 4.73 1.38 6.86L12 17.27l-6.12 3.48 1.38-6.86L2.1 9.16l6.96-.8z"/></svg>
+          </span>
+          <span class="score">4.8</span>
+          <span class="rating-note">71 reviews · Alex named in reviews</span>
+        </div>
+        <div class="hero-ctas">
+          <a class="btn btn-brass" href="#callback">
+            Request a callback
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10"/><path d="M17 8v9H8"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="tel:+13108223227">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Call the shop
+          </a>
+        </div>
+      </div>
+
+      <div class="plate reveal" aria-hidden="true">
+        <div class="plate-head"><span>Fig. 01 — The shop</span><span>Intake open</span></div>
+        <div class="gauge-wrap">
+          <svg class="gauge" viewBox="0 0 420 268" fill="none" role="img" aria-label="Illustrated dashboard gauge">
+            <path d="M42 228a176 176 0 0 1 336 0" stroke="rgba(243,236,220,.22)" stroke-width="2"/>
+            <path d="M42 228a176 176 0 0 1 336 0" stroke="#d8a24a" stroke-width="10" stroke-dasharray="2.5 15.9" stroke-linecap="round" opacity=".9"/>
+            <path d="M74 228a144 144 0 0 1 288 0" stroke="rgba(243,236,220,.14)" stroke-width="1.5" stroke-dasharray="4 7"/>
+            <g font-family="IBM Plex Mono, monospace" font-size="12" fill="#a99a7e" letter-spacing="2">
+              <text x="34" y="254">0</text>
+              <text x="96" y="128">25</text>
+              <text x="196" y="66">50</text>
+              <text x="296" y="128">75</text>
+              <text x="356" y="254">100</text>
+            </g>
+            <g class="needle">
+              <path d="M210 228 L210 96" stroke="#e8bc6d" stroke-width="5" stroke-linecap="round"/>
+              <path d="M210 228 L210 250" stroke="#e8bc6d" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+            </g>
+            <circle cx="210" cy="228" r="17" fill="#1a1712" stroke="#d8a24a" stroke-width="2.5"/>
+            <circle cx="210" cy="228" r="5" fill="#d8a24a"/>
+            <text x="210" y="196" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="30" letter-spacing="4" fill="#f3ecdc">EST. 1984</text>
+            <text x="210" y="216" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="3.5" fill="#a99a7e">FAMILY-OWNED</text>
+          </svg>
+          <div class="stamp"><span><b>40+</b><small>Years on<br>the boulevard</small></span></div>
+        </div>
+        <dl class="plate-specs">
+          <div><dt>Address</dt><dd>1745 Abbot Kinney</dd></div>
+          <div><dt>Thursday</dt><dd>7:30a – 5:00p</dd></div>
+          <div><dt>Rating</dt><dd>4.8 / 71 reviews</dd></div>
+        </dl>
+        <div class="road"><span>Venice</span><span>Abbot Kinney Blvd</span><span>90291</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="strip" aria-hidden="true">
+    <div class="wrap strip-in">
+      <span>Maintenance</span><i>◆</i><span>Repair</span><i>◆</i><span>Overhaul</span><i>◆</i><span>Diagnostics</span>
+    </div>
+  </div>
+
+  <!-- ================= PROOF ================= -->
+  <section aria-labelledby="proof-h">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="section-index"><span class="kicker">01 — The shop</span></div>
+        <h2 id="proof-h">A neighborhood shop, still standing.</h2>
+        <p>Four decades on one of the most changed boulevards in Los Angeles. The formula hasn&rsquo;t needed changing: know the cars, know the people, call them back.</p>
+      </div>
+      <div class="proof-grid reveal">
+        <div class="proof-cell"><div class="big">1984</div><div class="lbl">Family-owned<br>since</div></div>
+        <div class="proof-cell"><div class="big">4.8<em>★</em></div><div class="lbl">Average<br>rating</div></div>
+        <div class="proof-cell"><div class="big">71</div><div class="lbl">Customer<br>reviews</div></div>
+        <div class="proof-cell"><div class="big">1745</div><div class="lbl">Abbot Kinney Blvd<br>Venice 90291</div></div>
+      </div>
+      <p class="proof-note reveal"><strong>Alex gets named in customer reviews</strong> — the kind of shop where you know who you&rsquo;re talking to, and they know your car.</p>
+    </div>
+  </section>
+
+  <!-- ================= SERVICES ================= -->
+  <section id="services" aria-labelledby="services-h" style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="section-index"><span class="kicker">02 — What we do</span></div>
+        <h2 id="services-h">In the shop&rsquo;s own words.</h2>
+        <p>No menu of upsells. Three things, done properly — and it starts with you describing the symptom, not guessing the repair.</p>
+      </div>
+      <div class="service-list">
+        <article class="service reveal">
+          <span class="service-num">/ 01</span>
+          <span class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+          </span>
+          <div class="service-body">
+            <h3>Maintenance</h3>
+            <p>The regular upkeep that keeps a car honest. Tell us where things stand and we&rsquo;ll call back to talk through what it needs next — and what can wait.</p>
+          </div>
+        </article>
+        <article class="service reveal">
+          <span class="service-num">/ 02</span>
+          <span class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          </span>
+          <div class="service-body">
+            <h3>Repair</h3>
+            <p>Something&rsquo;s broken, worn, or making a noise it didn&rsquo;t make last week. Describe what you&rsquo;re hearing, seeing, or feeling — that&rsquo;s the fastest way to a straight answer.</p>
+          </div>
+        </article>
+        <article class="service reveal">
+          <span class="service-num">/ 03</span>
+          <span class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </span>
+          <div class="service-body">
+            <h3>Overhaul &amp; Diagnostics</h3>
+            <p>Warning light on, won&rsquo;t start, or a problem that needs tracing before anyone talks parts. Start with the symptom below and the shop takes it from there.</p>
+          </div>
+        </article>
+      </div>
+      <p class="fineprint">Services shown in the shop&rsquo;s own words — maintenance, repair, overhaul / diagnostics. Full service list and pricing to be confirmed with the shop before launch; nothing here is a quote.</p>
+    </div>
+  </section>
+
+  <!-- ================= PROCESS ================= -->
+  <section class="process" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="section-index"><span class="kicker">03 — How it works</span></div>
+        <h2 id="how-h">No phone tag.</h2>
+        <p>The callback form below replaces the &ldquo;call and hope&rdquo; routine. Three steps, start to finish.</p>
+      </div>
+      <div class="steps">
+        <article class="step reveal" data-step="1">
+          <span class="step-tag">Step one</span>
+          <h3>Tell us the symptom</h3>
+          <p>Your car, what it&rsquo;s doing, and the day that suits you. Two minutes, in plain words — no diagnosis required from you.</p>
+        </article>
+        <article class="step reveal" data-step="2">
+          <span class="step-tag">Step two</span>
+          <h3>We call you back</h3>
+          <p>The shop reviews your note and calls to talk it through, so you know the likely next step before you drive over.</p>
+        </article>
+        <article class="step reveal" data-step="3">
+          <span class="step-tag">Step three</span>
+          <h3>Bring it in</h3>
+          <p>Come by 1745 Abbot Kinney on the day you agreed. Thursday hours are 7:30am–5:00pm; timing is confirmed on the call.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INTAKE ================= -->
+  <section id="callback" aria-labelledby="callback-h">
+    <div class="wrap intake-grid">
+      <div class="intake-copy reveal">
+        <div class="section-index"><span class="kicker">04 — Callback intake</span></div>
+        <h2 id="callback-h">What&rsquo;s the car doing?</h2>
+        <p>Fill in the work order and the shop calls you back. Prefer to talk? Call <a href="tel:+13108223227" style="color:var(--brass-2);text-decoration:none;border-bottom:1px solid rgba(216,162,74,.55)">(310) 822-3227</a>.</p>
+        <ul class="intake-points">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span><strong>A callback, not a queue.</strong> Your note lands with the car and symptom already attached.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <span><strong>Symptom first.</strong> &ldquo;Noise when braking&rdquo; beats a guessed part name every time.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <span><strong>Your preferred day.</strong> Name it here; the shop confirms timing when they call.</span>
+          </li>
+        </ul>
+        <span class="demo-pill">Concept demo — form doesn&rsquo;t send yet</span>
+      </div>
+
+      <div class="ticket reveal" id="ticket">
+        <div class="ticket-head">
+          <div>
+            <div class="wo">Work order · Callback request</div>
+            <h3>Request a callback</h3>
+          </div>
+          <div class="ticket-no">No. <b>WL-1984</b><br>Venice, CA</div>
+        </div>
+
+        <form id="intake-form" novalidate>
+          <div class="form-error-summary" id="error-summary" role="alert" tabindex="-1">
+            <strong>A couple of things need fixing:</strong>
+            <span id="error-summary-text"></span>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label class="field-label" for="f-name">Your name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="f-name" name="name" autocomplete="name" placeholder="e.g. Jordan Ellis" required aria-describedby="err-name">
+              <p class="error-msg" id="err-name">Please add your name so the shop knows who to ask for.</p>
+            </div>
+            <div class="field">
+              <label class="field-label" for="f-phone">Phone <span class="req" aria-hidden="true">*</span></label>
+              <input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="(310) 555-0100" required aria-describedby="err-phone">
+              <p class="error-msg" id="err-phone">Please add a valid phone number for the callback.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="f-car">Car — year / make / model <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="f-car" name="car" autocomplete="off" placeholder="e.g. 2018 Toyota Camry" required aria-describedby="err-car">
+            <p class="error-msg" id="err-car">Please add the car&rsquo;s year, make and model.</p>
+          </div>
+
+          <fieldset>
+            <legend class="field-label">What&rsquo;s it doing? <span class="req" aria-hidden="true">*</span></legend>
+            <div class="chips" id="symptom-chips" role="radiogroup" aria-label="Main symptom" aria-describedby="err-symptom">
+              <label class="chip"><input type="radio" name="symptom" value="Won't start"><span>Won&rsquo;t start</span></label>
+              <label class="chip"><input type="radio" name="symptom" value="Noise"><span>Noise</span></label>
+              <label class="chip"><input type="radio" name="symptom" value="Warning light"><span>Warning light</span></label>
+              <label class="chip"><input type="radio" name="symptom" value="Brakes"><span>Brakes</span></label>
+              <label class="chip"><input type="radio" name="symptom" value="Maintenance"><span>Maintenance</span></label>
+              <label class="chip"><input type="radio" name="symptom" value="Other"><span>Other</span></label>
+            </div>
+            <p class="error-msg" id="err-symptom">Pick the closest symptom — &ldquo;Other&rdquo; is fine.</p>
+          </fieldset>
+
+          <div class="field">
+            <label class="field-label" for="f-desc">Describe it in your words</label>
+            <p class="hint" id="desc-hint">When it happens, what it sounds or feels like, how long it&rsquo;s been going on.</p>
+            <textarea id="f-desc" name="description" rows="4" maxlength="600" placeholder="e.g. Grinding noise when braking at low speed, started last week…" aria-describedby="desc-hint desc-count"></textarea>
+            <div class="char-count" id="desc-count">0 / 600</div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="f-day">Preferred day to bring it in <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="f-day" name="preferred-day" autocomplete="off" placeholder="e.g. Thursday morning" required aria-describedby="day-hint err-day">
+            <p class="hint" id="day-hint" style="margin:8px 0 0">Thursday hours are 7:30am–5:00pm. The shop confirms timing on the callback.</p>
+            <p class="error-msg" id="err-day">Please name a preferred day.</p>
+          </div>
+
+          <button class="submit-btn" type="submit">
+            Request callback
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+          <p class="form-note">Demo form — nothing is sent or stored.<br>In the live version this goes straight to the shop.</p>
+        </form>
+
+        <div class="success" id="success" role="status" aria-live="polite" tabindex="-1">
+          <div class="success-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </div>
+          <h3>Work order noted.</h3>
+          <p id="success-lead">Here&rsquo;s what the shop would receive:</p>
+          <dl class="summary" id="summary"></dl>
+          <div class="success-actions">
+            <a class="btn btn-dark" href="tel:+13108223227">Call (310) 822-3227</a>
+            <button class="btn btn-outline-dark" type="button" id="again-btn">Start another request</button>
+          </div>
+          <p class="form-note">Concept demo — this request was not sent. In the live version, the shop calls you back to confirm the day.</p>
+        </div>
+
+        <div class="perf" aria-hidden="true"></div>
+        <div class="ticket-foot" aria-hidden="true">
+          <span>William Leaf Automotive</span>
+          <span>Est. 1984 · Venice</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VISIT ================= -->
+  <section class="visit" id="visit" aria-labelledby="visit-h">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="section-index"><span class="kicker">05 — Visit</span></div>
+        <h2 id="visit-h">On the boulevard.</h2>
+        <p>1745 Abbot Kinney Blvd — the same stretch of Venice the shop has called home since 1984.</p>
+      </div>
+      <div class="visit-grid">
+        <div class="visit-card reveal">
+          <h3>Shop details</h3>
+          <div class="visit-rows">
+            <div class="visit-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <div>
+                <div class="v-lbl">Address</div>
+                <div class="v-val">1745 Abbot Kinney Blvd<br>Venice, CA 90291</div>
+              </div>
+            </div>
+            <div class="visit-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              <div>
+                <div class="v-lbl">Hours</div>
+                <div class="v-val">Thursday · 7:30am – 5:00pm</div>
+                <div class="v-sub">Other days — call to confirm. Full hours to be confirmed with the shop.</div>
+              </div>
+            </div>
+            <div class="visit-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <div>
+                <div class="v-lbl">Phone</div>
+                <div class="v-val"><a href="tel:+13108223227">(310) 822-3227</a></div>
+                <div class="v-sub">Or send the callback form above and skip the phone tag.</div>
+              </div>
+            </div>
+            <div class="visit-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.94 6.36 6.96.8-5.16 4.73 1.38 6.86L12 17.27l-6.12 3.48 1.38-6.86L2.1 9.16l6.96-.8z"/></svg>
+              <div>
+                <div class="v-lbl">Reviews</div>
+                <div class="v-val">4.8 ★ · 71 reviews</div>
+                <div class="v-sub">Alex is named in customer reviews.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="visit-card map-card reveal">
+          <div class="map-art" aria-hidden="true">
+            <svg viewBox="0 0 560 340" preserveAspectRatio="xMidYMid slice">
+              <g stroke="rgba(243,236,220,.14)" stroke-width="10">
+                <path d="M-20 90 H580"/><path d="M-20 250 H580"/>
+                <path d="M120 -20 V360"/><path d="M430 -20 V360"/>
+              </g>
+              <path d="M-20 300 C140 250 300 190 580 60" stroke="#2c251b" stroke-width="34" fill="none"/>
+              <path d="M-20 300 C140 250 300 190 580 60" stroke="#d8a24a" stroke-width="3" stroke-dasharray="22 16" fill="none"/>
+              <g font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="3" fill="#a99a7e">
+                <text x="150" y="150" transform="rotate(-19 150 150)">ABBOT KINNEY BLVD</text>
+                <text x="34" y="78">VENICE</text>
+                <text x="452" y="330">90291</text>
+              </g>
+              <g transform="translate(318 168)">
+                <circle r="34" fill="none" stroke="rgba(216,162,74,.45)" stroke-width="1.5" stroke-dasharray="4 5"/>
+                <path d="M0 6 C-14 -12 -14 -30 0 -30 C14 -30 14 -12 0 6Z" fill="#d8a24a"/>
+                <circle cy="-18" r="5.5" fill="#12100d"/>
+              </g>
+              <g font-family="Barlow Condensed, sans-serif" font-weight="700" fill="#f3ecdc">
+                <text x="318" y="222" text-anchor="middle" font-size="26" letter-spacing="2">1745</text>
+              </g>
+              <g font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="2.5" fill="#a99a7e">
+                <text x="318" y="240" text-anchor="middle">WILLIAM LEAF AUTOMOTIVE</text>
+              </g>
+            </svg>
+          </div>
+          <div class="map-foot">
+            <span>Schematic — not to scale</span>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=1745+Abbot+Kinney+Blvd%2C+Venice%2C+CA+90291" target="_blank" rel="noopener">Get directions ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand-name">William Leaf <span style="color:var(--brass)">Automotive</span></div>
+        <p>Family-owned maintenance, repair, overhaul and diagnostics on Abbot Kinney since 1984.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Visit</h4>
+        <p>1745 Abbot Kinney Blvd<br>Venice, CA 90291<br>Thursday 7:30am – 5:00pm</p>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p><a href="tel:+13108223227">(310) 822-3227</a><br><a href="#callback">Request a callback</a><br><a href="#services">Services</a></p>
+      </div>
+    </div>
+    <div class="concept-note">
+      <strong>Concept demo.</strong> This page is a design concept prepared for William Leaf Automotive — it is not the shop&rsquo;s live website (the current site shows &ldquo;Coming Soon&rdquo;), and the callback form does not send or store anything. Shop details shown here — address, Thursday hours, phone, rating and services in the shop&rsquo;s own words — should be confirmed with the shop before anything goes live.
+    </div>
+    <div class="footer-base">
+      <span>William Leaf Automotive · Est. 1984</span>
+      <span>Venice, California</span>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-cta" id="sticky-cta">
+  <a class="cta-main" href="#callback">
+    Request callback
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+  </a>
+  <a class="cta-call" href="tel:+13108223227">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    Call shop
+  </a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* gauge needle sweep */
+  var needle = document.querySelector(".needle");
+  if (needle) {
+    if (reduceMotion) { needle.classList.add("set"); }
+    else { requestAnimationFrame(function(){ requestAnimationFrame(function(){ needle.classList.add("set"); }); }); }
+  }
+
+  /* scroll reveal */
+  var revealEls = document.querySelectorAll(".reveal");
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) { entry.target.classList.add("in"); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    revealEls.forEach(function(el){ io.observe(el); });
+  }
+
+  /* hide sticky CTA while the form / footer is on screen */
+  var sticky = document.getElementById("sticky-cta");
+  var ticket = document.getElementById("ticket");
+  var footer = document.querySelector("footer");
+  if (sticky && "IntersectionObserver" in window) {
+    var visible = { ticket:false, footer:false };
+    var ctaIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.target === ticket) visible.ticket = entry.isIntersecting;
+        if (entry.target === footer) visible.footer = entry.isIntersecting;
+      });
+      sticky.classList.toggle("hidden", visible.ticket || visible.footer);
+    }, { threshold: 0.08 });
+    if (ticket) ctaIo.observe(ticket);
+    if (footer) ctaIo.observe(footer);
+  }
+
+  /* description counter */
+  var desc = document.getElementById("f-desc");
+  var counter = document.getElementById("desc-count");
+  if (desc && counter) {
+    desc.addEventListener("input", function(){
+      counter.textContent = desc.value.length + " / 600";
+    });
+  }
+
+  /* ---------- form validation + success summary ---------- */
+  var form = document.getElementById("intake-form");
+  var success = document.getElementById("success");
+  var summary = document.getElementById("summary");
+  var errorSummary = document.getElementById("error-summary");
+  var errorSummaryText = document.getElementById("error-summary-text");
+  if (!form) return;
+
+  function setError(input, errId, bad){
+    var err = document.getElementById(errId);
+    if (input) input.setAttribute("aria-invalid", bad ? "true" : "false");
+    if (err) err.classList.toggle("show", bad);
+    return !bad;
+  }
+  function phoneOk(value){
+    var digits = value.replace(/\D/g, "");
+    if (digits.length === 11 && digits.charAt(0) === "1") digits = digits.slice(1);
+    return digits.length === 10;
+  }
+
+  var fields = {
+    name:  document.getElementById("f-name"),
+    phone: document.getElementById("f-phone"),
+    car:   document.getElementById("f-car"),
+    day:   document.getElementById("f-day")
+  };
+  var chipsBox = document.getElementById("symptom-chips");
+
+  function selectedSymptom(){
+    var checked = form.querySelector('input[name="symptom"]:checked');
+    return checked ? checked.value : "";
+  }
+  function validate(showAll){
+    var problems = [];
+    var checks = [
+      { ok: fields.name.value.trim().length >= 2, input: fields.name, err: "err-name", label: "your name" },
+      { ok: phoneOk(fields.phone.value),        input: fields.phone, err: "err-phone", label: "a valid phone number" },
+      { ok: fields.car.value.trim().length >= 4, input: fields.car,  err: "err-car",  label: "the car (year / make / model)" },
+      { ok: selectedSymptom() !== "",            input: chipsBox,    err: "err-symptom", label: "a symptom" },
+      { ok: fields.day.value.trim().length >= 3, input: fields.day,  err: "err-day",  label: "a preferred day" }
+    ];
+    checks.forEach(function(c){
+      if (showAll || !c.ok) setError(c.input, c.err, !c.ok);
+      if (!c.ok) problems.push(c);
+    });
+    return problems;
+  }
+
+  /* clear an error as soon as its field is fixed */
+  [fields.name, fields.phone, fields.car, fields.day].forEach(function(input){
+    input.addEventListener("input", function(){
+      if (input.getAttribute("aria-invalid") === "true") validate(true);
+    });
+    input.addEventListener("blur", function(){
+      if (input.value.trim() !== "") validate(true);
+    });
+  });
+  form.querySelectorAll('input[name="symptom"]').forEach(function(radio){
+    radio.addEventListener("change", function(){ validate(true); });
+  });
+
+  form.addEventListener("submit", function(event){
+    event.preventDefault();
+    var problems = validate(true);
+    if (problems.length) {
+      var labels = problems.map(function(p){ return p.label; });
+      errorSummaryText.textContent = "Please add " + labels.join(", ") + ".";
+      errorSummary.classList.add("show");
+      errorSummary.focus();
+      return;
+    }
+    errorSummary.classList.remove("show");
+
+    var rows = [
+      ["Name", fields.name.value.trim()],
+      ["Phone", fields.phone.value.trim()],
+      ["Car", fields.car.value.trim()],
+      ["Symptom", selectedSymptom()],
+      ["Description", desc && desc.value.trim() ? desc.value.trim() : "—"],
+      ["Preferred day", fields.day.value.trim()],
+      ["Reference", "WL-DEMO-" + Math.floor(1000 + Math.random() * 9000)]
+    ];
+    summary.textContent = "";
+    rows.forEach(function(row){
+      var wrap = document.createElement("div");
+      var dt = document.createElement("dt"); dt.textContent = row[0];
+      var dd = document.createElement("dd"); dd.textContent = row[1];
+      wrap.appendChild(dt); wrap.appendChild(dd);
+      summary.appendChild(wrap);
+    });
+    var firstName = fields.name.value.trim().split(/\s+/)[0];
+    document.getElementById("success-lead").textContent =
+      "Thanks, " + firstName + " — here\u2019s what the shop would receive, and they\u2019d call " +
+      fields.phone.value.trim() + " to confirm.";
+
+    form.style.display = "none";
+    success.classList.add("show");
+    success.focus();
+    success.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+  });
+
+  document.getElementById("again-btn").addEventListener("click", function(){
+    form.reset();
+    if (counter) counter.textContent = "0 / 600";
+    [fields.name, fields.phone, fields.car, fields.day, chipsBox].forEach(function(el){
+      el.removeAttribute("aria-invalid");
+    });
+    form.querySelectorAll(".error-msg").forEach(function(el){ el.classList.remove("show"); });
+    errorSummary.classList.remove("show");
+    success.classList.remove("show");
+    form.style.display = "";
+    fields.name.focus();
+  });
+})();
+</script>
+</body>
+</html>

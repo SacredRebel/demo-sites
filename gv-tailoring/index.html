@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G&amp;V Tailoring — Master Tailors in Santa Monica since 1974</title>
+<meta name="description" content="Concept demo for G&V Tailoring, 210 Pier Ave, Santa Monica. Wedding and bridal alterations, suits, leather and cashmere, rush jobs. Send a photo for a quote.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0d1626; --navy2:#132038; --char:#1b1e24; --ink:#172033;
+  --chalk:#f5f0e4; --paper:#fbf8f0; --muted:#c9c2b2; --muted-dark:#5b6070;
+  --gold:#d3af6e; --gold-dark:#8a6a2f; --thread:#e8d9b8;
+  --line:rgba(245,240,228,.22); --line-dark:rgba(23,32,51,.16);
+  --ok:#1d6b4f; --err:#b42318; --radius:18px;
+  --shadow:0 24px 60px rgba(5,10,20,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Archivo",system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--chalk);color:var(--navy);padding:.7rem 1rem;z-index:99;font-weight:700}
+.skip:focus{left:1rem;top:1rem}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+.serif{font-family:"Fraunces",Georgia,serif}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;font-weight:700}
+.tape{height:26px;background:
+  repeating-linear-gradient(90deg,transparent 0 9px,rgba(13,22,38,.55) 9px 10px),
+  repeating-linear-gradient(90deg,transparent 0 49px,rgba(13,22,38,.8) 49px 51px),
+  linear-gradient(#e9d9a8,#dfc98d);
+  background-size:100% 9px,100% 16px,100% 100%;background-repeat:no-repeat;background-position:bottom left,bottom left,center;
+  border-bottom:1px solid rgba(13,22,38,.35)}
+/* Header */
+header{position:sticky;top:0;z-index:40;background:rgba(13,22,38,.97);color:var(--chalk);border-bottom:1px dashed var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0}
+.brand{display:flex;align-items:center;gap:.75rem;text-decoration:none}
+.mark{width:44px;height:44px;flex:0 0 44px;border:1.5px dashed var(--gold);border-radius:50%;display:grid;place-items:center;font-family:"Fraunces",Georgia,serif;font-weight:600;color:var(--gold);font-size:.95rem;letter-spacing:.02em}
+.brand b{font-family:"Fraunces",Georgia,serif;font-size:1.22rem;font-weight:600;letter-spacing:.01em;line-height:1.05;display:block}
+.brand span{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.navlinks{display:none;gap:1.6rem;font-size:.92rem;font-weight:500}
+.navlinks a{text-decoration:none;color:var(--chalk);opacity:.9;transition:opacity .2s ease}
+.navlinks a:hover{opacity:1;color:var(--thread)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;border-radius:999px;padding:.85rem 1.35rem;font-weight:700;font-size:.95rem;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .2s ease,opacity .2s ease,background .2s ease;font-family:inherit}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-gold:hover{background:#e0c07e}
+.btn-ghost{border-color:rgba(245,240,228,.45);color:var(--chalk);background:transparent}
+.btn-ghost:hover{border-color:var(--chalk)}
+.btn-dark{background:var(--navy);color:var(--chalk)}
+.btn-nav{padding:.6rem 1.05rem;font-size:.88rem}
+/* Hero */
+.hero{background:
+  radial-gradient(700px 420px at 85% -10%,rgba(211,175,110,.20),transparent 60%),
+  radial-gradient(600px 500px at -10% 110%,rgba(60,90,150,.28),transparent 60%),
+  linear-gradient(160deg,var(--navy2),var(--navy) 55%,#0a111f);
+  color:var(--chalk);overflow:hidden;position:relative}
+.hero::before{content:"";position:absolute;inset:14px;border:1.5px dashed rgba(245,240,228,.18);border-radius:22px;pointer-events:none}
+.hero-grid{position:relative;display:grid;gap:2.2rem;padding:3.2rem 0 3.6rem}
+.hero .eyebrow{color:var(--gold)}
+h1{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:clamp(2.55rem,10vw,4.6rem);line-height:1.02;margin:.9rem 0 1.1rem;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--thread)}
+.lede{font-size:1.08rem;color:#e6dfd0;max-width:34rem;margin:0 0 1.6rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:1.8rem}
+.proof{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;font-size:.9rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:1.1rem}
+.proof b{color:var(--chalk)}
+.stars{color:var(--gold);letter-spacing:.12em}
+.hero-art{position:relative}
+.frame{border:1.5px dashed rgba(245,240,228,.35);border-radius:var(--radius);padding:1rem;background:rgba(255,255,255,.03)}
+.frame figcaption{display:flex;justify-content:space-between;gap:1rem;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:.85rem .25rem .1rem}
+.chalk-note{position:absolute;right:.4rem;bottom:-1rem;background:var(--chalk);color:var(--navy);border-radius:12px;padding:.8rem 1rem;box-shadow:var(--shadow);max-width:15.5rem;transform:rotate(-1.5deg)}
+.chalk-note b{font-family:"Fraunces",Georgia,serif;font-size:1.02rem;display:block;line-height:1.25}
+.chalk-note span{font-size:.84rem;color:var(--muted-dark)}
+/* Sections */
+section{padding:3.6rem 0}
+.sec-head{max-width:42rem;margin-bottom:2rem}
+.sec-head .eyebrow{color:var(--gold-dark)}
+h2{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:clamp(1.9rem,6vw,2.9rem);line-height:1.08;margin:.6rem 0 .7rem}
+.sec-head p{color:var(--muted-dark);margin:0;font-size:1.02rem}
+.services{display:grid;gap:1rem}
+.card{background:#fff;border:1px solid var(--line-dark);border-radius:var(--radius);padding:1.5rem;position:relative;transition:transform .25s ease,box-shadow .25s ease}
+.card::after{content:"";position:absolute;inset:7px;border:1.5px dashed rgba(138,106,47,.35);border-radius:12px;pointer-events:none}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(23,32,51,.10)}
+.icon{width:48px;height:48px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;margin-bottom:1rem}
+.icon svg{width:24px;height:24px}
+.card h3{font-family:"Fraunces",Georgia,serif;font-size:1.35rem;margin:0 0 .45rem;font-weight:600}
+.card p{margin:0;color:var(--muted-dark);font-size:.96rem}
+.card .tag{display:inline-block;margin-top:1rem;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-dark)}
+/* Process */
+.process{background:var(--char);color:var(--chalk);position:relative;overflow:hidden}
+.process::before{content:"";position:absolute;inset:14px;border:1.5px dashed rgba(245,240,228,.16);border-radius:22px;pointer-events:none}
+.process .sec-head .eyebrow{color:var(--gold)}
+.process .sec-head p{color:var(--muted)}
+.steps{display:grid;gap:1.4rem;counter-reset:step;position:relative}
+.step{border-top:1px dashed var(--line);padding-top:1.2rem;display:grid;grid-template-columns:3.4rem 1fr;gap:1rem}
+.step .num{font-family:"Fraunces",Georgia,serif;font-size:2.4rem;line-height:1;color:transparent;-webkit-text-stroke:1.2px var(--gold)}
+.step h3{margin:.15rem 0 .35rem;font-family:"Fraunces",Georgia,serif;font-size:1.3rem;font-weight:600}
+.step p{margin:0;color:var(--muted);font-size:.96rem;max-width:30rem}
+/* Form */
+.quote-grid{display:grid;gap:2.2rem;align-items:start}
+.aside{border:1.5px dashed rgba(138,106,47,.5);border-radius:var(--radius);padding:1.5rem;background:#fff}
+.aside h3{font-family:"Fraunces",Georgia,serif;margin:0 0 .6rem;font-size:1.3rem}
+.aside p,.aside li{color:var(--muted-dark);font-size:.95rem}
+.aside ul{margin:.6rem 0 0;padding-left:1.15rem}
+.aside li{margin:.35rem 0}
+.demo-pill{display:inline-block;background:#fff3d6;color:#6b4e12;border:1px solid #e3c87e;font-weight:700;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:.3rem .7rem;margin-bottom:.9rem}
+form{background:var(--navy);color:var(--chalk);border-radius:22px;padding:1.6rem;box-shadow:var(--shadow);position:relative}
+form::after{content:"";position:absolute;inset:8px;border:1.5px dashed rgba(245,240,228,.20);border-radius:16px;pointer-events:none}
+.form-inner{position:relative;z-index:1}
+form h3{font-family:"Fraunces",Georgia,serif;font-size:1.65rem;margin:0 0 .3rem;font-weight:600}
+.form-sub{color:var(--muted);font-size:.94rem;margin:0 0 1.4rem}
+fieldset{border:0;margin:0 0 1.2rem;padding:0}
+legend{font-weight:700;font-size:.86rem;letter-spacing:.06em;text-transform:uppercase;color:var(--thread);margin-bottom:.6rem;padding:0}
+.type-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.type-card{display:block;cursor:pointer}
+.type-card input{position:absolute;opacity:0;width:1px;height:1px}
+.type-card span{display:block;border:1.5px solid rgba(245,240,228,.35);border-radius:14px;padding:.9rem;transition:border-color .2s ease,background .2s ease,transform .2s ease}
+.type-card b{display:block;font-size:.98rem}
+.type-card small{color:var(--muted);font-size:.82rem;line-height:1.4;display:block;margin-top:.2rem}
+.type-card input:checked+span{border-color:var(--gold);background:rgba(211,175,110,.12)}
+.type-card input:focus-visible+span{outline:3px solid var(--gold);outline-offset:3px}
+.fields{display:grid;gap:1rem}
+.field label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+.field .hint{font-weight:400;color:var(--muted);font-size:.82rem}
+input[type=text],input[type=tel],input[type=date],select,textarea{
+  width:100%;border:1.5px solid rgba(245,240,228,.35);background:rgba(255,255,255,.06);color:var(--chalk);
+  border-radius:12px;padding:.85rem .95rem;font:inherit;font-size:1rem;transition:border-color .2s ease,background .2s ease}
+select option{color:var(--ink)}
+textarea{min-height:104px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#a9a294}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);background:rgba(255,255,255,.10);box-shadow:0 0 0 3px rgba(211,175,110,.35)}
+input[type=date]{color-scheme:dark}
+.err{display:none;color:#ffb4a8;font-size:.86rem;margin-top:.4rem;font-weight:600}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:#ff8a7a}
+.field.invalid .err{display:block}
+.upload{border:1.5px dashed rgba(245,240,228,.45);border-radius:14px;padding:1.1rem;text-align:center;transition:border-color .2s ease,background .2s ease}
+.upload:hover{border-color:var(--gold)}
+.upload input{position:absolute;opacity:0;width:1px;height:1px}
+.upload label{cursor:pointer;display:block;font-weight:600;margin:0}
+.upload small{display:block;color:var(--muted);font-weight:400;margin-top:.3rem;font-size:.84rem}
+.upload:focus-within{outline:3px solid var(--gold);outline-offset:3px}
+.preview{display:none;margin-top:1rem;text-align:left;gap:1rem;align-items:center}
+.preview.show{display:flex}
+.preview img{width:84px;height:84px;object-fit:cover;border-radius:12px;border:1.5px dashed var(--gold)}
+.preview .meta{font-size:.88rem;color:var(--muted);word-break:break-all}
+.preview button{margin-top:.45rem;background:transparent;border:1px solid rgba(245,240,228,.5);color:var(--chalk);border-radius:999px;padding:.35rem .8rem;font:inherit;font-size:.84rem;font-weight:600;cursor:pointer}
+.rush{display:flex;align-items:center;justify-content:space-between;gap:1rem;border:1px solid rgba(245,240,228,.25);border-radius:14px;padding:.95rem 1rem}
+.rush b{display:block;font-size:.96rem}
+.rush small{color:var(--muted);font-size:.84rem}
+.switch{position:relative;flex:0 0 56px;width:56px;height:32px}
+.switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2}
+.switch i{position:absolute;inset:0;border-radius:999px;background:rgba(245,240,228,.25);transition:background .2s ease}
+.switch i::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:var(--chalk);transition:transform .2s ease}
+.switch input:checked+i{background:var(--gold)}
+.switch input:checked+i::after{transform:translateX(24px);background:var(--navy)}
+.switch input:focus-visible+i{outline:3px solid var(--gold);outline-offset:3px}
+.submit{width:100%;margin-top:1.3rem;padding:1rem;font-size:1rem}
+.form-note{font-size:.84rem;color:var(--muted);text-align:center;margin:.9rem 0 0}
+.success{display:none;background:#eaf5ef;color:#123528;border:1.5px dashed var(--ok);border-radius:16px;padding:1.3rem;margin-top:1.3rem}
+.success.show{display:block}
+.success h4{font-family:"Fraunces",Georgia,serif;font-size:1.35rem;margin:0 0 .4rem}
+.success p{margin:.3rem 0;font-size:.94rem}
+.success dl{display:grid;grid-template-columns:auto 1fr;gap:.3rem 1rem;margin:1rem 0;font-size:.92rem}
+.success dt{font-weight:700}
+.success dd{margin:0;word-break:break-word}
+.success .ref{font-weight:700;letter-spacing:.06em}
+/* Visit */
+.visit{background:linear-gradient(160deg,var(--navy2),var(--navy));color:var(--chalk)}
+.visit .eyebrow{color:var(--gold)}
+.visit-grid{display:grid;gap:2rem}
+.visit p{color:#e0d9c9;max-width:32rem}
+.info{display:grid;gap:1rem}
+.info-card{border:1px dashed var(--line);border-radius:16px;padding:1.25rem;display:flex;gap:1rem;align-items:flex-start}
+.info-card .icon{margin:0;flex:0 0 48px;background:rgba(211,175,110,.15)}
+.info-card b{display:block;margin-bottom:.2rem}
+.info-card span,.info-card a{color:var(--muted);font-size:.95rem}
+.info-card a{color:var(--thread);font-weight:600;text-decoration:none}
+.info-card a:hover{text-decoration:underline}
+footer{background:#080f1c;color:var(--muted);padding:2.2rem 0 6.5rem;font-size:.9rem}
+.foot{display:grid;gap:1rem}
+footer b{color:var(--chalk);font-family:"Fraunces",Georgia,serif;font-size:1.1rem}
+.demo-note{border:1px dashed rgba(245,240,228,.3);border-radius:12px;padding:1rem;color:#d8d0bd}
+/* Sticky mobile CTA */
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:1.35fr 1fr;gap:.6rem;padding:.65rem .8rem calc(.65rem + env(safe-area-inset-bottom));background:rgba(13,22,38,.97);border-top:1px dashed var(--line)}
+.sticky-cta .btn{padding:.85rem .6rem}
+.reveal{animation:rise .3s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (min-width:700px){
+  .navlinks{display:flex}
+  .services{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr;gap:2rem 2.5rem}
+  .fields{grid-template-columns:1fr 1fr}
+  .field.full{grid-column:1/-1}
+  .info{grid-template-columns:1fr 1fr}
+  footer{padding-bottom:2.2rem}
+  .sticky-cta{display:none}
+}
+@media (min-width:980px){
+  .hero-grid{grid-template-columns:1.05fr .95fr;align-items:center;padding:4.5rem 0 5rem}
+  .services{grid-template-columns:repeat(4,1fr)}
+  .steps{grid-template-columns:repeat(4,1fr)}
+  .step{grid-template-columns:1fr}
+  .quote-grid{grid-template-columns:.85fr 1.15fr}
+  .visit-grid{grid-template-columns:1fr 1.1fr;align-items:start}
+  section{padding:5rem 0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .btn:hover,.card:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#quote">Skip to quote form</a>
+<div class="tape" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="G and V Tailoring — home">
+      <span class="mark" aria-hidden="true">G&amp;V</span>
+      <span><b>G&amp;V Tailoring</b><span>Santa Monica · Est. 1974</span></span>
+    </a>
+    <nav class="navlinks" aria-label="Main">
+      <a href="#work">The work</a>
+      <a href="#process">How it works</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a class="btn btn-gold btn-nav" href="#quote">Get a quote</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <p class="eyebrow">Master tailors · 210 Pier Ave, Santa Monica</p>
+        <h1>Cut by hand.<br>Fitted to <em>you.</em></h1>
+        <p class="lede">Gary and Varsik have been altering Santa Monica&rsquo;s weddings, suits, leather and cashmere since 1974. Now you can start the way everyone already does — with a photo — and get a real quote before you come in.</p>
+        <div class="hero-cta">
+          <a class="btn btn-gold" href="#quote">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg>
+            Send a photo, get a quote
+          </a>
+          <a class="btn btn-ghost" href="tel:+14242622305">Call (424) 262-2305</a>
+        </div>
+        <div class="proof">
+          <span><span class="stars" aria-hidden="true">★★★★★</span> <b>4.6</b> · 362 Yelp reviews</span>
+          <span><b>Since 1974</b> · family owned</span>
+          <span><b>Rush jobs</b> welcome</span>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <figure class="frame" style="margin:0">
+          <!-- Chalk-line atelier illustration: dress form, suit jacket, measuring tape -->
+          <svg viewBox="0 0 520 430" role="img" aria-label="Chalk-line illustration of a dress form wearing a tailored jacket, with a measuring tape and scissors">
+            <defs>
+              <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#22345a"/><stop offset="1" stop-color="#141f38"/>
+              </linearGradient>
+            </defs>
+            <!-- chalk guide lines -->
+            <g stroke="rgba(245,240,228,.35)" stroke-width="1.5" stroke-dasharray="6 7">
+              <line x1="40" y1="70" x2="480" y2="70"/><line x1="40" y1="200" x2="480" y2="200"/>
+              <line x1="40" y1="330" x2="480" y2="330"/><line x1="260" y1="30" x2="260" y2="400"/>
+            </g>
+            <g fill="#c9c2b2" font-family="Archivo,sans-serif" font-size="11" letter-spacing="2">
+              <text x="46" y="60">SHOULDER</text><text x="402" y="190">WAIST</text><text x="46" y="320">HEM</text>
+            </g>
+            <!-- dress form stand -->
+            <line x1="260" y1="300" x2="260" y2="382" stroke="#d3af6e" stroke-width="4" stroke-linecap="round"/>
+            <path d="M260 382 L205 408 M260 382 L315 408 M260 382 L260 410" stroke="#d3af6e" stroke-width="4" stroke-linecap="round"/>
+            <!-- jacket body -->
+            <path d="M260 52 C238 66 196 74 172 88 C158 150 166 235 182 302 L338 302 C354 235 362 150 348 88 C324 74 282 66 260 52 Z"
+                  fill="url(#cloth)" stroke="#f5f0e4" stroke-width="2"/>
+            <!-- lapels -->
+            <path d="M260 52 L218 96 L244 178 L260 150 L276 178 L302 96 Z" fill="#f5f0e4"/>
+            <path d="M260 66 L238 98 L260 140 L282 98 Z" fill="#0d1626"/>
+            <path d="M218 96 L196 84 L214 190 L244 178 Z M302 96 L324 84 L306 190 L276 178 Z" fill="#1b2a4a" stroke="rgba(245,240,228,.5)" stroke-width="1.5"/>
+            <!-- stitched seams -->
+            <path d="M192 108 C184 170 190 240 200 292 M328 108 C336 170 330 240 320 292" fill="none" stroke="#d3af6e" stroke-width="2" stroke-dasharray="5 6"/>
+            <line x1="182" y1="286" x2="338" y2="286" stroke="#d3af6e" stroke-width="2" stroke-dasharray="5 6"/>
+            <!-- buttons + pocket square -->
+            <circle cx="260" cy="205" r="5" fill="#d3af6e"/><circle cx="260" cy="238" r="5" fill="#d3af6e"/>
+            <path d="M292 150 l20 -12 l-3 18 z" fill="#d3af6e"/>
+            <rect x="288" y="152" width="30" height="7" fill="rgba(245,240,228,.7)"/>
+            <!-- measuring tape draped -->
+            <path d="M150 96 C120 170 128 250 168 318" fill="none" stroke="#e9d9a8" stroke-width="16" stroke-linecap="round"/>
+            <path d="M150 96 C120 170 128 250 168 318" fill="none" stroke="#0d1626" stroke-width="16" stroke-dasharray="2 14" opacity=".55"/>
+            <path d="M370 96 C400 170 392 250 352 318" fill="none" stroke="#e9d9a8" stroke-width="16" stroke-linecap="round"/>
+            <path d="M370 96 C400 170 392 250 352 318" fill="none" stroke="#0d1626" stroke-width="16" stroke-dasharray="2 14" opacity=".55"/>
+            <!-- scissors -->
+            <g transform="translate(408 300) rotate(18)" stroke="#f5f0e4" stroke-width="3" fill="none" stroke-linecap="round">
+              <circle cx="0" cy="34" r="11"/><circle cx="34" cy="34" r="11"/>
+              <path d="M8 25 L44 -34 M26 25 L-8 -34"/>
+            </g>
+            <!-- chalk X marks -->
+            <g stroke="#f5f0e4" stroke-width="2.5" stroke-linecap="round" opacity=".85">
+              <path d="M96 130 l14 14 M110 130 l-14 14"/><path d="M404 128 l14 14 M418 128 l-14 14"/>
+            </g>
+          </svg>
+          <figcaption><span>Pattern No. 1974</span><span>Chalk · Thread · Hand</span></figcaption>
+        </figure>
+        <div class="chalk-note">
+          <b>&ldquo;Text us&rdquo; — now with a form.</b>
+          <span>Same shop, same hands. Just send the photo here instead.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">The work</p>
+        <h2>Garments other shops<br>won&rsquo;t touch.</h2>
+        <p>Fifty years at the same bench means the hard jobs land here: the dress that has to be perfect, the jacket that has to look born on you, the coat nobody else will open up.</p>
+      </div>
+      <div class="services">
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3"/><path d="M12 6c-3 0-4 2.5-4 5l-2.5 9h13L16 11c0-2.5-1-5-4-5Z"/><path d="M8.5 14h7"/></svg></div>
+          <h3>Wedding &amp; bridal</h3>
+          <p>Gowns, bridesmaid dresses and formalwear fitted with patience — bustle, hem, bodice and every last pin.</p>
+          <span class="tag">Fitting requests open</span>
+        </article>
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4l4 3-2 13H6L4 7l4-3 4 5Z"/><path d="M12 9v11"/></svg></div>
+          <h3>Suits &amp; tailoring</h3>
+          <p>Jackets taken in, sleeves set right, trousers tapered and hemmed. Off-the-rack in, made-for-you out.</p>
+          <span class="tag">Men &amp; women</span>
+        </article>
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17 17 3l4 4L7 21H3Z"/><path d="m13 7 4 4"/><path d="M7 13l4 4"/></svg></div>
+          <h3>Leather &amp; cashmere</h3>
+          <p>Delicate, expensive, unforgiving fabrics — handled by people who have done it for five decades.</p>
+          <span class="tag">Specialist work</span>
+        </article>
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+          <h3>Rush jobs</h3>
+          <p>Event Friday, garment wrong Thursday? Flag it as rush in the form and tell us the deadline — we&rsquo;ll tell you honestly if it can be done.</p>
+          <span class="tag">Ask first, panic less</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process" id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">How it works</p>
+        <h2>From photo to pickup,<br>in four steps.</h2>
+        <p>No guessing at the counter. You know the price and the timing before a single stitch is cut.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="num" aria-hidden="true">01</span><div>
+          <h3>Send a photo</h3><p>Snap the garment and tell us what needs doing — hem, take-in, repair, full bridal fitting.</p></div></div>
+        <div class="step"><span class="num" aria-hidden="true">02</span><div>
+          <h3>Get a quote</h3><p>Gary or Varsik look it over and reply with a price and a realistic ready date. No obligation.</p></div></div>
+        <div class="step"><span class="num" aria-hidden="true">03</span><div>
+          <h3>Fitting</h3><p>Bring it to 210 Pier Ave. We pin it on you, chalk the lines, and confirm the final details together.</p></div></div>
+        <div class="step"><span class="num" aria-hidden="true">04</span><div>
+          <h3>Pickup</h3><p>Try it on in the shop. If it isn&rsquo;t right, it isn&rsquo;t done — that&rsquo;s been the rule since 1974.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE FORM -->
+  <section id="quote">
+    <div class="wrap quote-grid">
+      <div>
+        <div class="sec-head" style="margin-bottom:1.4rem">
+          <p class="eyebrow">Photo quote</p>
+          <h2>Show us the garment.<br>We&rsquo;ll price the work.</h2>
+          <p>Right now the shop runs on &ldquo;text us.&rdquo; This form is that same text — just with everything Gary and Varsik need to answer in one reply instead of five.</p>
+        </div>
+        <aside class="aside">
+          <span class="demo-pill">Concept demo</span>
+          <h3>A good photo gets a fast quote</h3>
+          <ul>
+            <li>Lay the garment flat, or wear it — either works.</li>
+            <li>Show the problem area up close: the hem, the tear, the fit.</li>
+            <li>For bridal, a photo of the dress plus your wedding date is plenty to start.</li>
+            <li>Prefer to just text? <a href="sms:+13103090599"><b>(310) 309-0599</b></a> still works.</li>
+          </ul>
+        </aside>
+      </div>
+
+      <form id="quoteForm" novalidate aria-describedby="formNote">
+        <div class="form-inner">
+          <h3 id="formTitle">Request a quote</h3>
+          <p class="form-sub">Takes about a minute. Demo only — nothing is sent or stored.</p>
+
+          <fieldset>
+            <legend>What do you need?</legend>
+            <div class="type-grid" role="radiogroup" aria-label="Request type">
+              <label class="type-card">
+                <input type="radio" name="reqType" value="Photo quote" checked>
+                <span><b>Photo quote</b><small>Price an alteration or repair from a photo.</small></span>
+              </label>
+              <label class="type-card">
+                <input type="radio" name="reqType" value="Bridal fitting request">
+                <span><b>Bridal fitting</b><small>Request a fitting for a wedding gown or party dress.</small></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="fields">
+            <div class="field" id="f-name">
+              <label for="name">Your name</label>
+              <input type="text" id="name" name="name" autocomplete="name" placeholder="e.g. Jordan Lee" aria-describedby="e-name">
+              <p class="err" id="e-name">Please add your name so we know who to ask for.</p>
+            </div>
+            <div class="field" id="f-phone">
+              <label for="phone">Mobile phone</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="(310) 555-0123" aria-describedby="e-phone">
+              <p class="err" id="e-phone">Please add a valid phone number for the reply.</p>
+            </div>
+            <div class="field" id="f-garment">
+              <label for="garment">Garment type</label>
+              <select id="garment" name="garment" aria-describedby="e-garment">
+                <option value="">Choose one…</option>
+                <option>Wedding gown</option>
+                <option>Bridesmaid / formal dress</option>
+                <option>Suit jacket / blazer</option>
+                <option>Trousers / pants</option>
+                <option>Dress / skirt</option>
+                <option>Leather garment</option>
+                <option>Cashmere / knitwear</option>
+                <option>Coat / outerwear</option>
+                <option>Something else</option>
+              </select>
+              <p class="err" id="e-garment">Please choose the garment type.</p>
+            </div>
+            <div class="field" id="f-deadline">
+              <label for="deadline">Needed by <span class="hint">(event or pickup date)</span></label>
+              <input type="date" id="deadline" name="deadline" aria-describedby="e-deadline">
+              <p class="err" id="e-deadline">That date is in the past — please pick an upcoming date.</p>
+            </div>
+            <div class="field full" id="f-photo">
+              <label id="photoLabel">Photo of the garment <span class="hint">— strongly recommended for a quote</span></label>
+              <div class="upload">
+                <input type="file" id="photo" name="photo" accept="image/*" aria-labelledby="photoLabel">
+                <label for="photo">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d3af6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin:0 auto .4rem"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2Z"/><circle cx="12" cy="13" r="4"/></svg>
+                  Tap to add a photo
+                  <small>JPG or PNG from your phone is perfect.</small>
+                </label>
+                <div class="preview" id="preview">
+                  <img id="previewImg" alt="Preview of your garment photo">
+                  <div>
+                    <div class="meta" id="previewMeta"></div>
+                    <button type="button" id="removePhoto">Remove photo</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="field full" id="f-work">
+              <label for="work">Work needed</label>
+              <textarea id="work" name="work" placeholder="e.g. Hem the gown and add a bustle. Wedding is in Santa Monica, dress is satin with a train…" aria-describedby="e-work"></textarea>
+              <p class="err" id="e-work">Tell us briefly what needs doing — a sentence is enough.</p>
+            </div>
+            <div class="field full">
+              <div class="rush">
+                <div><b>This is a rush job</b><small>Tight deadline? Flag it and we&rsquo;ll check the bench first.</small></div>
+                <span class="switch">
+                  <input type="checkbox" id="rush" name="rush" aria-label="This is a rush job">
+                  <i aria-hidden="true"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-gold submit" type="submit" id="submitBtn">Send for a quote</button>
+          <p class="form-note" id="formNote">Concept demo — submitting shows a summary only.<br>Nothing leaves this page.</p>
+
+          <div class="success" id="success" role="status" aria-live="polite" tabindex="-1">
+            <h4>That&rsquo;s everything we need. ✂</h4>
+            <p>On the live site, this would go straight to Gary and Varsik, and the quote would come back by text. Here&rsquo;s what you sent:</p>
+            <dl id="summary"></dl>
+            <p>Reference: <span class="ref" id="refCode"></span> · Demo only — no message was sent.</p>
+            <p style="margin-top:.8rem">Need it sooner? Call <a href="tel:+14242622305"><b>(424) 262-2305</b></a> or text <a href="sms:+13103090599"><b>(310) 309-0599</b></a>.</p>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="visit" id="visit">
+    <div class="wrap visit-grid">
+      <div>
+        <p class="eyebrow">Visit the shop</p>
+        <h2>210 Pier Ave,<br>Santa Monica.</h2>
+        <p>A short walk from the pier, in the same neighborhood since 1974. Walk in with the garment, or start with a photo above and skip the guesswork.</p>
+        <div class="hero-cta" style="margin:1.4rem 0 0">
+          <a class="btn btn-gold" href="#quote">Get a quote first</a>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=G%26V+Tailoring+210+Pier+Ave+Santa+Monica+CA+90405" target="_blank" rel="noopener">Open in Maps</a>
+        </div>
+      </div>
+      <div class="info">
+        <div class="info-card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><b>Address</b><span>210 Pier Ave, Santa Monica, CA 90405</span></div>
+        </div>
+        <div class="info-card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+          <div><b>Hours</b><span>Thursday 8:30am – 7:00pm<br>Call for other days</span></div>
+        </div>
+        <div class="info-card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg></div>
+          <div><b>Call the shop</b><a href="tel:+14242622305">(424) 262-2305</a></div>
+        </div>
+        <div class="info-card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg></div>
+          <div><b>Text a photo</b><a href="sms:+13103090599">(310) 309-0599</a><br><span>Or use the form above</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><b>G&amp;V Tailoring</b><br>210 Pier Ave, Santa Monica, CA 90405 · Gary &amp; Varsik, master tailors since 1974 · 4.6★ from 362 Yelp reviews</div>
+    <p class="demo-note"><strong>Concept demo.</strong> This page was built as a design concept to show how photo-quote intake could work for G&amp;V Tailoring. It is not the shop&rsquo;s live website, no prices are quoted here, and form submissions are not sent or stored. To reach the real shop, call (424) 262-2305 or text (310) 309-0599.</p>
+  </div>
+</footer>
+
+<div class="sticky-cta" aria-label="Quick actions">
+  <a class="btn btn-gold" href="#quote">Get a quote</a>
+  <a class="btn btn-ghost" href="tel:+14242622305">Call shop</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var form=document.getElementById('quoteForm');
+  var photoInput=document.getElementById('photo');
+  var preview=document.getElementById('preview');
+  var previewImg=document.getElementById('previewImg');
+  var previewMeta=document.getElementById('previewMeta');
+  var photoName='';
+
+  // Deadline: today or later
+  var deadline=document.getElementById('deadline');
+  var today=new Date(); today.setHours(0,0,0,0);
+  deadline.min=today.toISOString().slice(0,10);
+
+  // Request type changes the submit label
+  var submitBtn=document.getElementById('submitBtn');
+  var formTitle=document.getElementById('formTitle');
+  function syncType(){
+    var t=form.querySelector('input[name=reqType]:checked').value;
+    var bridal=t.indexOf('Bridal')===0;
+    submitBtn.textContent=bridal?'Request my bridal fitting':'Send for a quote';
+    formTitle.textContent=bridal?'Request a bridal fitting':'Request a quote';
+  }
+  form.querySelectorAll('input[name=reqType]').forEach(function(r){r.addEventListener('change',syncType);});
+  syncType();
+
+  // Photo preview
+  photoInput.addEventListener('change',function(){
+    var f=photoInput.files&&photoInput.files[0];
+    if(!f){clearPhoto();return;}
+    photoName=f.name;
+    var kb=Math.max(1,Math.round(f.size/1024));
+    previewMeta.textContent=f.name+' · '+(kb>1024?(kb/1024).toFixed(1)+' MB':kb+' KB');
+    if(f.type.indexOf('image/')===0){
+      var reader=new FileReader();
+      reader.onload=function(e){previewImg.src=e.target.result;preview.classList.add('show');};
+      reader.readAsDataURL(f);
+    }else{
+      previewImg.removeAttribute('src');preview.classList.add('show');
+    }
+  });
+  function clearPhoto(){
+    photoInput.value='';photoName='';
+    preview.classList.remove('show');previewImg.removeAttribute('src');previewMeta.textContent='';
+  }
+  document.getElementById('removePhoto').addEventListener('click',clearPhoto);
+
+  function setInvalid(id,bad){
+    var wrap=document.getElementById('f-'+id);
+    wrap.classList.toggle('invalid',bad);
+    var input=wrap.querySelector('input,select,textarea');
+    if(input)input.setAttribute('aria-invalid',bad?'true':'false');
+    return !bad;
+  }
+  ['name','phone','garment','work','deadline'].forEach(function(id){
+    document.getElementById(id).addEventListener('input',function(){setInvalid(id,false);});
+    document.getElementById(id).addEventListener('change',function(){setInvalid(id,false);});
+  });
+
+  function esc(s){return s.replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=document.getElementById('name').value.trim();
+    var phone=document.getElementById('phone').value.trim();
+    var garment=document.getElementById('garment').value;
+    var work=document.getElementById('work').value.trim();
+    var rush=document.getElementById('rush').checked;
+    var type=form.querySelector('input[name=reqType]:checked').value;
+    var digits=phone.replace(/\D/g,'');
+
+    var ok=true, firstBad=null;
+    function check(id,valid){ if(!setInvalid(id,!valid)){ok=false; if(!firstBad)firstBad=document.getElementById(id);} }
+    check('name',name.length>=2);
+    check('phone',digits.length>=7&&digits.length<=15);
+    check('garment',garment!=='');
+    check('work',work.length>=4);
+    var deadlineBad=false, deadlineText='Not specified';
+    if(deadline.value){
+      var d=new Date(deadline.value+'T00:00:00');
+      deadlineBad=d<today;
+      deadlineText=d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+    }
+    check('deadline',!deadlineBad);
+
+    if(!ok){ if(firstBad)firstBad.focus(); return; }
+
+    var rows=[
+      ['Request',type],['Name',name],['Phone',phone],['Garment',garment],
+      ['Photo',photoName?photoName:'No photo attached — shop may text to ask for one'],
+      ['Work needed',work],['Needed by',deadlineText],['Rush',rush?'Yes — rush job':'No']
+    ];
+    document.getElementById('summary').innerHTML=rows.map(function(r){
+      return '<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>';
+    }).join('');
+    document.getElementById('refCode').textContent='GV-DEMO-'+Math.random().toString(36).slice(2,7).toUpperCase();
+    var success=document.getElementById('success');
+    success.classList.add('show');
+    success.focus({preventScroll:false});
+    success.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+  });
+})();
+</script>
+</body>
+</html>
