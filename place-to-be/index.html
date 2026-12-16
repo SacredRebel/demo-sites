@@ -3,8 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Place To Be — French Bakery, Santa Monica | Reserve Before the Case Sells Out</title>
-<meta name="description" content="Demo concept for The Place To Be, a family French bakery at 2510B Main St, Santa Monica. Reserve croissants, quiche and sandwich parisien direct for pickup — no delivery-app markup.">
+<title>The Place To Be | French Bakery &amp; Croissants, Santa Monica</title>
+<meta name="description" content="Reserve butter &amp; almond croissants direct from The Place To Be, family French bakery at 2510B Main St, Santa Monica since 2018. Skip delivery-app markup — preorder for pickup or catering before the case sells out.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="author" content="The Place To Be">
+<link rel="canonical" href="https://demo-sites-phi-steel.vercel.app/place-to-be/">
+<meta name="theme-color" content="#22140c">
+<meta name="geo.region" content="US-CA">
+<meta name="geo.placename" content="Santa Monica">
+<meta name="geo.position" content="34.00302;-118.48492">
+<meta name="ICBM" content="34.00302, -118.48492">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%2322140c'/%3E%3Cpath d='M18 40c-4-1-6-5-5-9 1-5 6-8 10-6M46 40c4-1 6-5 5-9-1-5-6-8-10-6M23 22c2-5 5-7 9-7s7 2 9 7c2 4 2 9 1 13-1 4-3 7-6 9-3 1-5 1-8 0-3-2-5-5-6-9-1-4-1-9 1-13Z' fill='none' stroke='%23eebd5a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Place To Be">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="The Place To Be | French Bakery &amp; Croissants, Santa Monica">
+<meta property="og:description" content="Family French bakery on Main St since 2018. Reserve croissants direct for pickup — no delivery-app markup, no sold-out case.">
+<meta property="og:url" content="https://demo-sites-phi-steel.vercel.app/place-to-be/">
+<meta property="og:image" content="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=1200&q=80&auto=format&fit=crop">
+<meta property="og:image:alt" content="Golden croissants at The Place To Be French bakery in Santa Monica">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="French Bakery in Santa Monica | The Place To Be">
+<meta name="twitter:description" content="Reserve croissants direct on Main St, Santa Monica — skip the apps, pick up warm.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=1200&q=80&auto=format&fit=crop">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=1200&q=80&auto=format&fit=crop" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -311,7 +334,50 @@ body.at-form .sticky{transform:translateY(130%);opacity:0;pointer-events:none}
   .marquee-track{animation:none}
   .rise,.reveal{opacity:1;transform:none}
 }
+
+/* ===== V3 expert polish ===== */
+::selection{background:var(--ink);color:var(--butter2)}
+:focus-visible{outline:3px solid var(--butter);outline-offset:3px;box-shadow:0 0 0 6px rgba(34,20,12,.85)}
+body{background:
+ radial-gradient(900px 520px at 88% -6%,rgba(238,189,90,.5),transparent 62%),
+ radial-gradient(760px 560px at -12% 34%,rgba(154,74,18,.16),transparent 60%),
+ radial-gradient(820px 600px at 108% 78%,rgba(85,102,63,.14),transparent 62%),var(--cream)}
+body::before{content:"";position:fixed;inset:0;z-index:80;pointer-events:none;opacity:.05;mix-blend-mode:multiply;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+.hero h1{font-size:clamp(3.9rem,15.5vw,9.2rem);letter-spacing:-.025em}
+.hero h1 em{display:inline-block;transform:rotate(-2deg)}
+.hero-proof{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.05rem;padding:0;list-style:none}
+.hero-proof li{display:inline-flex;align-items:center;gap:.42rem;min-height:38px;padding:.42rem .85rem;border:1px solid rgba(247,220,157,.55);border-radius:999px;background:rgba(34,20,12,.55);backdrop-filter:blur(8px);font-size:.86rem;font-weight:700;color:#fff}
+.hero-proof .star{color:var(--butter)}
+.hero-micro{margin:.15rem 0 0;font-size:.92rem;color:#f0e0c4}.hero-micro a{color:var(--butter2);font-weight:700;text-underline-offset:3px}
+.marquee{transform:rotate(-1.1deg) scale(1.02);box-shadow:0 14px 34px rgba(66,36,10,.18)}
+.card.featured{background:linear-gradient(150deg,#fff6e2,var(--butter2));box-shadow:10px 12px 0 var(--ink)}
+.card.featured .tag{background:var(--ink);color:var(--butter2);border-color:var(--ink)}
+.menu-photo,.visit-photo{border-radius:999px 999px 30px 30px}
+.photo-strip figure{border-radius:999px 999px 26px 26px}
+.photo-strip figure:nth-child(2){transform:translateY(18px)}
+.head h2,.direct h2{letter-spacing:-.02em}
+section{position:relative}
+.preset-row{display:flex;flex-wrap:wrap;gap:.55rem;margin:.2rem 0 1.25rem}
+.chip{min-height:48px;padding:.62rem 1rem;border-radius:999px;border:1.5px solid var(--ink);background:var(--paper2);color:var(--ink);font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;transition:transform .2s var(--ease),background-color .2s var(--ease)}
+.chip:hover{background:var(--butter);transform:translateY(-2px)}.chip:active{transform:scale(.96)}
+.chip.best{background:var(--ink);color:var(--paper)}.chip.best:hover{background:var(--ink2)}
+.chip[aria-pressed="true"]{background:var(--butter);color:var(--ink)}
+.progress{margin:0 0 1.5rem;background:var(--paper2);border:1px solid var(--line);border-radius:17px;padding:.95rem 1.05rem}
+.progress-top{display:flex;justify-content:space-between;gap:1rem;font-size:.86rem;font-weight:700;margin-bottom:.55rem}
+.progress-top span:last-child{color:var(--caramel)}
+.progress-track{height:10px;border-radius:999px;background:#e9d5ae;overflow:hidden}
+.progress-bar{height:100%;width:22%;border-radius:999px;background:linear-gradient(90deg,var(--caramel),var(--butter));transition:width .5s var(--ease)}
+.time-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.55rem}
+.time-chips .chip{min-height:44px;padding:.45rem .8rem;font-size:.86rem}
+.next-steps{display:grid;gap:.55rem;margin:1.15rem 0 0;padding:0;list-style:none;color:var(--muted);font-size:.93rem}
+.next-steps li{display:flex;gap:.6rem}.next-steps b{color:var(--ink)}
+.sticky{box-shadow:0 22px 50px rgba(60,32,10,.38),inset 0 1px 0 #fff}
+@media(max-width:699px){.photo-strip figure:nth-child(2){transform:none}}
+@media(prefers-reduced-motion:reduce){.marquee{transform:none}.hero h1 em{transform:none}}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Bakery", "name": "The Place To Be", "description": "Family French bakery in Santa Monica since 2018. Butter croissant, almond croissant, pain au chocolat, ham and cheese croissant, quiche and sandwich parisien, baked with low-gluten (not gluten-free) flour.", "url": "https://demo-sites-phi-steel.vercel.app/place-to-be/", "image": "https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=1200&q=80&auto=format&fit=crop", "telephone": "+1-310-399-0743", "servesCuisine": "French", "foundingDate": "2018", "address": {"@type": "PostalAddress", "streetAddress": "2510B Main St", "addressLocality": "Santa Monica", "addressRegion": "CA", "postalCode": "90405", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 34.00302, "longitude": -118.48492}, "sameAs": ["https://www.instagram.com/theplacetobesm"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this preorder live yet?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet — this page is a concept demo, so the form sends nothing. Today, ordering ahead runs through DoorDash, Uber Eats, or a call to (310) 399-0743. The idea here is ordering direct: bakery price, your box set aside, pickup on Main Street."}}, {"@type": "Question", "name": "Why not just use a delivery app?", "acceptedAnswer": {"@type": "Answer", "text": "You can — but apps add markup and fees, and the pastry travels. Preordering direct means the bakery’s price at the counter, a box with your name on it, and a croissant that’s still warm."}}, {"@type": "Question", "name": "What about the low-gluten flour?", "acceptedAnswer": {"@type": "Answer", "text": "The bakery bakes with low-gluten flour. For a specific item or an allergy, add a note to your preorder or ask Matthieu when you call."}}, {"@type": "Question", "name": "Can I order for an office or brunch?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — switch the form to “Catering,” add a headcount and date, and note the occasion. Butter and almond croissants with a quiche travel very well."}}, {"@type": "Question", "name": "When are you closed?", "acceptedAnswer": {"@type": "Answer", "text": "Mondays. Thursday hours are 7:30am–3pm — and the good stuff goes early, which is rather the point of reserving."}}]}</script>
 </head>
 <body>
 <div class="ribbon">Concept demo — <strong>preorders here are not sent.</strong> Call the bakery for a real order.</div>
@@ -336,18 +402,25 @@ body.at-form .sticky{transform:translateY(130%);opacity:0;pointer-events:none}
   <!-- HERO -->
   <div class="hero">
     <div class="hero-media">
-      <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=1200&q=80&auto=format&fit=crop" alt="Golden, flaky croissants fresh from a French bakery oven" fetchpriority="high">
+      <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=1200&q=80&auto=format&fit=crop" alt="Golden butter croissants at The Place To Be French bakery on Main Street, Santa Monica" width="1200" height="800" fetchpriority="high" decoding="async">
     </div>
     <div class="hero-inner">
-      <p class="eyebrow rise">French bakery · 2510B Main St</p>
+      <p class="eyebrow rise">French bakery · Santa Monica · 2510B Main St</p>
       <h1 class="rise d1">Reserve before the case <em>sells out.</em></h1>
       <p class="hero-lede rise d2">The almond croissants go first — they always do. <strong>Matthieu and his wife</strong> have baked on Main Street since 2018. Now reserve yours direct, skip the delivery apps, and pick up warm.</p>
       <div class="hero-ctas rise d3">
         <a class="btn btn-butter" href="#preorder">Reserve for pickup
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn-ghost" href="#menu">See today’s case</a>
+        <a class="btn btn-ghost" href="tel:+13103990743">Call (310) 399-0743</a>
       </div>
-      <p class="hero-note rise d4">
+      <ul class="hero-proof rise d4" aria-label="Why reserve direct">
+        <li><span class="star" aria-hidden="true">★</span> 4.5 · 260 reviews</li>
+        <li>Family-owned since 2018</li>
+        <li>Main St, Santa Monica</li>
+        <li>No app markup</li>
+      </ul>
+      <p class="hero-micro rise d4">Not sure yet? <a href="#menu">See today’s case ↓</a> — takes 20 seconds.</p>
+      <p class="hero-note rise d4" style="margin-top:.8rem">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
         Thu 7:30am–3pm · Closed Mondays · Low-gluten flour
       </p>
@@ -384,7 +457,7 @@ body.at-form .sticky{transform:translateY(130%);opacity:0;pointer-events:none}
     <div class="wrap">
       <div class="head reveal">
         <div><p class="eyebrow">La carte · Today’s case</p>
-        <h2 id="menu-title">Baked this morning. <em>Gone by noon.</em></h2></div>
+        <h2 id="menu-title">Santa Monica croissants, <em>gone by noon.</em></h2></div>
         <p>Six things, done properly, with low-gluten flour. Tap “Add” and your box starts building below — the bakery confirms availability and total by phone. No prices guessed here; ask at the counter or on the call.</p>
       </div>
       <div class="cards" id="cards"></div>
@@ -429,7 +502,7 @@ body.at-form .sticky{transform:translateY(130%);opacity:0;pointer-events:none}
     <div class="wrap">
       <div class="head reveal">
         <div><p class="eyebrow">How preorder works</p>
-        <h2 id="how-title">Three steps to <em>warm pastry.</em></h2></div>
+        <h2 id="how-title">Bakery preorder in Santa Monica: <em>three steps.</em></h2></div>
         <p>No account, no app, no fees. A minute on your phone tonight, a labelled box waiting tomorrow.</p>
       </div>
       <div class="steps">
@@ -439,11 +512,11 @@ body.at-form .sticky{transform:translateY(130%);opacity:0;pointer-events:none}
       </div>
       <div class="photo-strip">
         <figure class="reveal" style="--i:0">
-          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1200&q=80&auto=format&fit=crop" alt="A cup of coffee beside a morning pastry" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1200&q=80&auto=format&fit=crop" alt="Coffee and a croissant, a Main Street Santa Monica morning ritual" width="1200" height="900" loading="lazy" decoding="async">
           <figcaption>Coffee + croissant, the Main St ritual</figcaption>
         </figure>
         <figure class="reveal" style="--i:1">
-          <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1200&q=80&auto=format&fit=crop" alt="Freshly baked bread loaves with a golden crust" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1200&q=80&auto=format&fit=crop" alt="Fresh-baked French pastry made with low-gluten flour in Santa Monica" width="1200" height="900" loading="lazy" decoding="async">
           <figcaption>Baked fresh, low-gluten flour</figcaption>
         </figure>
       </div>
@@ -455,7 +528,7 @@ body.at-form .sticky{transform:translateY(130%);opacity:0;pointer-events:none}
     <div class="wrap">
       <div class="head reveal">
         <div><p class="eyebrow">Preorder · Catering</p>
-        <h2 id="preorder-title">Reserve tomorrow’s <em>croissants.</em></h2></div>
+        <h2 id="preorder-title">Preorder croissants for <em>Main Street pickup.</em></h2></div>
         <p>Tell us what to set aside and when you’ll arrive. Closed Mondays; Thursday pickup runs 7:30am–3pm. The bakery confirms every request by phone.</p>
       </div>
 
@@ -463,7 +536,11 @@ body.at-form .sticky{transform:translateY(130%);opacity:0;pointer-events:none}
         <div>
           <form class="preorder reveal" id="preorder-form" novalidate>
             <h3>Preorder request</h3>
-            <p class="form-intro">About a minute, thumb-friendly. Nothing is charged here.</p>
+            <p class="form-intro">You’re already started — pick a box, tap a time, done in about a minute. Nothing is charged here.</p>
+            <div class="progress" aria-live="polite">
+              <div class="progress-top"><span id="progress-label">Step 1 of 3 · Your box is started</span><span id="progress-pct">22%</span></div>
+              <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
+            </div>
 
             <fieldset>
               <legend>What kind of order?</legend>
@@ -488,6 +565,12 @@ body.at-form .sticky{transform:translateY(130%);opacity:0;pointer-events:none}
 
             <fieldset>
               <legend>What should we set aside?</legend>
+              <div class="preset-row" role="group" aria-label="Quick-start boxes">
+                <button type="button" class="chip best" data-preset="loved" aria-pressed="false">★ Most-loved box · 2 butter + 2 almond</button>
+                <button type="button" class="chip" data-preset="almond" aria-pressed="false">Just almond ×2</button>
+                <button type="button" class="chip" data-preset="crew" aria-pressed="false">Feed the crew · mixed 8</button>
+                <button type="button" class="chip" data-preset="clear" aria-pressed="false">Start empty</button>
+              </div>
               <div id="stepper-list"></div>
               <p class="error" id="items-error">Please add at least one item to your box.</p>
             </fieldset>
@@ -504,17 +587,23 @@ body.at-form .sticky{transform:translateY(130%);opacity:0;pointer-events:none}
                 <div class="field">
                   <label for="pickup-time">Pickup time</label>
                   <input type="time" id="pickup-time" min="07:30" max="15:00" aria-describedby="time-error time-hint">
+                  <div class="time-chips" role="group" aria-label="Quick pickup times">
+                    <button type="button" class="chip" data-time="07:30">7:30am</button>
+                    <button type="button" class="chip" data-time="08:30">8:30am</button>
+                    <button type="button" class="chip" data-time="10:00">10:00am</button>
+                    <button type="button" class="chip" data-time="12:00">12:00pm</button>
+                  </div>
                   <p class="hint" id="time-hint" style="margin:.45rem 0 0">Thursday 7:30am–3pm; we confirm your slot.</p>
                   <p class="error" id="time-error">Please choose a pickup time.</p>
                 </div>
                 <div class="field">
                   <label for="name">Name</label>
-                  <input type="text" id="name" autocomplete="name" placeholder="e.g. Camille Laurent" aria-describedby="name-error">
+                  <input type="text" id="name" autocomplete="name" autocapitalize="words" enterkeyhint="next" placeholder="e.g. Camille Laurent" aria-describedby="name-error">
                   <p class="error" id="name-error">Please add your name so we can label your box.</p>
                 </div>
                 <div class="field">
                   <label for="phone">Phone <span class="hint">(for confirmation)</span></label>
-                  <input type="tel" id="phone" autocomplete="tel" inputmode="tel" placeholder="(310) 555-0100" aria-describedby="phone-error">
+                  <input type="tel" id="phone" autocomplete="tel" inputmode="tel" enterkeyhint="done" placeholder="(310) 555-0100" aria-describedby="phone-error">
                   <p class="error" id="phone-error">Please add a valid phone number — we confirm by phone.</p>
                 </div>
               </div>
@@ -536,6 +625,11 @@ body.at-form .sticky{transform:translateY(130%);opacity:0;pointer-events:none}
             <button class="btn btn-ink submit-btn" type="submit">Send preorder request
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </button>
+            <ol class="next-steps" aria-label="What happens next">
+              <li><b>1.</b><span>You send the request (demo: nothing leaves this page).</span></li>
+              <li><b>2.</b><span>Live, the bakery confirms by phone and labels your box.</span></li>
+              <li><b>3.</b><span>You pick up warm at 2510B Main St and pay the bakery price.</span></li>
+            </ol>
             <p class="form-fine">Demo only — no payment, no account, nothing sent.</p>
           </form>
 
@@ -544,6 +638,7 @@ body.at-form .sticky{transform:translateY(130%);opacity:0;pointer-events:none}
             <h3>Merci! Request received.</h3>
             <p id="success-copy"></p>
             <div class="recap" id="success-recap"></div>
+            <p><strong>Your next step:</strong> add a phone reminder for pickup, and bring your name — your box would be waiting behind the counter. Want a second box for someone? Start another request below.</p>
             <p><strong>Demo reminder:</strong> this request was not sent anywhere. Live, the bakery would confirm by phone — for a real order today, call <a href="tel:+13103990743">(310) 399-0743</a>.</p>
             <div class="actions">
               <button class="btn btn-ghost" type="button" id="again-btn">Make another request</button>
@@ -600,7 +695,7 @@ body.at-form .sticky{transform:translateY(130%);opacity:0;pointer-events:none}
           </div>
         </div>
         <figure class="visit-photo reveal" style="margin:0">
-          <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1200&q=80&auto=format&fit=crop" alt="A warm café interior with tables by the window" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1200&q=80&auto=format&fit=crop" alt="Inside a French bakery café near Main Street, Santa Monica" width="1200" height="900" loading="lazy" decoding="async">
           <figcaption><strong>Paris, before noon</strong>— in Santa Monica, since 2018.</figcaption>
         </figure>
       </div>
@@ -634,7 +729,7 @@ body.at-form .sticky{transform:translateY(130%);opacity:0;pointer-events:none}
 
   <!-- FINAL CTA -->
   <div class="final">
-    <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=1200&q=80&auto=format&fit=crop" alt="" aria-hidden="true" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=1200&q=80&auto=format&fit=crop" alt="" aria-hidden="true" width="1200" height="800" loading="lazy" decoding="async">
     <div class="final-inner reveal">
       <p class="eyebrow" style="color:var(--butter2);justify-content:center">Demain matin</p>
       <h2>Tomorrow’s almond croissant <em>has your name on it.</em></h2>
@@ -704,6 +799,7 @@ body.at-form .sticky{transform:translateY(130%);opacity:0;pointer-events:none}
   ];
   var MAX = 48, qty = {};
   ITEMS.forEach(function(it){ qty[it.id] = 0; });
+  qty.butter = 2; qty.almond = 2; /* most-loved box, preselected — change anything */
 
   var cards = document.getElementById("cards");
   var steppers = document.getElementById("stepper-list");
@@ -711,7 +807,7 @@ body.at-form .sticky{transform:translateY(130%);opacity:0;pointer-events:none}
 
   ITEMS.forEach(function(it, i){
     var card = document.createElement("article");
-    card.className = "card reveal";
+    card.className = "card reveal" + (it.id==="almond" ? " featured" : "");
     card.style.setProperty("--i", i % 2);
     card.innerHTML =
       '<span class="card-num" aria-hidden="true">' + ("0"+(i+1)).slice(-2) + '</span>' +
@@ -737,7 +833,7 @@ body.at-form .sticky{transform:translateY(130%);opacity:0;pointer-events:none}
   var fig = document.createElement("figure");
   fig.className = "menu-photo reveal";
   fig.style.margin = "0";
-  fig.innerHTML = '<img src="https://images.unsplash.com/photo-1517433367423-c7e5b0f35086?w=1200&q=80&auto=format&fit=crop" alt="Fresh pastries arranged in a bakery case" loading="lazy">' +
+  fig.innerHTML = '<img src="https://images.unsplash.com/photo-1517433367423-c7e5b0f35086?w=1200&q=80&auto=format&fit=crop" alt="Croissants and French pastries in the case at a Santa Monica bakery" width="1200" height="800" loading="lazy" decoding="async">' +
     '<figcaption>The case, before the rush</figcaption>';
   cards.appendChild(fig);
 
@@ -797,6 +893,26 @@ body.at-form .sticky{transform:translateY(130%);opacity:0;pointer-events:none}
     if(nameVal) meta.push('<span>Box labelled for <strong>' + esc(nameVal) + '</strong></span>');
     summaryMeta.innerHTML = meta.join("");
 
+    /* endowed progress: started at 22%, grows with real completion */
+    var done = 22;
+    if(total() > 0) done += 26;
+    if(dateVal) done += 18;
+    if(timeVal) done += 14;
+    if(nameVal) done += 10;
+    var phoneVal = document.getElementById("phone").value.replace(/\D/g,"");
+    if(phoneVal.length >= 10) done += 10;
+    done = Math.min(100, done);
+    var bar = document.getElementById("progress-bar");
+    if(bar){ bar.style.width = done + "%";
+      document.getElementById("progress-pct").textContent = done + "%";
+      document.getElementById("progress-label").textContent =
+        done >= 100 ? "Ready — one tap to send" :
+        total() === 0 ? "Step 1 of 3 · Pick your box" :
+        (!dateVal || !timeVal) ? "Step 2 of 3 · Box picked, choose pickup" :
+        "Step 3 of 3 · Almost there"; }
+    document.querySelectorAll("[data-time]").forEach(function(c){
+      c.setAttribute("aria-pressed", String(c.getAttribute("data-time") === timeVal)); });
+
     /* sticky CTA morphs with state */
     sticky.classList.toggle("has-items", total() > 0);
     stickyBadge.textContent = total();
@@ -831,6 +947,29 @@ body.at-form .sticky{transform:translateY(130%);opacity:0;pointer-events:none}
     setQty(e.target.id.replace("qty-",""), parseInt(e.target.value,10));
   });
 
+  /* quick-start presets (choice architecture) + time chips (friction cut) */
+  var PRESETS = {loved:{butter:2,almond:2}, almond:{almond:2},
+                 crew:{butter:3,almond:3,chocolat:2}, clear:{}};
+  form.addEventListener("click", function(e){
+    var preset = e.target.closest("[data-preset]");
+    if(preset){
+      ITEMS.forEach(function(it){ qty[it.id] = 0; });
+      var pick = PRESETS[preset.getAttribute("data-preset")] || {};
+      Object.keys(pick).forEach(function(id){ qty[id] = pick[id]; });
+      form.querySelectorAll("[data-preset]").forEach(function(c){
+        c.setAttribute("aria-pressed", String(c === preset)); });
+      document.getElementById("items-error").classList.remove("show");
+      render();
+      return;
+    }
+    var timeChip = e.target.closest("[data-time]");
+    if(timeChip){
+      document.getElementById("pickup-time").value = timeChip.getAttribute("data-time");
+      setError("pickup-time","time-error",false);
+      render();
+    }
+  });
+
   /* catering toggle */
   var cateringFields = document.getElementById("catering-fields");
   form.querySelectorAll('input[name="order-type"]').forEach(function(radio){
@@ -841,7 +980,7 @@ body.at-form .sticky{transform:translateY(130%);opacity:0;pointer-events:none}
       render();
     });
   });
-  ["pickup-date","pickup-time","name","headcount"].forEach(function(id){
+  ["pickup-date","pickup-time","name","headcount","phone"].forEach(function(id){
     document.getElementById(id).addEventListener("input", function(){ render(); });
     document.getElementById(id).addEventListener("change", function(){ render(); });
   });
@@ -918,7 +1057,7 @@ body.at-form .sticky{transform:translateY(130%);opacity:0;pointer-events:none}
   document.getElementById("again-btn").addEventListener("click", function(){
     document.getElementById("success").classList.remove("show");
     form.reset();
-    ITEMS.forEach(function(it){ qty[it.id] = 0; });
+    ITEMS.forEach(function(it){ qty[it.id] = 0; }); qty.butter = 2; qty.almond = 2;
     cateringFields.classList.remove("open");
     form.style.display = "";
     render();
