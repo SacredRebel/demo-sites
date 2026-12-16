@@ -412,6 +412,48 @@ footer a{color:#fff;font-weight:700}
 }
 </style>
 <link rel="stylesheet" href="/assets/physics.css">
+
+<style id="wf-lockdown-css">
+.wf{padding:4.5rem 1.25rem;background:linear-gradient(180deg,rgba(0,0,0,.04),transparent);font-family:inherit}
+.wf .wf-wrap{max-width:1120px;margin:0 auto}
+.wf .wf-k{letter-spacing:.14em;text-transform:uppercase;font-size:.75rem;font-weight:800;opacity:.75}
+.wf h2{font-size:clamp(1.9rem,4vw,3rem);line-height:1.05;margin:.4rem 0 .8rem}
+.wf .wf-lede{max-width:760px;font-size:1.05rem;line-height:1.55}
+.wf-grid{display:grid;gap:1rem;margin-top:1.4rem}@media(min-width:820px){.wf-grid{grid-template-columns:1fr 1fr}.wf-grid3{grid-template-columns:repeat(3,1fr)}}
+.wf-card{background:rgba(255,255,255,.88);color:#171717;border:1px solid rgba(0,0,0,.14);border-radius:20px;padding:1.2rem;box-shadow:0 14px 36px rgba(0,0,0,.10)}
+.wf-card h3{margin:.1rem 0 .6rem;font-size:1.25rem}.wf-card p,.wf-card li{line-height:1.5}
+.wf-demo-tag{display:inline-block;background:#171717;color:#fff;border-radius:999px;padding:.25rem .65rem;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.wf-form{display:grid;gap:.8rem;margin-top:1rem}.wf-form label{font-weight:700;font-size:.92rem;display:grid;gap:.35rem}
+.wf-form input,.wf-form select,.wf-form textarea{width:100%;box-sizing:border-box;padding:.8rem;border:1.5px solid rgba(0,0,0,.28);border-radius:12px;font:inherit;background:#fff;color:#171717;min-height:48px}
+.wf-btn{appearance:none;border:0;border-radius:999px;padding:.9rem 1.2rem;background:#171717;color:#fff;font-weight:800;cursor:pointer;min-height:48px}
+.wf-btn2{background:#fff;color:#171717;border:1.5px solid #171717}
+.wf-chips{display:flex;flex-wrap:wrap;gap:.5rem}.wf-chip{border:1.5px solid rgba(0,0,0,.35);background:#fff;color:#171717;border-radius:999px;padding:.55rem .85rem;font-weight:700;cursor:pointer;min-height:44px}
+.wf-chip[aria-pressed="true"]{background:#171717;color:#fff}
+.wf-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.7rem;margin:.7rem 0}
+.wf-slot{position:relative;border:1.5px dashed rgba(0,0,0,.4);border-radius:16px;min-height:128px;padding:.7rem;background:#fafafa;color:#171717;cursor:pointer;text-align:center}
+.wf-slot img{width:100%;height:92px;object-fit:cover;border-radius:10px;display:none}
+.wf-slot.has img{display:block}.wf-slot .wf-slot-label{font-weight:800;font-size:.85rem;display:block;margin-top:.35rem}
+.wf-remove{position:absolute;top:.4rem;right:.4rem;width:36px;height:36px;border-radius:50%;border:0;background:#171717;color:#fff;font-weight:900;cursor:pointer;display:none}
+.wf-slot.has .wf-remove{display:block}.wf-counter{font-weight:800}
+.wf-cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:.55rem;margin:.8rem 0}
+.wf-day{border:1.5px solid rgba(0,0,0,.25);background:#fff;color:#171717;border-radius:14px;padding:.65rem .4rem;font-weight:700;cursor:pointer;min-height:64px}
+.wf-day small{display:block;font-weight:600;opacity:.7}.wf-day[aria-pressed="true"]{background:#171717;color:#fff}
+.wf-day:disabled{opacity:.42;cursor:not-allowed;text-decoration:line-through}
+.wf-times{display:flex;flex-wrap:wrap;gap:.5rem}
+.wf-summary{display:none;margin-top:1rem;border:2px solid #171717;border-radius:16px;padding:1rem;background:#fffdf4;color:#171717;white-space:pre-wrap;line-height:1.5}
+.wf-summary.show{display:block}
+.wf-social{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.wf-social a{display:inline-flex;align-items:center;min-height:48px;padding:.65rem 1rem;border-radius:999px;background:#171717;color:#fff;text-decoration:none;font-weight:800}
+.wf-social a.wf-alt{background:#fff;color:#171717;border:1.5px solid #171717}
+.wf-steps{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.55rem}
+.wf-steps li{border-left:5px solid rgba(0,0,0,.18);padding:.55rem .8rem;background:rgba(255,255,255,.75);color:#171717;border-radius:0 12px 12px 0}
+.wf-steps li.on{border-left-color:#171717;font-weight:800}
+.wf-note{border:1.5px solid currentColor;border-radius:16px;padding:1rem;line-height:1.5}
+.wf-lockdown{margin:1.2rem 0;border:3px solid #b00020;border-radius:18px;padding:1.1rem;background:#fff8f8;color:#171717;text-align:left}
+.wf-lockdown h3{margin:.2rem 0 .7rem;color:#8f001a}.wf-lockdown h4{margin:1rem 0 .35rem}
+.wf-lockdown ul{margin:.3rem 0 .8rem;padding-left:1.25rem}.wf-lockdown li{line-height:1.5;margin:.3rem 0}
+.wf-queue{display:grid;gap:.6rem}.wf-queue article{border:1px solid rgba(0,0,0,.25);border-radius:14px;padding:.8rem;background:#fff}
+</style>
 </head>
 <body>
 <div id="scrollProgress" aria-hidden="true"></div>
@@ -451,7 +493,7 @@ footer a{color:#fff;font-weight:700}
         </div>
         <div class="hero-proof" aria-label="Salon highlights">
           <span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>4.7 · 106 reviews</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"/></svg>Eric + 7 stylists</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"/></svg>Eric + 8 stylists (9 total)</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>2431 Main St</span>
         </div>
         <p class="status-pill" id="thuStatus" role="status"><i aria-hidden="true"></i><span>Thursday 9am–7pm · 2431 Main St</span></p>
@@ -482,7 +524,7 @@ footer a{color:#fff;font-weight:700}
   <!-- MARQUEE -->
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track" id="marqueeTrack">
-      <span>Precision cuts <b>✦</b></span><span>Balayage <b>✦</b></span><span>Smoothing <b>✦</b></span><span>Scalp treatments <b>✦</b></span><span>Main St, Santa Monica <b>✦</b></span><span>Eric + 7 stylists <b>✦</b></span>
+      <span>Precision cuts <b>✦</b></span><span>Balayage <b>✦</b></span><span>Smoothing <b>✦</b></span><span>Scalp treatments <b>✦</b></span><span>Main St, Santa Monica <b>✦</b></span><span>Eric + 8 stylists (9 total) <b>✦</b></span>
     </div>
   </div>
 
@@ -492,7 +534,11 @@ footer a{color:#fff;font-weight:700}
       <div class="section-head reveal">
         <div>
           <p class="eyebrow">The salon</p>
-          <h2 id="proof-heading">Booked on reputation. <em>Easy to start.</em></h2>
+          <h2 id="proof-heading">Booked on reputation. <em>Easy to start.</em></h2><!-- WF-LOCKDOWN-V6-OWNER --><section class="wf-lockdown" aria-label="Workflow and social lockdown">
+<p class="wf-demo-tag">Lockdown · read before pitching</p><h3>Social audit + workflow leak</h3>
+<p><strong>Social:</strong> IG @bombshellsm 5.3K, latest indexed post 2026-12-10 (“call to secure your appointment”); bio/link not retrieved. Google 4.7★/~106, Yelp 4.7★/227. FB exists on paper, unverified; TikTok not found (low confidence). Confidence Med-High.</p><p><strong>Workflow leak:</strong> New-color consult starts with a phone call; no photo/history intake in front of it. Book Now destination unproven from text fetch — tap it in the parking lot, it picks the opener.</p>
+<h4>SAY THIS</h4><ul><li>“Your site looks great.”</li><li>“New color clients still have to call to set up a consult — their own services copy says so.”</li><li>“Photo-first form in front of your site/booking: current + inspo + history first, you reply who/how long/ballpark. Doesn't replace your site or booking.”</li></ul><h4>NEVER SAY</h4><ul><li>No website / no online booking / no hours / no prices anywhere.</li><li>Aggregator prices as their prices; other Bombshells' policies.</li><li>IG/FB/TikTok dead or absent; “you never reply to reviews/DMs.”</li><li>Invented lost-booking/no-show numbers; neighbor names as a threat.</li><li>Demo sends/stores/takes deposits or is live booking.</li></ul><h4>ASK</h4><ul><li>What does Book Now run on right now?</li><li>How do new color consults come in — call, DM, walk-in?</li><li>Deposit/card hold for new color, or not a problem?</li><li>Form lands with front desk or straight to stylist?</li><li>Starting-price ranges on it, or price stays in the consult reply?</li></ul>
+<h4>Parking / arrival check</h4><p>Edgemar Center 2-hour free parking per salon footer — get validation even for a 2-minute pitch, set a timer. In the lot: tap Book Now on bombshellsantamonica.com, open demo, glance IG bio link. Screenshot Book Now destination.</p></section>
         </div>
         <p class="lede">Everything a new client needs up front — where, when, who is in the room — plus a way in that does not start with explaining your hair history cold over the phone.</p>
       </div>
@@ -588,7 +634,7 @@ footer a{color:#fff;font-weight:700}
           <b>02</b>
           <h3>We match your stylist</h3>
           <p>With your history in hand, the salon can match you to the right stylist among the nine — before you ever sit down.</p>
-          <span class="tag">Eric + 7 stylists</span>
+          <span class="tag">Eric + 8 stylists (9 total)</span>
         </article>
         <article class="step reveal" style="--d:.3s">
           <b>03</b>
@@ -811,7 +857,27 @@ footer a{color:#fff;font-weight:700}
       </div>
     </div>
   </section>
-</main>
+<!-- WF-LOCKDOWN-V6 --><section class="wf" id="workflow-social" aria-label="Workflow and social upgrade"><div class="wf-wrap">
+<p class="wf-k">New-color consult workflow</p><h2>Send current hair + inspo <em>before</em> the call.</h2><p class="wf-lede">Demo only — nothing is sent or stored. Photos preview on this device only. The live version would sit in front of Bombshell's real site/booking, not replace it.</p><div class="wf-grid"><article class="wf-card"><span class="wf-demo-tag">Demo · photo-first consult</span>
+<h3>Your hair now + where you want to land</h3>
+<div data-wf-upload data-label="Consult photos"><p><strong>Your hair now</strong> — up to 3</p><div class="wf-slots"><div class="wf-slot" role="button" tabindex="0" aria-label="Add Current 1 · front photo"><button class="wf-remove" type="button" aria-label="Remove Current 1 · front photo">×</button><img alt=""><span aria-hidden="true">＋ Add photo</span><span class="wf-slot-label">Current 1 · front</span><input type="file" accept="image/*" hidden></div><div class="wf-slot" role="button" tabindex="0" aria-label="Add Current 2 · side photo"><button class="wf-remove" type="button" aria-label="Remove Current 2 · side photo">×</button><img alt=""><span aria-hidden="true">＋ Add photo</span><span class="wf-slot-label">Current 2 · side</span><input type="file" accept="image/*" hidden></div><div class="wf-slot" role="button" tabindex="0" aria-label="Add Current 3 · back photo"><button class="wf-remove" type="button" aria-label="Remove Current 3 · back photo">×</button><img alt=""><span aria-hidden="true">＋ Add photo</span><span class="wf-slot-label">Current 3 · back</span><input type="file" accept="image/*" hidden></div></div>
+<p><strong>Inspo — where you want to land</strong> — up to 3</p><div class="wf-slots"><div class="wf-slot" role="button" tabindex="0" aria-label="Add Inspo 1 photo"><button class="wf-remove" type="button" aria-label="Remove Inspo 1 photo">×</button><img alt=""><span aria-hidden="true">＋ Add photo</span><span class="wf-slot-label">Inspo 1</span><input type="file" accept="image/*" hidden></div><div class="wf-slot" role="button" tabindex="0" aria-label="Add Inspo 2 photo"><button class="wf-remove" type="button" aria-label="Remove Inspo 2 photo">×</button><img alt=""><span aria-hidden="true">＋ Add photo</span><span class="wf-slot-label">Inspo 2</span><input type="file" accept="image/*" hidden></div><div class="wf-slot" role="button" tabindex="0" aria-label="Add Inspo 3 photo"><button class="wf-remove" type="button" aria-label="Remove Inspo 3 photo">×</button><img alt=""><span aria-hidden="true">＋ Add photo</span><span class="wf-slot-label">Inspo 3</span><input type="file" accept="image/*" hidden></div></div>
+<p class="wf-counter">0 of 6 added</p></div>
+<form class="wf-demo-form wf-form">
+<label>Service<select name="Service"><option>New color consult</option><option>Balayage / blonding</option><option>Cut</option><option>Not sure — advise me</option></select></label>
+<label>Stylist preference (9 stylists incl. Eric)<select name="Stylist preference"><option>Match me</option><option>Eric</option><option>No preference — first available</option></select></label>
+<div><strong>Hair history</strong><div class="wf-chips" data-label="Hair history">
+<button type="button" class="wf-chip" aria-pressed="false">Box dye</button><button type="button" class="wf-chip" aria-pressed="false">Bleach</button><button type="button" class="wf-chip" aria-pressed="false">Keratin / smoothing</button><button type="button" class="wf-chip" aria-pressed="false">Extensions</button><button type="button" class="wf-chip" aria-pressed="false">Virgin hair</button><button type="button" class="wf-chip" aria-pressed="false">Not sure</button></div></div>
+<label>Last color / notes<textarea name="History notes" placeholder="When was it last colored? No inspo photo? Describe it here."></textarea></label>
+<label>Name<input name="Name" autocomplete="name"></label><label>Mobile<input name="Mobile" type="tel" autocomplete="tel"></label>
+<button class="wf-btn" type="submit">Preview consult card — demo</button><div class="wf-summary" role="status"></div></form></article>
+<article class="wf-card"><span class="wf-demo-tag">Demo calendar — not live availability</span>
+<h3>Preferred consult window</h3><p>Next 14 days. <strong>Sunday &amp; Monday closed.</strong> Demo durations only — the salon sets real service lengths and confirms by text / through its booking.</p>
+<div data-wf-cal data-days="14" data-closed="0,1" data-slots="Consult 15–30 min · 9:30 AM,Consult 15–30 min · 12:00 PM,Color block · 2:00 PM"></div>
+<h3>What the front desk receives</h3><p>One consult card: current + inspo thumbnails (labeled), service, stylist preference, history flags, preferred window, and contact — so the reply can be who / how long / ballpark, instead of starting from zero on the phone.</p>
+<p><strong>Demo — nothing sent.</strong> Live routing (front desk vs stylist) is Eric's call.</p></article></div>
+<article class="wf-card" style="margin-top:1rem"><h3>Follow the work</h3><p>Finished hair and holiday booking posts on Instagram <strong>@bombshellsm</strong>. Loved your visit? A review helps the next new-color client find the right stylist.</p>
+<div class="wf-social"><a class="" href="https://www.instagram.com/bombshellsm/" target="_blank" rel="noopener">Instagram @bombshellsm ↗</a><a class="wf-alt" href="https://www.yelp.com/biz/bombshell-salon-santa-monica" target="_blank" rel="noopener">Yelp reviews ↗</a><a class="wf-alt" href="https://www.google.com/search?q=Bombshell+Salon+2431+Main+St+Santa+Monica+reviews" target="_blank" rel="noopener">Review on Google (search) ↗</a></div></article></div></section></main>
 
 <footer>
   <div class="wrap footer-grid">
@@ -1194,5 +1260,68 @@ footer a{color:#fff;font-weight:700}
 })();
 </script>
 <script defer src="/assets/physics.js" data-physics="bombshell-salon"></script>
+
+<script id="wf-lockdown-js">
+(function(){
+document.querySelectorAll('[data-wf-upload]').forEach(function(group){
+ var slots=[].slice.call(group.querySelectorAll('.wf-slot'));
+ var counter=group.querySelector('.wf-counter');
+ function update(){var n=slots.filter(function(s){return s.classList.contains('has')}).length;if(counter)counter.textContent=n+' of '+slots.length+' added';group.dataset.count=n;}
+ slots.forEach(function(slot){
+  var input=slot.querySelector('input[type=file]'),img=slot.querySelector('img'),rm=slot.querySelector('.wf-remove');
+  slot.addEventListener('click',function(e){if(e.target!==rm&&e.target!==input)input.click();});
+  input.addEventListener('change',function(){var f=input.files&&input.files[0];if(!f)return;if(img.dataset.url)URL.revokeObjectURL(img.dataset.url);var u=URL.createObjectURL(f);img.dataset.url=u;img.src=u;img.alt=f.name;slot.classList.add('has');slot.dataset.name=f.name;update();});
+  if(rm)rm.addEventListener('click',function(e){e.stopPropagation();input.value='';img.removeAttribute('src');slot.classList.remove('has');delete slot.dataset.name;update();});
+ });update();
+});
+document.querySelectorAll('.wf-chips').forEach(function(g){
+ g.addEventListener('click',function(e){var b=e.target.closest('.wf-chip');if(!b)return;
+  if(g.dataset.single){g.querySelectorAll('.wf-chip').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');g.dataset.value=b.textContent.trim();}
+  else b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');});
+});
+document.querySelectorAll('[data-wf-cal]').forEach(function(cal){
+ var closed=(cal.dataset.closed||'').split(',').filter(Boolean).map(Number);
+ var days=parseInt(cal.dataset.days||'14',10),slots=(cal.dataset.slots||'9:00 AM,11:00 AM,2:00 PM').split(',');
+ var grid=document.createElement('div');grid.className='wf-cal';var times=document.createElement('div');times.className='wf-times';
+ var out=document.createElement('p');out.className='wf-counter';out.textContent='Demo calendar — not live availability. Pick a preferred day.';
+ var names=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],mons=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ for(var i=1;i<=days;i++){var d=new Date();d.setDate(d.getDate()+i);(function(d){
+  var b=document.createElement('button');b.type='button';b.className='wf-day';b.setAttribute('aria-pressed','false');
+  var isClosed=closed.indexOf(d.getDay())>-1;
+  b.innerHTML=names[d.getDay()]+'<small>'+mons[d.getMonth()]+' '+d.getDate()+(isClosed?' · Closed':'')+'</small>';
+  if(isClosed)b.disabled=true;
+  b.addEventListener('click',function(){grid.querySelectorAll('.wf-day').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
+   cal.dataset.selected=names[d.getDay()]+' '+mons[d.getMonth()]+' '+d.getDate();times.innerHTML='';
+   slots.forEach(function(s){var t=document.createElement('button');t.type='button';t.className='wf-chip';t.setAttribute('aria-pressed','false');t.textContent=s;
+    t.addEventListener('click',function(){times.querySelectorAll('.wf-chip').forEach(function(x){x.setAttribute('aria-pressed','false')});t.setAttribute('aria-pressed','true');cal.dataset.selected=names[d.getDay()]+' '+mons[d.getMonth()]+' '+d.getDate()+' · '+s;out.textContent='Preferred (demo): '+cal.dataset.selected;});
+    times.appendChild(t);});
+   out.textContent='Preferred day (demo): '+cal.dataset.selected+' — now pick a time window.';});
+  grid.appendChild(b);})(d);}
+ cal.appendChild(grid);cal.appendChild(times);cal.appendChild(out);
+});
+document.querySelectorAll('[data-wf-stepper]').forEach(function(box){
+ var items=[].slice.call(box.querySelectorAll('.wf-steps li'));var idx=0;
+ function paint(){items.forEach(function(li,i){li.classList.toggle('on',i<=idx)});box.dataset.state=items[idx]?items[idx].textContent.trim():'';}
+ var next=box.querySelector('[data-wf-next]'),reset=box.querySelector('[data-wf-reset]');
+ if(next)next.addEventListener('click',function(){idx=Math.min(idx+1,items.length-1);paint();});
+ if(reset)reset.addEventListener('click',function(){idx=0;paint();});paint();
+});
+document.querySelectorAll('.wf-demo-form').forEach(function(form){
+ form.addEventListener('submit',function(e){e.preventDefault();
+  var lines=['DEMO ONLY — nothing was sent.',''];
+  form.querySelectorAll('input,select,textarea').forEach(function(f){
+   if(f.type==='file'||!f.name)return;var v=(f.value||'').trim();if(v)lines.push(f.name+': '+v);});
+  var root=form.closest('.wf')||form.parentElement;
+  root.querySelectorAll('.wf-chips').forEach(function(g){var vals=[].slice.call(g.querySelectorAll('.wf-chip[aria-pressed="true"]')).map(function(x){return x.textContent.trim()});if(vals.length)lines.push((g.dataset.label||'Choices')+': '+vals.join(', '));});
+  root.querySelectorAll('[data-wf-cal]').forEach(function(c){if(c.dataset.selected)lines.push('Preferred time (demo): '+c.dataset.selected);});
+  root.querySelectorAll('[data-wf-upload]').forEach(function(g){var names=[].slice.call(g.querySelectorAll('.wf-slot.has')).map(function(s){return s.dataset.name||'photo'});lines.push((g.dataset.label||'Photos')+': '+(names.length?names.join(', '):'none added'));});
+  root.querySelectorAll('[data-wf-stepper]').forEach(function(s){if(s.dataset.state)lines.push('Status demo: '+s.dataset.state);});
+  var dl=form.querySelector('[data-wf-deadline]');
+  if(dl&&dl.value){var days=Math.ceil((new Date(dl.value+'T12:00:00')-new Date())/86400000);lines.push('Days to deadline: '+days+(days<=7?' — URGENT RESCUE flag':days<=14?' — RUSH flag':''));}
+  var sum=form.querySelector('.wf-summary');if(sum){sum.textContent=lines.join('\n');sum.classList.add('show');sum.scrollIntoView({behavior:'smooth',block:'nearest'});}
+ });
+});
+})();
+</script>
 </body>
 </html>

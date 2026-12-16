@@ -188,6 +188,48 @@
   }
 </style>
 <link rel="stylesheet" href="/assets/physics.css">
+
+<style id="wf-lockdown-css">
+.wf{padding:4.5rem 1.25rem;background:linear-gradient(180deg,rgba(0,0,0,.04),transparent);font-family:inherit}
+.wf .wf-wrap{max-width:1120px;margin:0 auto}
+.wf .wf-k{letter-spacing:.14em;text-transform:uppercase;font-size:.75rem;font-weight:800;opacity:.75}
+.wf h2{font-size:clamp(1.9rem,4vw,3rem);line-height:1.05;margin:.4rem 0 .8rem}
+.wf .wf-lede{max-width:760px;font-size:1.05rem;line-height:1.55}
+.wf-grid{display:grid;gap:1rem;margin-top:1.4rem}@media(min-width:820px){.wf-grid{grid-template-columns:1fr 1fr}.wf-grid3{grid-template-columns:repeat(3,1fr)}}
+.wf-card{background:rgba(255,255,255,.88);color:#171717;border:1px solid rgba(0,0,0,.14);border-radius:20px;padding:1.2rem;box-shadow:0 14px 36px rgba(0,0,0,.10)}
+.wf-card h3{margin:.1rem 0 .6rem;font-size:1.25rem}.wf-card p,.wf-card li{line-height:1.5}
+.wf-demo-tag{display:inline-block;background:#171717;color:#fff;border-radius:999px;padding:.25rem .65rem;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.wf-form{display:grid;gap:.8rem;margin-top:1rem}.wf-form label{font-weight:700;font-size:.92rem;display:grid;gap:.35rem}
+.wf-form input,.wf-form select,.wf-form textarea{width:100%;box-sizing:border-box;padding:.8rem;border:1.5px solid rgba(0,0,0,.28);border-radius:12px;font:inherit;background:#fff;color:#171717;min-height:48px}
+.wf-btn{appearance:none;border:0;border-radius:999px;padding:.9rem 1.2rem;background:#171717;color:#fff;font-weight:800;cursor:pointer;min-height:48px}
+.wf-btn2{background:#fff;color:#171717;border:1.5px solid #171717}
+.wf-chips{display:flex;flex-wrap:wrap;gap:.5rem}.wf-chip{border:1.5px solid rgba(0,0,0,.35);background:#fff;color:#171717;border-radius:999px;padding:.55rem .85rem;font-weight:700;cursor:pointer;min-height:44px}
+.wf-chip[aria-pressed="true"]{background:#171717;color:#fff}
+.wf-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.7rem;margin:.7rem 0}
+.wf-slot{position:relative;border:1.5px dashed rgba(0,0,0,.4);border-radius:16px;min-height:128px;padding:.7rem;background:#fafafa;color:#171717;cursor:pointer;text-align:center}
+.wf-slot img{width:100%;height:92px;object-fit:cover;border-radius:10px;display:none}
+.wf-slot.has img{display:block}.wf-slot .wf-slot-label{font-weight:800;font-size:.85rem;display:block;margin-top:.35rem}
+.wf-remove{position:absolute;top:.4rem;right:.4rem;width:36px;height:36px;border-radius:50%;border:0;background:#171717;color:#fff;font-weight:900;cursor:pointer;display:none}
+.wf-slot.has .wf-remove{display:block}.wf-counter{font-weight:800}
+.wf-cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:.55rem;margin:.8rem 0}
+.wf-day{border:1.5px solid rgba(0,0,0,.25);background:#fff;color:#171717;border-radius:14px;padding:.65rem .4rem;font-weight:700;cursor:pointer;min-height:64px}
+.wf-day small{display:block;font-weight:600;opacity:.7}.wf-day[aria-pressed="true"]{background:#171717;color:#fff}
+.wf-day:disabled{opacity:.42;cursor:not-allowed;text-decoration:line-through}
+.wf-times{display:flex;flex-wrap:wrap;gap:.5rem}
+.wf-summary{display:none;margin-top:1rem;border:2px solid #171717;border-radius:16px;padding:1rem;background:#fffdf4;color:#171717;white-space:pre-wrap;line-height:1.5}
+.wf-summary.show{display:block}
+.wf-social{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.wf-social a{display:inline-flex;align-items:center;min-height:48px;padding:.65rem 1rem;border-radius:999px;background:#171717;color:#fff;text-decoration:none;font-weight:800}
+.wf-social a.wf-alt{background:#fff;color:#171717;border:1.5px solid #171717}
+.wf-steps{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.55rem}
+.wf-steps li{border-left:5px solid rgba(0,0,0,.18);padding:.55rem .8rem;background:rgba(255,255,255,.75);color:#171717;border-radius:0 12px 12px 0}
+.wf-steps li.on{border-left-color:#171717;font-weight:800}
+.wf-note{border:1.5px solid currentColor;border-radius:16px;padding:1rem;line-height:1.5}
+.wf-lockdown{margin:1.2rem 0;border:3px solid #b00020;border-radius:18px;padding:1.1rem;background:#fff8f8;color:#171717;text-align:left}
+.wf-lockdown h3{margin:.2rem 0 .7rem;color:#8f001a}.wf-lockdown h4{margin:1rem 0 .35rem}
+.wf-lockdown ul{margin:.3rem 0 .8rem;padding-left:1.25rem}.wf-lockdown li{line-height:1.5;margin:.3rem 0}
+.wf-queue{display:grid;gap:.6rem}.wf-queue article{border:1px solid rgba(0,0,0,.25);border-radius:14px;padding:.8rem;background:#fff}
+</style>
 </head>
 <body>
 
@@ -206,10 +248,10 @@
     <div class="hero-in">
       <div class="kicker">Walk-ins · Demo concepts</div>
       <h1>Thursday,<br><em>built before the walk-in.</em></h1>
-      <p class="sub">Seven concept pages for real local businesses — each one fixes the exact thing that business is missing online. Open the demo, or let them scan the QR.</p>
+      <p class="sub">Six pitch demos + one visual-check-only card. Place To Be is likely closed (Nov 2026) — removed from the pitch loop; give its time to Leaf / Boulevard / Groomickey / a backup. Open the demo, or let them scan the QR.</p>
       <div class="hero-meta">
         <span class="chip"><b>Venice</b> drive-bys first</span>
-        <span class="chip"><b>10:45</b> Santa Monica loop</span>
+        <span class="chip">Santa Monica loop · Place check only</span>
         <span class="chip"><b>1:30</b> beach</span>
       </div>
     </div>
@@ -301,15 +343,15 @@
       <h2 id="sm">Santa Monica loop</h2>
       <span class="count">Walk · in order</span>
     </div>
-    <p class="note">Main Street / Ocean Park on foot — finishing at the beach at 1:30.</p>
+    <p class="note">Main Street / Ocean Park on foot — Place is a pass-by check, not a slot. Beach 1:30.</p>
 
     <ol class="route">
       <li class="reveal">
         <article class="card">
-          <div class="card-top"><span class="time">10:45 AM</span><span class="area">Main St · Santa Monica</span></div>
+          <div class="card-top"><span class="time">30-sec check only</span><span class="area">Main St · Santa Monica</span></div>
           <h3>The Place To Be</h3>
-          <p class="fix"><span class="bad">Domain auctioned / expired</span><span class="go">→</span><span class="good">direct preorder</span>, no delivery-app cut, no phone tag.</p>
-          <div class="meta"><span class="ask">Ask for Matthieu</span><address>2510B Main St, Santa Monica, CA 90405</address></div>
+          <p class="fix"><span class="bad">LIKELY CLOSED Nov 2026</span><span class="go">→</span><span class="good">30-sec visual check only</span> — cross off if brown paper, do not pitch.</p>
+          <div class="meta"><span class="ask">Only if open: Sandra / Matthieu</span><address>2510B Main St, Santa Monica, CA 90405</address></div>
           <div class="actions">
             <button class="qr-btn" type="button" data-qr="qr/place-to-be.svg" data-qr-title="The Place To Be" data-qr-url="https://demo-sites-phi-steel.vercel.app/place-to-be/" aria-label="Enlarge QR code for The Place To Be demo">
               <img src="qr/place-to-be.svg" alt="QR code linking to The Place To Be demo" width="88" height="88" loading="lazy"><span>Tap to enlarge</span>
@@ -397,7 +439,12 @@
     </ol>
   </section>
 
-  <footer>
+  <!-- WF-LOCKDOWN-V6 --><section class="wf" id="workflow-social"><div class="wf-wrap"><p class="wf-k">Lockdown update · 2026-12-16</p>
+<h2>Place To Be is out. <em>Corrections locked.</em></h2><p class="wf-lede"><strong>Place To Be:</strong> 30-second visual check only if passing — brown paper = cross off, no knock/pitch/flyer. Reallocate to Leaf, Boulevard, Groomickey, or a backup.
+<strong>Boulevard:</strong> official priced menu + daily 6:30am–4pm + info@blvd.cafe exist — never “no menu.”
+<strong>Leaf:</strong> Yelp claimed 4.4/125 + CARFAX 4.9/28 — never “no Yelp/reviews.”
+<strong>Groomickey:</strong> IG @groomickeylosangeles + Yelp claimed 4.5/16, cats too, phone mismatch — no single number published.
+Every demo now carries workflow + social/review section and an Owner View lockdown card (SAY / NEVER / ASK / parking).</p></div></section><footer>
     <p class="sig">Demo concepts by Paul — Thursday route</p>
     <p>Concept pages only — demo forms, nothing is sent to the businesses. Facts and addresses come from public listings; confirm with each owner before anything goes live. Hero photo: Santa Monica Pier by Rob Bye via <a href="https://unsplash.com/photos/EILw-nEK46k">Unsplash</a>.</p>
   </footer>

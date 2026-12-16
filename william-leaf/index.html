@@ -512,6 +512,48 @@ footer{border-top:1px solid var(--line);padding:48px 0 36px;background:#0d0b09}
 @media(prefers-reduced-motion:reduce){.scroll-progress i{transition:none}.likely.pop,.owner-card{animation:none}.proof-fig .imgbox:hover img,.visit-fig:hover img{transform:none}.submit-btn::after,.sticky-cta .cta-main::after{display:none}}
 </style>
 <link rel="stylesheet" href="/assets/physics.css">
+
+<style id="wf-lockdown-css">
+.wf{padding:4.5rem 1.25rem;background:linear-gradient(180deg,rgba(0,0,0,.04),transparent);font-family:inherit}
+.wf .wf-wrap{max-width:1120px;margin:0 auto}
+.wf .wf-k{letter-spacing:.14em;text-transform:uppercase;font-size:.75rem;font-weight:800;opacity:.75}
+.wf h2{font-size:clamp(1.9rem,4vw,3rem);line-height:1.05;margin:.4rem 0 .8rem}
+.wf .wf-lede{max-width:760px;font-size:1.05rem;line-height:1.55}
+.wf-grid{display:grid;gap:1rem;margin-top:1.4rem}@media(min-width:820px){.wf-grid{grid-template-columns:1fr 1fr}.wf-grid3{grid-template-columns:repeat(3,1fr)}}
+.wf-card{background:rgba(255,255,255,.88);color:#171717;border:1px solid rgba(0,0,0,.14);border-radius:20px;padding:1.2rem;box-shadow:0 14px 36px rgba(0,0,0,.10)}
+.wf-card h3{margin:.1rem 0 .6rem;font-size:1.25rem}.wf-card p,.wf-card li{line-height:1.5}
+.wf-demo-tag{display:inline-block;background:#171717;color:#fff;border-radius:999px;padding:.25rem .65rem;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.wf-form{display:grid;gap:.8rem;margin-top:1rem}.wf-form label{font-weight:700;font-size:.92rem;display:grid;gap:.35rem}
+.wf-form input,.wf-form select,.wf-form textarea{width:100%;box-sizing:border-box;padding:.8rem;border:1.5px solid rgba(0,0,0,.28);border-radius:12px;font:inherit;background:#fff;color:#171717;min-height:48px}
+.wf-btn{appearance:none;border:0;border-radius:999px;padding:.9rem 1.2rem;background:#171717;color:#fff;font-weight:800;cursor:pointer;min-height:48px}
+.wf-btn2{background:#fff;color:#171717;border:1.5px solid #171717}
+.wf-chips{display:flex;flex-wrap:wrap;gap:.5rem}.wf-chip{border:1.5px solid rgba(0,0,0,.35);background:#fff;color:#171717;border-radius:999px;padding:.55rem .85rem;font-weight:700;cursor:pointer;min-height:44px}
+.wf-chip[aria-pressed="true"]{background:#171717;color:#fff}
+.wf-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.7rem;margin:.7rem 0}
+.wf-slot{position:relative;border:1.5px dashed rgba(0,0,0,.4);border-radius:16px;min-height:128px;padding:.7rem;background:#fafafa;color:#171717;cursor:pointer;text-align:center}
+.wf-slot img{width:100%;height:92px;object-fit:cover;border-radius:10px;display:none}
+.wf-slot.has img{display:block}.wf-slot .wf-slot-label{font-weight:800;font-size:.85rem;display:block;margin-top:.35rem}
+.wf-remove{position:absolute;top:.4rem;right:.4rem;width:36px;height:36px;border-radius:50%;border:0;background:#171717;color:#fff;font-weight:900;cursor:pointer;display:none}
+.wf-slot.has .wf-remove{display:block}.wf-counter{font-weight:800}
+.wf-cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:.55rem;margin:.8rem 0}
+.wf-day{border:1.5px solid rgba(0,0,0,.25);background:#fff;color:#171717;border-radius:14px;padding:.65rem .4rem;font-weight:700;cursor:pointer;min-height:64px}
+.wf-day small{display:block;font-weight:600;opacity:.7}.wf-day[aria-pressed="true"]{background:#171717;color:#fff}
+.wf-day:disabled{opacity:.42;cursor:not-allowed;text-decoration:line-through}
+.wf-times{display:flex;flex-wrap:wrap;gap:.5rem}
+.wf-summary{display:none;margin-top:1rem;border:2px solid #171717;border-radius:16px;padding:1rem;background:#fffdf4;color:#171717;white-space:pre-wrap;line-height:1.5}
+.wf-summary.show{display:block}
+.wf-social{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.wf-social a{display:inline-flex;align-items:center;min-height:48px;padding:.65rem 1rem;border-radius:999px;background:#171717;color:#fff;text-decoration:none;font-weight:800}
+.wf-social a.wf-alt{background:#fff;color:#171717;border:1.5px solid #171717}
+.wf-steps{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.55rem}
+.wf-steps li{border-left:5px solid rgba(0,0,0,.18);padding:.55rem .8rem;background:rgba(255,255,255,.75);color:#171717;border-radius:0 12px 12px 0}
+.wf-steps li.on{border-left-color:#171717;font-weight:800}
+.wf-note{border:1.5px solid currentColor;border-radius:16px;padding:1rem;line-height:1.5}
+.wf-lockdown{margin:1.2rem 0;border:3px solid #b00020;border-radius:18px;padding:1.1rem;background:#fff8f8;color:#171717;text-align:left}
+.wf-lockdown h3{margin:.2rem 0 .7rem;color:#8f001a}.wf-lockdown h4{margin:1rem 0 .35rem}
+.wf-lockdown ul{margin:.3rem 0 .8rem;padding-left:1.25rem}.wf-lockdown li{line-height:1.5;margin:.3rem 0}
+.wf-queue{display:grid;gap:.6rem}.wf-queue article{border:1px solid rgba(0,0,0,.25);border-radius:14px;padding:.8rem;background:#fff}
+</style>
 </head>
 <body>
 <a class="skip" href="#callback">Skip to callback form</a>
@@ -616,7 +658,14 @@ footer{border-top:1px solid var(--line);padding:48px 0 36px;background:#0d0b09}
   <div class="wrap">
     <div class="section-head reveal">
       <div class="section-index"><span class="kicker">01 — The shop</span></div>
-      <h2 id="proof-h">A neighborhood shop, still standing.</h2>
+      <h2 id="proof-h">A neighborhood shop, still standing.</h2><!-- WF-LOCKDOWN-V6-OWNER --><section class="wf-lockdown" aria-label="Workflow and social lockdown">
+<p class="wf-demo-tag">Lockdown · read before pitching</p><h3>Social audit + workflow leak</h3>
+<p><strong>Social:</strong> Website parked “Coming Soon” (HIGH). Google 4.8★/71 (MED, Oct 2026 mirror). Yelp PRESENT + CLAIMED 4.4★/125, 14 photos — correction to prior. CARFAX 4.9★/28 verified, Dec 2026 reviews. Birdeye unclaimed 4.7★/78. IG/FB/TikTok not found (never assert absence); Nextdoor weakest negative.</p><p><strong>Workflow leak:</strong> Reputation opens only a phone number Mon–Fri 7:30–5: no callback/symptom intake evenings/weekends, no status texts (overnight-no-call is the documented complaint pattern), thin Google count vs rivals 449–531 because nobody asks systematically.</p><h4>Owner queue concept (demo)</h4><div class="wf-queue">
+<article><strong>New request</strong> — car + symptom + preferred day → auto-receipt text, shop alert (Alex picks channel).</article>
+<article><strong>Estimate ready</strong> — plain finding + total → APPROVE / CALL ME / NOT NOW, reply timestamps the card.</article>
+<article><strong>Delayed / Ready</strong> — one-tap delay before promised time; ready text with total + till-5:00. Picked-up triggers review ask + opt-in check.</article></div>
+<h4>SAY THIS</h4><ul><li>“Website link on Google goes to 'Coming Soon' — I built the fixed version, want to see it?”</li><li>“Since '84, same building — your own write-up; I put it up top.”</li><li>“Callback request, not booking — car + problem + drop-off day, you call back. You run the schedule.”</li><li>“4.8 Google but 71 reviews; Lincoln shops show 449+. Same quality, they ask every customer.”</li></ul><h4>NEVER SAY</h4><ul><li>Founder/death/family/ownership — never, not even small talk.</li><li>“No Yelp/no reviews/nobody claimed anything” — false (Yelp claimed 4.4/125). “No IG/FB” as fact; “you never reply.”</li><li>Confirmed slot, free scan, shuttle/loaner, prices, turnaround. Calling agent already built (“can set up”). Volume pitch to a possibly-full shop.</li></ul><h4>ASK</h4><ul><li>Is Alex around? If absent: when's he in, leave name/number/link.</li><li>Drop-offs — call first or show up? Overnight — how do you let them know?</li><li>Text customers at all now, or all calls?</li><li>Who else should look before deciding?</li><li>Requests land where — phone, email, counter?</li></ul>
+<h4>Parking / arrival check</h4><p>Thu 7:30–5. Don't take a customer/bay spot. Paid fallback Metropolis 1645 Abbot Kinney; Thu 8–10am sweeping on 1st/3rd weeks — Dec 17 is 3rd Thu, read the exact sign, especially before 10am. Avoid 7:30–9 drop-off + 4–5 pickup clusters.</p></section>
       <p>Decades on one of the most changed boulevards in Los Angeles. The formula hasn&rsquo;t needed changing: <strong>know the cars, know the people, call them back.</strong></p>
     </div>
     <div class="proof-grid">
@@ -998,7 +1047,32 @@ footer{border-top:1px solid var(--line);padding:48px 0 36px;background:#0d0b09}
     </div>
   </div>
 </section>
-</main>
+<!-- WF-LOCKDOWN-V6 --><section class="wf" id="workflow-social" aria-label="Workflow and social upgrade"><div class="wf-wrap">
+<p class="wf-k">Drop-off → estimate → approve → pickup</p><h2>You still run the schedule. <em>The texts do the talking.</em></h2><p class="wf-lede">Demo only — nothing is sent and no slot is promised. Callback-request framing throughout: the shop confirms drop-off, estimate, and pickup.</p><div class="wf-grid"><article class="wf-card"><span class="wf-demo-tag">Demo · status workflow</span>
+<h3>How a job would move</h3><div data-wf-stepper><ol class="wf-steps">
+<li>1 · Request received — “we'll call/text to set a drop-off”</li>
+<li>2 · Callback done / drop-off set</li>
+<li>3 · Checked in — next update time set by the shop</li>
+<li>4 · Estimate ready — reply APPROVE / CALL ME / NOT NOW</li>
+<li>5 · In progress / delayed — one-tap delay text before the promised time</li>
+<li>6 · Ready for pickup — total + “here till 5:00”</li>
+<li>7 · Picked up — review ask + reminder opt-in check</li></ol>
+<button class="wf-btn" type="button" data-wf-next>Advance status — demo</button>
+<button class="wf-btn wf-btn2" type="button" data-wf-reset>Reset</button></div>
+<p>No state sends without a human tap except the first receipt. Templates stay editable by Alex; STOP/opt-out honored.</p></article>
+<article class="wf-card"><span class="wf-demo-tag">Demo · maintenance opt-in</span><h3>Heads-up when it's due</h3>
+<form class="wf-demo-form wf-form"><label>Car (year / make / model)<input name="Car"></label>
+<label>Remind me about<select name="Reminder"><option>Oil</option><option>Brakes</option><option>Tires</option><option>Maintenance</option></select></label>
+<label>Mobile<input name="Mobile" type="tel"></label>
+<label>Consent<select name="Opt-in"><option>Yes — text me a reminder</option><option>No thanks</option></select></label>
+<button class="wf-btn" type="submit">Preview opt-in — demo</button><div class="wf-summary"></div></form>
+<p>Separate consent from job texts. No pre-checked boxes, no imported lists. One reminder + one gentle follow-up max.</p>
+<h3>Review engine (concept)</h3><p>Two hours after pickup, every completed job gets one text: thanks + Google review link + “anything off, reply here.” No star-gating, no incentives, one ask.</p></article></div>
+<article class="wf-card" style="margin-top:1rem"><h3>Reputation, linked</h3>
+<p><strong>Google 4.8★ / 71 · Yelp claimed 4.4★ / 125 · CARFAX 4.9★ / 28 verified.</strong> Since 1984, same Abbot Kinney building. No Instagram/Facebook found in search — reviews are the social proof here, so they get linked, not hidden.</p>
+<div class="wf-social"><a href="https://www.yelp.com/biz/lcskQoS8gh2tfXjczfBMfw" target="_blank" rel="noopener">Yelp — claimed 4.4★ / 125 ↗</a>
+<a class="wf-alt" href="https://carfax.com/Reviews-William-Leaf-Automotive-Venice-CA_OJUGFOR001" target="_blank" rel="noopener">CARFAX 4.9★ / 28 ↗</a>
+<a class="wf-alt" href="https://www.google.com/search?q=William+Leaf+Automotive+1745+Abbot+Kinney+Venice+reviews" target="_blank" rel="noopener">Google reviews (search) ↗</a></div></article></div></section></main>
 
 <footer>
   <div class="wrap">
@@ -1398,5 +1472,68 @@ footer{border-top:1px solid var(--line);padding:48px 0 36px;background:#0d0b09}
 })();
 </script>
 <script defer src="/assets/physics.js" data-physics="william-leaf"></script>
+
+<script id="wf-lockdown-js">
+(function(){
+document.querySelectorAll('[data-wf-upload]').forEach(function(group){
+ var slots=[].slice.call(group.querySelectorAll('.wf-slot'));
+ var counter=group.querySelector('.wf-counter');
+ function update(){var n=slots.filter(function(s){return s.classList.contains('has')}).length;if(counter)counter.textContent=n+' of '+slots.length+' added';group.dataset.count=n;}
+ slots.forEach(function(slot){
+  var input=slot.querySelector('input[type=file]'),img=slot.querySelector('img'),rm=slot.querySelector('.wf-remove');
+  slot.addEventListener('click',function(e){if(e.target!==rm&&e.target!==input)input.click();});
+  input.addEventListener('change',function(){var f=input.files&&input.files[0];if(!f)return;if(img.dataset.url)URL.revokeObjectURL(img.dataset.url);var u=URL.createObjectURL(f);img.dataset.url=u;img.src=u;img.alt=f.name;slot.classList.add('has');slot.dataset.name=f.name;update();});
+  if(rm)rm.addEventListener('click',function(e){e.stopPropagation();input.value='';img.removeAttribute('src');slot.classList.remove('has');delete slot.dataset.name;update();});
+ });update();
+});
+document.querySelectorAll('.wf-chips').forEach(function(g){
+ g.addEventListener('click',function(e){var b=e.target.closest('.wf-chip');if(!b)return;
+  if(g.dataset.single){g.querySelectorAll('.wf-chip').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');g.dataset.value=b.textContent.trim();}
+  else b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');});
+});
+document.querySelectorAll('[data-wf-cal]').forEach(function(cal){
+ var closed=(cal.dataset.closed||'').split(',').filter(Boolean).map(Number);
+ var days=parseInt(cal.dataset.days||'14',10),slots=(cal.dataset.slots||'9:00 AM,11:00 AM,2:00 PM').split(',');
+ var grid=document.createElement('div');grid.className='wf-cal';var times=document.createElement('div');times.className='wf-times';
+ var out=document.createElement('p');out.className='wf-counter';out.textContent='Demo calendar — not live availability. Pick a preferred day.';
+ var names=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],mons=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ for(var i=1;i<=days;i++){var d=new Date();d.setDate(d.getDate()+i);(function(d){
+  var b=document.createElement('button');b.type='button';b.className='wf-day';b.setAttribute('aria-pressed','false');
+  var isClosed=closed.indexOf(d.getDay())>-1;
+  b.innerHTML=names[d.getDay()]+'<small>'+mons[d.getMonth()]+' '+d.getDate()+(isClosed?' · Closed':'')+'</small>';
+  if(isClosed)b.disabled=true;
+  b.addEventListener('click',function(){grid.querySelectorAll('.wf-day').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
+   cal.dataset.selected=names[d.getDay()]+' '+mons[d.getMonth()]+' '+d.getDate();times.innerHTML='';
+   slots.forEach(function(s){var t=document.createElement('button');t.type='button';t.className='wf-chip';t.setAttribute('aria-pressed','false');t.textContent=s;
+    t.addEventListener('click',function(){times.querySelectorAll('.wf-chip').forEach(function(x){x.setAttribute('aria-pressed','false')});t.setAttribute('aria-pressed','true');cal.dataset.selected=names[d.getDay()]+' '+mons[d.getMonth()]+' '+d.getDate()+' · '+s;out.textContent='Preferred (demo): '+cal.dataset.selected;});
+    times.appendChild(t);});
+   out.textContent='Preferred day (demo): '+cal.dataset.selected+' — now pick a time window.';});
+  grid.appendChild(b);})(d);}
+ cal.appendChild(grid);cal.appendChild(times);cal.appendChild(out);
+});
+document.querySelectorAll('[data-wf-stepper]').forEach(function(box){
+ var items=[].slice.call(box.querySelectorAll('.wf-steps li'));var idx=0;
+ function paint(){items.forEach(function(li,i){li.classList.toggle('on',i<=idx)});box.dataset.state=items[idx]?items[idx].textContent.trim():'';}
+ var next=box.querySelector('[data-wf-next]'),reset=box.querySelector('[data-wf-reset]');
+ if(next)next.addEventListener('click',function(){idx=Math.min(idx+1,items.length-1);paint();});
+ if(reset)reset.addEventListener('click',function(){idx=0;paint();});paint();
+});
+document.querySelectorAll('.wf-demo-form').forEach(function(form){
+ form.addEventListener('submit',function(e){e.preventDefault();
+  var lines=['DEMO ONLY — nothing was sent.',''];
+  form.querySelectorAll('input,select,textarea').forEach(function(f){
+   if(f.type==='file'||!f.name)return;var v=(f.value||'').trim();if(v)lines.push(f.name+': '+v);});
+  var root=form.closest('.wf')||form.parentElement;
+  root.querySelectorAll('.wf-chips').forEach(function(g){var vals=[].slice.call(g.querySelectorAll('.wf-chip[aria-pressed="true"]')).map(function(x){return x.textContent.trim()});if(vals.length)lines.push((g.dataset.label||'Choices')+': '+vals.join(', '));});
+  root.querySelectorAll('[data-wf-cal]').forEach(function(c){if(c.dataset.selected)lines.push('Preferred time (demo): '+c.dataset.selected);});
+  root.querySelectorAll('[data-wf-upload]').forEach(function(g){var names=[].slice.call(g.querySelectorAll('.wf-slot.has')).map(function(s){return s.dataset.name||'photo'});lines.push((g.dataset.label||'Photos')+': '+(names.length?names.join(', '):'none added'));});
+  root.querySelectorAll('[data-wf-stepper]').forEach(function(s){if(s.dataset.state)lines.push('Status demo: '+s.dataset.state);});
+  var dl=form.querySelector('[data-wf-deadline]');
+  if(dl&&dl.value){var days=Math.ceil((new Date(dl.value+'T12:00:00')-new Date())/86400000);lines.push('Days to deadline: '+days+(days<=7?' — URGENT RESCUE flag':days<=14?' — RUSH flag':''));}
+  var sum=form.querySelector('.wf-summary');if(sum){sum.textContent=lines.join('\n');sum.classList.add('show');sum.scrollIntoView({behavior:'smooth',block:'nearest'});}
+ });
+});
+})();
+</script>
 </body>
 </html>

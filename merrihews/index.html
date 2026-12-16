@@ -379,6 +379,48 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 @media(prefers-reduced-motion:reduce){.scroll-progress{transition:none}.owner-panel{animation:none}.dept.dim{opacity:1}}
 </style>
 <link rel="stylesheet" href="/assets/physics.css">
+
+<style id="wf-lockdown-css">
+.wf{padding:4.5rem 1.25rem;background:linear-gradient(180deg,rgba(0,0,0,.04),transparent);font-family:inherit}
+.wf .wf-wrap{max-width:1120px;margin:0 auto}
+.wf .wf-k{letter-spacing:.14em;text-transform:uppercase;font-size:.75rem;font-weight:800;opacity:.75}
+.wf h2{font-size:clamp(1.9rem,4vw,3rem);line-height:1.05;margin:.4rem 0 .8rem}
+.wf .wf-lede{max-width:760px;font-size:1.05rem;line-height:1.55}
+.wf-grid{display:grid;gap:1rem;margin-top:1.4rem}@media(min-width:820px){.wf-grid{grid-template-columns:1fr 1fr}.wf-grid3{grid-template-columns:repeat(3,1fr)}}
+.wf-card{background:rgba(255,255,255,.88);color:#171717;border:1px solid rgba(0,0,0,.14);border-radius:20px;padding:1.2rem;box-shadow:0 14px 36px rgba(0,0,0,.10)}
+.wf-card h3{margin:.1rem 0 .6rem;font-size:1.25rem}.wf-card p,.wf-card li{line-height:1.5}
+.wf-demo-tag{display:inline-block;background:#171717;color:#fff;border-radius:999px;padding:.25rem .65rem;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.wf-form{display:grid;gap:.8rem;margin-top:1rem}.wf-form label{font-weight:700;font-size:.92rem;display:grid;gap:.35rem}
+.wf-form input,.wf-form select,.wf-form textarea{width:100%;box-sizing:border-box;padding:.8rem;border:1.5px solid rgba(0,0,0,.28);border-radius:12px;font:inherit;background:#fff;color:#171717;min-height:48px}
+.wf-btn{appearance:none;border:0;border-radius:999px;padding:.9rem 1.2rem;background:#171717;color:#fff;font-weight:800;cursor:pointer;min-height:48px}
+.wf-btn2{background:#fff;color:#171717;border:1.5px solid #171717}
+.wf-chips{display:flex;flex-wrap:wrap;gap:.5rem}.wf-chip{border:1.5px solid rgba(0,0,0,.35);background:#fff;color:#171717;border-radius:999px;padding:.55rem .85rem;font-weight:700;cursor:pointer;min-height:44px}
+.wf-chip[aria-pressed="true"]{background:#171717;color:#fff}
+.wf-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.7rem;margin:.7rem 0}
+.wf-slot{position:relative;border:1.5px dashed rgba(0,0,0,.4);border-radius:16px;min-height:128px;padding:.7rem;background:#fafafa;color:#171717;cursor:pointer;text-align:center}
+.wf-slot img{width:100%;height:92px;object-fit:cover;border-radius:10px;display:none}
+.wf-slot.has img{display:block}.wf-slot .wf-slot-label{font-weight:800;font-size:.85rem;display:block;margin-top:.35rem}
+.wf-remove{position:absolute;top:.4rem;right:.4rem;width:36px;height:36px;border-radius:50%;border:0;background:#171717;color:#fff;font-weight:900;cursor:pointer;display:none}
+.wf-slot.has .wf-remove{display:block}.wf-counter{font-weight:800}
+.wf-cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:.55rem;margin:.8rem 0}
+.wf-day{border:1.5px solid rgba(0,0,0,.25);background:#fff;color:#171717;border-radius:14px;padding:.65rem .4rem;font-weight:700;cursor:pointer;min-height:64px}
+.wf-day small{display:block;font-weight:600;opacity:.7}.wf-day[aria-pressed="true"]{background:#171717;color:#fff}
+.wf-day:disabled{opacity:.42;cursor:not-allowed;text-decoration:line-through}
+.wf-times{display:flex;flex-wrap:wrap;gap:.5rem}
+.wf-summary{display:none;margin-top:1rem;border:2px solid #171717;border-radius:16px;padding:1rem;background:#fffdf4;color:#171717;white-space:pre-wrap;line-height:1.5}
+.wf-summary.show{display:block}
+.wf-social{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.wf-social a{display:inline-flex;align-items:center;min-height:48px;padding:.65rem 1rem;border-radius:999px;background:#171717;color:#fff;text-decoration:none;font-weight:800}
+.wf-social a.wf-alt{background:#fff;color:#171717;border:1.5px solid #171717}
+.wf-steps{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.55rem}
+.wf-steps li{border-left:5px solid rgba(0,0,0,.18);padding:.55rem .8rem;background:rgba(255,255,255,.75);color:#171717;border-radius:0 12px 12px 0}
+.wf-steps li.on{border-left-color:#171717;font-weight:800}
+.wf-note{border:1.5px solid currentColor;border-radius:16px;padding:1rem;line-height:1.5}
+.wf-lockdown{margin:1.2rem 0;border:3px solid #b00020;border-radius:18px;padding:1.1rem;background:#fff8f8;color:#171717;text-align:left}
+.wf-lockdown h3{margin:.2rem 0 .7rem;color:#8f001a}.wf-lockdown h4{margin:1rem 0 .35rem}
+.wf-lockdown ul{margin:.3rem 0 .8rem;padding-left:1.25rem}.wf-lockdown li{line-height:1.5;margin:.3rem 0}
+.wf-queue{display:grid;gap:.6rem}.wf-queue article{border:1px solid rgba(0,0,0,.25);border-radius:14px;padding:.8rem;background:#fff}
+</style>
 </head>
 <body>
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -458,7 +500,11 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow">The December problem</span>
-      <h2>Peak season shouldn't mean <em>phone tag.</em></h2>
+      <h2>Peak season shouldn't mean <em>phone tag.</em></h2><!-- WF-LOCKDOWN-V6-OWNER --><section class="wf-lockdown" aria-label="Workflow and social lockdown">
+<p class="wf-demo-tag">Lockdown · read before pitching</p><h3>Social audit + workflow leak</h3>
+<p><strong>Social:</strong> IG @merrihewsnursery ~3.5K active (Dec 11 Hewsletter, Dec 3 gift-shop reel); monthly Hewsletter via link-in-bio; Eventbrite 187 followers/53 events; Shopify store + Clover gift cards real. Google ~4.6–4.7★/100+, Yelp 4.4★/158 approx. FB/TikTok/Nextdoor unverified — never claim absence.</p><p><strong>Workflow leak:</strong> Front door + intake: homepage shows almost none of shop/events/gift/newsletter; hold/delivery/photo-advice/scheduled-gifting have no online path, so phone/email/DM in peak weeks. Clover gift page itself warns: can't delay send, can't see note.</p><div class="wf-queue"><article><strong>Shopify owner note:</strong> “You already have Shopify + Clover + Eventbrite + newsletter. This surfaces what the homepage hides and adds hold / scheduled gift+note / photo advice. Delivery = quote-request until you set policy.” TBDs: true hours, hold expiry, delivery fee/radius, gift platform, intake recipient, response promise.</article></div>
+<h4>SAY THIS</h4><ul><li>“You've got shop, gift cards, events, newsletter — homepage is basically the phone number, so none of it shows on Google.”</li><li>“Gift-card page warns you can't delay the send or see their note. Mockup surfaces shop/events + scheduled gift with note + plant-hold. Built on your Shopify.”</li></ul><h4>NEVER SAY</h4><ul><li>No website/shop/social. “You don't deliver/do holds” (online gap only; in-person ASK).</li><li>Hours as fact (5 vs 6 close, Sunday conflict). FB/TikTok absence, competitor follower comparisons.</li><li>Exact review counts; Dec 2023 cactus review; staff names from reviews; demo live/connected to Shopify/Clover.</li></ul><h4>ASK</h4><ul><li>Holds/special orders now — phone, DM, notebook?</li><li>Deliver at all, or pickup + help load?</li><li>Who updates Shopify?</li><li>Sold-out online gift items — actually in store?</li><li>Eventbrite fine or list scattered? Venue rentals via events@?</li><li>What sells out first that people should reserve ahead?</li></ul>
+<h4>Parking / arrival check</h4><p>Metered street parking Ocean Park + side streets (their Eventbrite FAQ); no customer lot assumed. Arrive well before 5pm (close conflict), Thu late morning. Holiday week: 30-sec version + leave-behind link is a win.</p></section>
       <p>Right now the website is basically a phone number — so every holiday question becomes a call, and every call interrupts someone helping a customer on the bench.</p>
     </div>
     <div class="trouble-grid">
@@ -806,7 +852,32 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
     <p class="share-status" data-share-status aria-live="polite"></p>
   </div>
 </section>
-</main>
+<!-- WF-LOCKDOWN-V6 --><section class="wf" id="workflow-social" aria-label="Workflow and social upgrade"><div class="wf-wrap">
+<p class="wf-k">Hold · delivery quote · gift · advice</p><h2>Surface the shop you already built. <em>Add the intakes that don't exist.</em></h2><p class="wf-lede">Demo only — nothing is sent, no payment taken, no live inventory claimed. This sits on Merrihew's existing Shopify/Clover/Eventbrite/newsletter; it does not replace them.</p><div class="wf-grid"><article class="wf-card"><span class="wf-demo-tag">Demo · hold / delivery / gift / advice</span>
+<h3>One request, sorted before the call</h3>
+<form class="wf-demo-form wf-form">
+<label>What do you need?<select name="Request type"><option>Hold a plant / item</option><option>Delivery quote request</option><option>Send a gift (scheduled)</option><option>Ask the Garden — photo advice</option></select></label>
+<label>Plant / item / gift amount<input name="Item" placeholder="e.g. Anthurium, poinsettia, $50 gift card"></label>
+<label>Quantity / size if known<input name="Quantity size"></label>
+<label>Pickup day preference<input name="Pickup day" type="date"></label>
+<label>Delivery ZIP / area (quote only — fee set by shop)<input name="Delivery area"></label>
+<label>Gift recipient (name + email or phone)<input name="Gift recipient"></label>
+<label>Gift send date<input name="Gift send date" type="date"></label>
+<label>Gift note (staff can see this)<textarea name="Gift note" placeholder="The note the current gift-card page can't show staff — here it travels with the gift."></textarea></label>
+<label>Advice question<textarea name="Advice" placeholder="Yellowing? Pests? Repot? What plant for this corner? Light / space / pets help."></textarea></label>
+<div data-wf-upload data-label="Advice / hold photo"><div class="wf-slots"><div class="wf-slot" role="button" tabindex="0" aria-label="Add Photo — plant, spot, or item photo"><button class="wf-remove" type="button" aria-label="Remove Photo — plant, spot, or item photo">×</button><img alt=""><span aria-hidden="true">＋ Add photo</span><span class="wf-slot-label">Photo — plant, spot, or item</span><input type="file" accept="image/*" hidden></div></div><p class="wf-counter">0 of 1 added</p></div>
+<label>Name<input name="Name"></label><label>Mobile<input name="Mobile" type="tel"></label>
+<button class="wf-btn" type="submit">Preview request — demo</button><div class="wf-summary"></div></form>
+<p>Hold = request, staff confirms by text. Delivery = quote request only until Frank sets fee/radius/minimum. Gift = scheduled send date + visible note, the two things the current page warns it can't do.</p></article>
+<article class="wf-card"><h3>Seasonal rhythm + events</h3>
+<p><strong>The Hewsletter</strong> monthly planting list, Staff Picks, Holiday Market, workshops, Sunset Sessions — systematized into a seasonal strip with “reserve ahead” into the same hold form. Demo items mirror evidenced posts only; no invented stock or prices.</p>
+<form class="wf-demo-form wf-form"><label>RSVP / waitlist — event interest<input name="Event interest" placeholder="Workshop, market, meditation, jazz, book club…"></label>
+<label>Name + mobile or email<input name="RSVP contact"></label>
+<label>Host a gathering?<select name="Venue rental"><option>No — just RSVP</option><option>Yes — venue rental inquiry</option></select></label>
+<button class="wf-btn" type="submit">Preview RSVP — demo</button><div class="wf-summary"></div></form>
+<p>Eventbrite can stay the ticket engine; on-domain capture means the list is owned either way. Venue inquiries route to events@merrihewsnursery.com in the live version.</p>
+<h3>Follow along</h3><p>Instagram <strong>@merrihewsnursery</strong> (~3.5K, active Dec 2026), monthly Hewsletter, Eventbrite events.</p>
+<div class="wf-social"><a class="" href="https://www.instagram.com/merrihewsnursery/" target="_blank" rel="noopener">Instagram @merrihewsnursery ↗</a><a class="wf-alt" href="https://www.merrihewsnursery.com/pages/events" target="_blank" rel="noopener">Events page ↗</a><a class="wf-alt" href="https://www.merrihewsnursery.com/pages/gift-cards" target="_blank" rel="noopener">Gift cards (current) ↗</a><a class="wf-alt" href="https://www.google.com/search?q=Merrihews+Sunset+Gardens+1526+Ocean+Park+Blvd+reviews" target="_blank" rel="noopener">Review on Google (search) ↗</a></div></article></div></div></section></main>
 
 <footer>
   <div class="wrap foot">
@@ -1228,5 +1299,68 @@ paintProgress();
 })();
 </script>
 <script defer src="/assets/physics.js" data-physics="merrihews"></script>
+
+<script id="wf-lockdown-js">
+(function(){
+document.querySelectorAll('[data-wf-upload]').forEach(function(group){
+ var slots=[].slice.call(group.querySelectorAll('.wf-slot'));
+ var counter=group.querySelector('.wf-counter');
+ function update(){var n=slots.filter(function(s){return s.classList.contains('has')}).length;if(counter)counter.textContent=n+' of '+slots.length+' added';group.dataset.count=n;}
+ slots.forEach(function(slot){
+  var input=slot.querySelector('input[type=file]'),img=slot.querySelector('img'),rm=slot.querySelector('.wf-remove');
+  slot.addEventListener('click',function(e){if(e.target!==rm&&e.target!==input)input.click();});
+  input.addEventListener('change',function(){var f=input.files&&input.files[0];if(!f)return;if(img.dataset.url)URL.revokeObjectURL(img.dataset.url);var u=URL.createObjectURL(f);img.dataset.url=u;img.src=u;img.alt=f.name;slot.classList.add('has');slot.dataset.name=f.name;update();});
+  if(rm)rm.addEventListener('click',function(e){e.stopPropagation();input.value='';img.removeAttribute('src');slot.classList.remove('has');delete slot.dataset.name;update();});
+ });update();
+});
+document.querySelectorAll('.wf-chips').forEach(function(g){
+ g.addEventListener('click',function(e){var b=e.target.closest('.wf-chip');if(!b)return;
+  if(g.dataset.single){g.querySelectorAll('.wf-chip').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');g.dataset.value=b.textContent.trim();}
+  else b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');});
+});
+document.querySelectorAll('[data-wf-cal]').forEach(function(cal){
+ var closed=(cal.dataset.closed||'').split(',').filter(Boolean).map(Number);
+ var days=parseInt(cal.dataset.days||'14',10),slots=(cal.dataset.slots||'9:00 AM,11:00 AM,2:00 PM').split(',');
+ var grid=document.createElement('div');grid.className='wf-cal';var times=document.createElement('div');times.className='wf-times';
+ var out=document.createElement('p');out.className='wf-counter';out.textContent='Demo calendar — not live availability. Pick a preferred day.';
+ var names=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],mons=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ for(var i=1;i<=days;i++){var d=new Date();d.setDate(d.getDate()+i);(function(d){
+  var b=document.createElement('button');b.type='button';b.className='wf-day';b.setAttribute('aria-pressed','false');
+  var isClosed=closed.indexOf(d.getDay())>-1;
+  b.innerHTML=names[d.getDay()]+'<small>'+mons[d.getMonth()]+' '+d.getDate()+(isClosed?' · Closed':'')+'</small>';
+  if(isClosed)b.disabled=true;
+  b.addEventListener('click',function(){grid.querySelectorAll('.wf-day').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
+   cal.dataset.selected=names[d.getDay()]+' '+mons[d.getMonth()]+' '+d.getDate();times.innerHTML='';
+   slots.forEach(function(s){var t=document.createElement('button');t.type='button';t.className='wf-chip';t.setAttribute('aria-pressed','false');t.textContent=s;
+    t.addEventListener('click',function(){times.querySelectorAll('.wf-chip').forEach(function(x){x.setAttribute('aria-pressed','false')});t.setAttribute('aria-pressed','true');cal.dataset.selected=names[d.getDay()]+' '+mons[d.getMonth()]+' '+d.getDate()+' · '+s;out.textContent='Preferred (demo): '+cal.dataset.selected;});
+    times.appendChild(t);});
+   out.textContent='Preferred day (demo): '+cal.dataset.selected+' — now pick a time window.';});
+  grid.appendChild(b);})(d);}
+ cal.appendChild(grid);cal.appendChild(times);cal.appendChild(out);
+});
+document.querySelectorAll('[data-wf-stepper]').forEach(function(box){
+ var items=[].slice.call(box.querySelectorAll('.wf-steps li'));var idx=0;
+ function paint(){items.forEach(function(li,i){li.classList.toggle('on',i<=idx)});box.dataset.state=items[idx]?items[idx].textContent.trim():'';}
+ var next=box.querySelector('[data-wf-next]'),reset=box.querySelector('[data-wf-reset]');
+ if(next)next.addEventListener('click',function(){idx=Math.min(idx+1,items.length-1);paint();});
+ if(reset)reset.addEventListener('click',function(){idx=0;paint();});paint();
+});
+document.querySelectorAll('.wf-demo-form').forEach(function(form){
+ form.addEventListener('submit',function(e){e.preventDefault();
+  var lines=['DEMO ONLY — nothing was sent.',''];
+  form.querySelectorAll('input,select,textarea').forEach(function(f){
+   if(f.type==='file'||!f.name)return;var v=(f.value||'').trim();if(v)lines.push(f.name+': '+v);});
+  var root=form.closest('.wf')||form.parentElement;
+  root.querySelectorAll('.wf-chips').forEach(function(g){var vals=[].slice.call(g.querySelectorAll('.wf-chip[aria-pressed="true"]')).map(function(x){return x.textContent.trim()});if(vals.length)lines.push((g.dataset.label||'Choices')+': '+vals.join(', '));});
+  root.querySelectorAll('[data-wf-cal]').forEach(function(c){if(c.dataset.selected)lines.push('Preferred time (demo): '+c.dataset.selected);});
+  root.querySelectorAll('[data-wf-upload]').forEach(function(g){var names=[].slice.call(g.querySelectorAll('.wf-slot.has')).map(function(s){return s.dataset.name||'photo'});lines.push((g.dataset.label||'Photos')+': '+(names.length?names.join(', '):'none added'));});
+  root.querySelectorAll('[data-wf-stepper]').forEach(function(s){if(s.dataset.state)lines.push('Status demo: '+s.dataset.state);});
+  var dl=form.querySelector('[data-wf-deadline]');
+  if(dl&&dl.value){var days=Math.ceil((new Date(dl.value+'T12:00:00')-new Date())/86400000);lines.push('Days to deadline: '+days+(days<=7?' — URGENT RESCUE flag':days<=14?' — RUSH flag':''));}
+  var sum=form.querySelector('.wf-summary');if(sum){sum.textContent=lines.join('\n');sum.classList.add('show');sum.scrollIntoView({behavior:'smooth',block:'nearest'});}
+ });
+});
+})();
+</script>
 </body>
 </html>

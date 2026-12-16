@@ -180,6 +180,48 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 @media(min-width:720px){.owner-grid{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){#scrollProgress{transition:none}.status-dot{animation:none}.btn::after{display:none}.owner-card,.countdown.show{animation:none}.garment-visual img{transition:none}}
 </style><link rel="stylesheet" href="/assets/physics.css">
+
+<style id="wf-lockdown-css">
+.wf{padding:4.5rem 1.25rem;background:linear-gradient(180deg,rgba(0,0,0,.04),transparent);font-family:inherit}
+.wf .wf-wrap{max-width:1120px;margin:0 auto}
+.wf .wf-k{letter-spacing:.14em;text-transform:uppercase;font-size:.75rem;font-weight:800;opacity:.75}
+.wf h2{font-size:clamp(1.9rem,4vw,3rem);line-height:1.05;margin:.4rem 0 .8rem}
+.wf .wf-lede{max-width:760px;font-size:1.05rem;line-height:1.55}
+.wf-grid{display:grid;gap:1rem;margin-top:1.4rem}@media(min-width:820px){.wf-grid{grid-template-columns:1fr 1fr}.wf-grid3{grid-template-columns:repeat(3,1fr)}}
+.wf-card{background:rgba(255,255,255,.88);color:#171717;border:1px solid rgba(0,0,0,.14);border-radius:20px;padding:1.2rem;box-shadow:0 14px 36px rgba(0,0,0,.10)}
+.wf-card h3{margin:.1rem 0 .6rem;font-size:1.25rem}.wf-card p,.wf-card li{line-height:1.5}
+.wf-demo-tag{display:inline-block;background:#171717;color:#fff;border-radius:999px;padding:.25rem .65rem;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.wf-form{display:grid;gap:.8rem;margin-top:1rem}.wf-form label{font-weight:700;font-size:.92rem;display:grid;gap:.35rem}
+.wf-form input,.wf-form select,.wf-form textarea{width:100%;box-sizing:border-box;padding:.8rem;border:1.5px solid rgba(0,0,0,.28);border-radius:12px;font:inherit;background:#fff;color:#171717;min-height:48px}
+.wf-btn{appearance:none;border:0;border-radius:999px;padding:.9rem 1.2rem;background:#171717;color:#fff;font-weight:800;cursor:pointer;min-height:48px}
+.wf-btn2{background:#fff;color:#171717;border:1.5px solid #171717}
+.wf-chips{display:flex;flex-wrap:wrap;gap:.5rem}.wf-chip{border:1.5px solid rgba(0,0,0,.35);background:#fff;color:#171717;border-radius:999px;padding:.55rem .85rem;font-weight:700;cursor:pointer;min-height:44px}
+.wf-chip[aria-pressed="true"]{background:#171717;color:#fff}
+.wf-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.7rem;margin:.7rem 0}
+.wf-slot{position:relative;border:1.5px dashed rgba(0,0,0,.4);border-radius:16px;min-height:128px;padding:.7rem;background:#fafafa;color:#171717;cursor:pointer;text-align:center}
+.wf-slot img{width:100%;height:92px;object-fit:cover;border-radius:10px;display:none}
+.wf-slot.has img{display:block}.wf-slot .wf-slot-label{font-weight:800;font-size:.85rem;display:block;margin-top:.35rem}
+.wf-remove{position:absolute;top:.4rem;right:.4rem;width:36px;height:36px;border-radius:50%;border:0;background:#171717;color:#fff;font-weight:900;cursor:pointer;display:none}
+.wf-slot.has .wf-remove{display:block}.wf-counter{font-weight:800}
+.wf-cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:.55rem;margin:.8rem 0}
+.wf-day{border:1.5px solid rgba(0,0,0,.25);background:#fff;color:#171717;border-radius:14px;padding:.65rem .4rem;font-weight:700;cursor:pointer;min-height:64px}
+.wf-day small{display:block;font-weight:600;opacity:.7}.wf-day[aria-pressed="true"]{background:#171717;color:#fff}
+.wf-day:disabled{opacity:.42;cursor:not-allowed;text-decoration:line-through}
+.wf-times{display:flex;flex-wrap:wrap;gap:.5rem}
+.wf-summary{display:none;margin-top:1rem;border:2px solid #171717;border-radius:16px;padding:1rem;background:#fffdf4;color:#171717;white-space:pre-wrap;line-height:1.5}
+.wf-summary.show{display:block}
+.wf-social{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.wf-social a{display:inline-flex;align-items:center;min-height:48px;padding:.65rem 1rem;border-radius:999px;background:#171717;color:#fff;text-decoration:none;font-weight:800}
+.wf-social a.wf-alt{background:#fff;color:#171717;border:1.5px solid #171717}
+.wf-steps{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.55rem}
+.wf-steps li{border-left:5px solid rgba(0,0,0,.18);padding:.55rem .8rem;background:rgba(255,255,255,.75);color:#171717;border-radius:0 12px 12px 0}
+.wf-steps li.on{border-left-color:#171717;font-weight:800}
+.wf-note{border:1.5px solid currentColor;border-radius:16px;padding:1rem;line-height:1.5}
+.wf-lockdown{margin:1.2rem 0;border:3px solid #b00020;border-radius:18px;padding:1.1rem;background:#fff8f8;color:#171717;text-align:left}
+.wf-lockdown h3{margin:.2rem 0 .7rem;color:#8f001a}.wf-lockdown h4{margin:1rem 0 .35rem}
+.wf-lockdown ul{margin:.3rem 0 .8rem;padding-left:1.25rem}.wf-lockdown li{line-height:1.5;margin:.3rem 0}
+.wf-queue{display:grid;gap:.6rem}.wf-queue article{border:1px solid rgba(0,0,0,.25);border-radius:14px;padding:.8rem;background:#fff}
+</style>
 </head>
 <body>
 <div id="scrollProgress" aria-hidden="true"></div>
@@ -208,7 +250,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
 
 <section class="trouble"><div class="wrap">
-<div class="head reveal"><p class="eyebrow">The biggest trouble, solved</p><h2>You don&rsquo;t know if it can be done, what it costs, or if it&rsquo;ll be ready in time.</h2><p>That&rsquo;s the real problem with alterations — especially before a wedding or an event. A garment sits in the closet while you wonder, then it&rsquo;s a rush. Every day without an answer is one less day on the bench before your date — that&rsquo;s why your deadline goes in with the photo, not after three texts.</p></div>
+<div class="head reveal"><p class="eyebrow">The biggest trouble, solved</p><h2>You don&rsquo;t know if it can be done, what it costs, or if it&rsquo;ll be ready in time.</h2><!-- WF-LOCKDOWN-V6-OWNER --><section class="wf-lockdown" aria-label="Workflow and social lockdown">
+<p class="wf-demo-tag">Lockdown · read before pitching</p><h3>Social audit + workflow leak</h3>
+<p><strong>Social:</strong> Yelp is the business: 4.6★/362, 54 photos, current 2026 reviews, Varsik text-consult bio. Google ~4.5★/83–90, website field → gvtailoring.com unreachable (~80% dead). IG @gandvtailoring 124 followers, sparse (latest surfaced 2026-04-28). FB dormant/unverified; TikTok/Nextdoor not found.</p><p><strong>Workflow leak:</strong> 362 Yelp reviews of trust land on unstructured “text us” — no photo/deadline capture, no prices, dead website link. Bridal-rush failure mode: incomplete first text when the wedding date is the whole job.</p>
+<h4>SAY THIS</h4><ul><li>Opener in close kit (Yelp 360 + website not loading + used to post prices + photo-quote form).</li><li>“Texting works — this makes the first text complete: photo, work, deadline. Yes/no + price without five messages.”</li><li>“Suits by Gary, wedding dresses by Varsik — page splits it that way.” Shop since 2011, craft 30+ years.</li></ul><h4>NEVER SAY</h4><ul><li>Shop “since 1974” (2011; 1974 = craft). Invented prices/turnaround/payment/hours.</li><li>Jan 2026 owner-absent negative review. Texting is broken; FB/TikTok “dead”; they need social content.</li><li>Dry-cleaning partnership as new (counter already in-store). Later CRM/staff systems Thursday.</li></ul><h4>ASK</h4><ul><li>When a bride texts, what do you wish she'd included first?</li><li>How do you track wedding dates/fittings when busy?</li><li>Who answers the text number when you're not in?</li><li>Prices posted again? Safe “from” numbers?</li><li>Cards/Zelle/cash — what should page say? Saturday hours?</li></ul>
+<h4>Parking / arrival check</h4><p>210 Pier Ave, Ocean Park off Main. Street meters + preferential zones — read the sign, no dedicated lot verified. Lot checks: gvtailoring.com on cell data, demo loads, no new booking button. Thu 8:30–7 (Yelp); owner-absent is #1 risk — ask Varsik/Gary by name.</p></section><p>That&rsquo;s the real problem with alterations — especially before a wedding or an event. A garment sits in the closet while you wonder, then it&rsquo;s a rush. Every day without an answer is one less day on the bench before your date — that&rsquo;s why your deadline goes in with the photo, not after three texts.</p></div>
 <div class="t-grid">
 <article class="t-card reveal"><span class="k">Before</span><h3>&ldquo;Text us&rdquo; and wait</h3><p>You text a photo. They ask what you need. You explain. They ask your deadline. You reply. Days pass, nobody has the full picture, and you still don&rsquo;t know if you should bring it in.</p></article>
 <div class="arrow reveal" aria-hidden="true">→</div>
@@ -325,7 +371,28 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 <p>Stop wondering whether it can be fixed in time. Send the garment, the deadline, and what you need — Gary and Varsik take it from there.</p>
 <a class="btn gold" href="#quote" style="padding:1.05rem 2rem">✂ Get a quote from a photo</a>
 </div></section>
-</main>
+<!-- WF-LOCKDOWN-V6 --><section class="wf" id="workflow-social" aria-label="Workflow and social upgrade"><div class="wf-wrap">
+<p class="wf-k">Photo quote · fitting request</p><h2>Front, detail, damage, worn — <em>then the deadline.</em></h2><p class="wf-lede">Demo only — nothing is sent. Yelp is where G&V's reputation lives; this page turns that trust into one complete first message instead of five texts.</p><div class="wf-grid"><article class="wf-card"><span class="wf-demo-tag">Demo · multi-photo intake</span><h3>Show the garment</h3>
+<div data-wf-upload data-label="Garment photos"><div class="wf-slots"><div class="wf-slot" role="button" tabindex="0" aria-label="Add 1 · Front (full garment) photo"><button class="wf-remove" type="button" aria-label="Remove 1 · Front (full garment) photo">×</button><img alt=""><span aria-hidden="true">＋ Add photo</span><span class="wf-slot-label">1 · Front (full garment)</span><input type="file" accept="image/*" hidden></div><div class="wf-slot" role="button" tabindex="0" aria-label="Add 2 · Detail (area to alter) photo"><button class="wf-remove" type="button" aria-label="Remove 2 · Detail (area to alter) photo">×</button><img alt=""><span aria-hidden="true">＋ Add photo</span><span class="wf-slot-label">2 · Detail (area to alter)</span><input type="file" accept="image/*" hidden></div><div class="wf-slot" role="button" tabindex="0" aria-label="Add 3 · Damage / problem close-up photo"><button class="wf-remove" type="button" aria-label="Remove 3 · Damage / problem close-up photo">×</button><img alt=""><span aria-hidden="true">＋ Add photo</span><span class="wf-slot-label">3 · Damage / problem close-up</span><input type="file" accept="image/*" hidden></div><div class="wf-slot" role="button" tabindex="0" aria-label="Add 4 · Worn / on-body or inspo photo"><button class="wf-remove" type="button" aria-label="Remove 4 · Worn / on-body or inspo photo">×</button><img alt=""><span aria-hidden="true">＋ Add photo</span><span class="wf-slot-label">4 · Worn / on-body or inspo</span><input type="file" accept="image/*" hidden></div></div><p class="wf-counter">0 of 4 added</p></div>
+<form class="wf-demo-form wf-form">
+<label>Garment<select name="Garment"><option>Wedding dress</option><option>Bridesmaid dress</option><option>Suit</option><option>Dress</option><option>Pants / jeans</option><option>Leather</option><option>Other</option></select></label>
+<div><strong>Work needed</strong><div class="wf-chips" data-label="Work needed">
+<button type="button" class="wf-chip" aria-pressed="false">Hem</button><button type="button" class="wf-chip" aria-pressed="false">Take in</button><button type="button" class="wf-chip" aria-pressed="false">Let out</button><button type="button" class="wf-chip" aria-pressed="false">Taper</button><button type="button" class="wf-chip" aria-pressed="false">Zipper</button><button type="button" class="wf-chip" aria-pressed="false">Repair</button><button type="button" class="wf-chip" aria-pressed="false">Bustle</button></div></div>
+<label>Deadline / wedding date (required)<input name="Deadline" type="date" data-wf-deadline required></label>
+<label>Has another tailor worked on this?<select name="Previous tailor"><option>No</option><option>Yes — rescue job</option><option>Not sure</option></select></label>
+<label>Name<input name="Name"></label><label>Mobile (reply by text)<input name="Mobile" type="tel"></label>
+<label>Notes<textarea name="Notes" placeholder="What needs doing, event type, dry-clean/press add-on?"></textarea></label>
+<button class="wf-btn" type="submit">Preview photo-quote — demo</button><div class="wf-summary"></div></form>
+<p>Rush flags are automatic in the owner message: ≤14 days = RUSH, ≤7 days = URGENT RESCUE.</p></article>
+<article class="wf-card"><span class="wf-demo-tag">Demo calendar — request only</span><h3>Fitting request</h3>
+<p>Pick preferred windows; Varsik/Gary confirm by text. Demo availability only — real hours are set by the shop.</p>
+<div data-wf-cal data-days="14" data-closed="0" data-slots="Morning window,Midday window,Afternoon window"></div>
+<h3>Deadline timeline (illustrative)</h3><ol>
+<li>Wedding / event date</li><li>Final pickup — T-2/3 days</li><li>Final fitting — T-7</li><li>Second fitting — T-21</li><li>First fitting — T-42</li>
+<li>Inside T-14? Rescue lane: send photos now and get a straight yes/no.</li></ol>
+<p>Intervals are demo defaults for Varsik to correct — not shop policy.</p></article></div>
+<article class="wf-card" style="margin-top:1rem"><h3>Reviews &amp; social</h3><p><strong>4.6★ · 362 Yelp reviews</strong> — suits by Gary, wedding dresses by Varsik. Instagram <strong>@gandvtailoring</strong> (124 followers, sparse) is a storefront proof point, not the booking channel.</p>
+<div class="wf-social"><a class="" href="https://www.yelp.com/biz/g-and-v-tailoring-santa-monica" target="_blank" rel="noopener">Yelp — 4.6★ / 362 ↗</a><a class="wf-alt" href="https://www.instagram.com/gandvtailoring/" target="_blank" rel="noopener">Instagram @gandvtailoring ↗</a><a class="wf-alt" href="https://www.google.com/search?q=G%26V+Tailoring+210+Pier+Ave+Santa+Monica+reviews" target="_blank" rel="noopener">Review on Google (search) ↗</a></div></article></div></section></main>
 
 <footer><div class="wrap foot">
 <div><b>G&amp;V Tailoring</b><br>210 Pier Ave, Santa Monica, CA 90405 · Gary &amp; Varsik, husband-and-wife tailors in Santa Monica since 2011 · 4.6★ from 362 Yelp reviews · Thu 8:30am–7pm</div>
@@ -542,4 +609,67 @@ if(new URLSearchParams(location.search).get('owner')==='1')openOwner(false);
 })();
 </script>
 <script defer src="/assets/physics.js" data-physics="gv-tailoring"></script>
+
+<script id="wf-lockdown-js">
+(function(){
+document.querySelectorAll('[data-wf-upload]').forEach(function(group){
+ var slots=[].slice.call(group.querySelectorAll('.wf-slot'));
+ var counter=group.querySelector('.wf-counter');
+ function update(){var n=slots.filter(function(s){return s.classList.contains('has')}).length;if(counter)counter.textContent=n+' of '+slots.length+' added';group.dataset.count=n;}
+ slots.forEach(function(slot){
+  var input=slot.querySelector('input[type=file]'),img=slot.querySelector('img'),rm=slot.querySelector('.wf-remove');
+  slot.addEventListener('click',function(e){if(e.target!==rm&&e.target!==input)input.click();});
+  input.addEventListener('change',function(){var f=input.files&&input.files[0];if(!f)return;if(img.dataset.url)URL.revokeObjectURL(img.dataset.url);var u=URL.createObjectURL(f);img.dataset.url=u;img.src=u;img.alt=f.name;slot.classList.add('has');slot.dataset.name=f.name;update();});
+  if(rm)rm.addEventListener('click',function(e){e.stopPropagation();input.value='';img.removeAttribute('src');slot.classList.remove('has');delete slot.dataset.name;update();});
+ });update();
+});
+document.querySelectorAll('.wf-chips').forEach(function(g){
+ g.addEventListener('click',function(e){var b=e.target.closest('.wf-chip');if(!b)return;
+  if(g.dataset.single){g.querySelectorAll('.wf-chip').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');g.dataset.value=b.textContent.trim();}
+  else b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');});
+});
+document.querySelectorAll('[data-wf-cal]').forEach(function(cal){
+ var closed=(cal.dataset.closed||'').split(',').filter(Boolean).map(Number);
+ var days=parseInt(cal.dataset.days||'14',10),slots=(cal.dataset.slots||'9:00 AM,11:00 AM,2:00 PM').split(',');
+ var grid=document.createElement('div');grid.className='wf-cal';var times=document.createElement('div');times.className='wf-times';
+ var out=document.createElement('p');out.className='wf-counter';out.textContent='Demo calendar — not live availability. Pick a preferred day.';
+ var names=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],mons=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ for(var i=1;i<=days;i++){var d=new Date();d.setDate(d.getDate()+i);(function(d){
+  var b=document.createElement('button');b.type='button';b.className='wf-day';b.setAttribute('aria-pressed','false');
+  var isClosed=closed.indexOf(d.getDay())>-1;
+  b.innerHTML=names[d.getDay()]+'<small>'+mons[d.getMonth()]+' '+d.getDate()+(isClosed?' · Closed':'')+'</small>';
+  if(isClosed)b.disabled=true;
+  b.addEventListener('click',function(){grid.querySelectorAll('.wf-day').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
+   cal.dataset.selected=names[d.getDay()]+' '+mons[d.getMonth()]+' '+d.getDate();times.innerHTML='';
+   slots.forEach(function(s){var t=document.createElement('button');t.type='button';t.className='wf-chip';t.setAttribute('aria-pressed','false');t.textContent=s;
+    t.addEventListener('click',function(){times.querySelectorAll('.wf-chip').forEach(function(x){x.setAttribute('aria-pressed','false')});t.setAttribute('aria-pressed','true');cal.dataset.selected=names[d.getDay()]+' '+mons[d.getMonth()]+' '+d.getDate()+' · '+s;out.textContent='Preferred (demo): '+cal.dataset.selected;});
+    times.appendChild(t);});
+   out.textContent='Preferred day (demo): '+cal.dataset.selected+' — now pick a time window.';});
+  grid.appendChild(b);})(d);}
+ cal.appendChild(grid);cal.appendChild(times);cal.appendChild(out);
+});
+document.querySelectorAll('[data-wf-stepper]').forEach(function(box){
+ var items=[].slice.call(box.querySelectorAll('.wf-steps li'));var idx=0;
+ function paint(){items.forEach(function(li,i){li.classList.toggle('on',i<=idx)});box.dataset.state=items[idx]?items[idx].textContent.trim():'';}
+ var next=box.querySelector('[data-wf-next]'),reset=box.querySelector('[data-wf-reset]');
+ if(next)next.addEventListener('click',function(){idx=Math.min(idx+1,items.length-1);paint();});
+ if(reset)reset.addEventListener('click',function(){idx=0;paint();});paint();
+});
+document.querySelectorAll('.wf-demo-form').forEach(function(form){
+ form.addEventListener('submit',function(e){e.preventDefault();
+  var lines=['DEMO ONLY — nothing was sent.',''];
+  form.querySelectorAll('input,select,textarea').forEach(function(f){
+   if(f.type==='file'||!f.name)return;var v=(f.value||'').trim();if(v)lines.push(f.name+': '+v);});
+  var root=form.closest('.wf')||form.parentElement;
+  root.querySelectorAll('.wf-chips').forEach(function(g){var vals=[].slice.call(g.querySelectorAll('.wf-chip[aria-pressed="true"]')).map(function(x){return x.textContent.trim()});if(vals.length)lines.push((g.dataset.label||'Choices')+': '+vals.join(', '));});
+  root.querySelectorAll('[data-wf-cal]').forEach(function(c){if(c.dataset.selected)lines.push('Preferred time (demo): '+c.dataset.selected);});
+  root.querySelectorAll('[data-wf-upload]').forEach(function(g){var names=[].slice.call(g.querySelectorAll('.wf-slot.has')).map(function(s){return s.dataset.name||'photo'});lines.push((g.dataset.label||'Photos')+': '+(names.length?names.join(', '):'none added'));});
+  root.querySelectorAll('[data-wf-stepper]').forEach(function(s){if(s.dataset.state)lines.push('Status demo: '+s.dataset.state);});
+  var dl=form.querySelector('[data-wf-deadline]');
+  if(dl&&dl.value){var days=Math.ceil((new Date(dl.value+'T12:00:00')-new Date())/86400000);lines.push('Days to deadline: '+days+(days<=7?' — URGENT RESCUE flag':days<=14?' — RUSH flag':''));}
+  var sum=form.querySelector('.wf-summary');if(sum){sum.textContent=lines.join('\n');sum.classList.add('show');sum.scrollIntoView({behavior:'smooth',block:'nearest'});}
+ });
+});
+})();
+</script>
 </body></html>

@@ -223,6 +223,48 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
  .btn::after{display:none}.btn:active,.chip:active{transform:none}.final:hover img.bg,.card:hover figure img{transform:none}
 }
 </style><link rel="stylesheet" href="/assets/physics.css">
+
+<style id="wf-lockdown-css">
+.wf{padding:4.5rem 1.25rem;background:linear-gradient(180deg,rgba(0,0,0,.04),transparent);font-family:inherit}
+.wf .wf-wrap{max-width:1120px;margin:0 auto}
+.wf .wf-k{letter-spacing:.14em;text-transform:uppercase;font-size:.75rem;font-weight:800;opacity:.75}
+.wf h2{font-size:clamp(1.9rem,4vw,3rem);line-height:1.05;margin:.4rem 0 .8rem}
+.wf .wf-lede{max-width:760px;font-size:1.05rem;line-height:1.55}
+.wf-grid{display:grid;gap:1rem;margin-top:1.4rem}@media(min-width:820px){.wf-grid{grid-template-columns:1fr 1fr}.wf-grid3{grid-template-columns:repeat(3,1fr)}}
+.wf-card{background:rgba(255,255,255,.88);color:#171717;border:1px solid rgba(0,0,0,.14);border-radius:20px;padding:1.2rem;box-shadow:0 14px 36px rgba(0,0,0,.10)}
+.wf-card h3{margin:.1rem 0 .6rem;font-size:1.25rem}.wf-card p,.wf-card li{line-height:1.5}
+.wf-demo-tag{display:inline-block;background:#171717;color:#fff;border-radius:999px;padding:.25rem .65rem;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.wf-form{display:grid;gap:.8rem;margin-top:1rem}.wf-form label{font-weight:700;font-size:.92rem;display:grid;gap:.35rem}
+.wf-form input,.wf-form select,.wf-form textarea{width:100%;box-sizing:border-box;padding:.8rem;border:1.5px solid rgba(0,0,0,.28);border-radius:12px;font:inherit;background:#fff;color:#171717;min-height:48px}
+.wf-btn{appearance:none;border:0;border-radius:999px;padding:.9rem 1.2rem;background:#171717;color:#fff;font-weight:800;cursor:pointer;min-height:48px}
+.wf-btn2{background:#fff;color:#171717;border:1.5px solid #171717}
+.wf-chips{display:flex;flex-wrap:wrap;gap:.5rem}.wf-chip{border:1.5px solid rgba(0,0,0,.35);background:#fff;color:#171717;border-radius:999px;padding:.55rem .85rem;font-weight:700;cursor:pointer;min-height:44px}
+.wf-chip[aria-pressed="true"]{background:#171717;color:#fff}
+.wf-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.7rem;margin:.7rem 0}
+.wf-slot{position:relative;border:1.5px dashed rgba(0,0,0,.4);border-radius:16px;min-height:128px;padding:.7rem;background:#fafafa;color:#171717;cursor:pointer;text-align:center}
+.wf-slot img{width:100%;height:92px;object-fit:cover;border-radius:10px;display:none}
+.wf-slot.has img{display:block}.wf-slot .wf-slot-label{font-weight:800;font-size:.85rem;display:block;margin-top:.35rem}
+.wf-remove{position:absolute;top:.4rem;right:.4rem;width:36px;height:36px;border-radius:50%;border:0;background:#171717;color:#fff;font-weight:900;cursor:pointer;display:none}
+.wf-slot.has .wf-remove{display:block}.wf-counter{font-weight:800}
+.wf-cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:.55rem;margin:.8rem 0}
+.wf-day{border:1.5px solid rgba(0,0,0,.25);background:#fff;color:#171717;border-radius:14px;padding:.65rem .4rem;font-weight:700;cursor:pointer;min-height:64px}
+.wf-day small{display:block;font-weight:600;opacity:.7}.wf-day[aria-pressed="true"]{background:#171717;color:#fff}
+.wf-day:disabled{opacity:.42;cursor:not-allowed;text-decoration:line-through}
+.wf-times{display:flex;flex-wrap:wrap;gap:.5rem}
+.wf-summary{display:none;margin-top:1rem;border:2px solid #171717;border-radius:16px;padding:1rem;background:#fffdf4;color:#171717;white-space:pre-wrap;line-height:1.5}
+.wf-summary.show{display:block}
+.wf-social{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.wf-social a{display:inline-flex;align-items:center;min-height:48px;padding:.65rem 1rem;border-radius:999px;background:#171717;color:#fff;text-decoration:none;font-weight:800}
+.wf-social a.wf-alt{background:#fff;color:#171717;border:1.5px solid #171717}
+.wf-steps{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.55rem}
+.wf-steps li{border-left:5px solid rgba(0,0,0,.18);padding:.55rem .8rem;background:rgba(255,255,255,.75);color:#171717;border-radius:0 12px 12px 0}
+.wf-steps li.on{border-left-color:#171717;font-weight:800}
+.wf-note{border:1.5px solid currentColor;border-radius:16px;padding:1rem;line-height:1.5}
+.wf-lockdown{margin:1.2rem 0;border:3px solid #b00020;border-radius:18px;padding:1.1rem;background:#fff8f8;color:#171717;text-align:left}
+.wf-lockdown h3{margin:.2rem 0 .7rem;color:#8f001a}.wf-lockdown h4{margin:1rem 0 .35rem}
+.wf-lockdown ul{margin:.3rem 0 .8rem;padding-left:1.25rem}.wf-lockdown li{line-height:1.5;margin:.3rem 0}
+.wf-queue{display:grid;gap:.6rem}.wf-queue article{border:1px solid rgba(0,0,0,.25);border-radius:14px;padding:.8rem;background:#fff}
+</style>
 </head>
 <body>
 <div id="scrollProgress" aria-hidden="true"></div>
@@ -265,7 +307,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 <!-- MENU -->
 <section id="menu"><div class="wrap">
 <p class="kicker reveal">The board</p>
-<h2 class="reveal">What we pour <em>&amp; bake</em></h2>
+<h2 class="reveal">What we pour <em>&amp; bake</em></h2><!-- WF-LOCKDOWN-V6-OWNER --><section class="wf-lockdown" aria-label="Workflow and social lockdown">
+<p class="wf-demo-tag">Lockdown · read before pitching</p><h3>Social audit + workflow leak</h3>
+<p><strong>Social:</strong> IG @boulevard.venice ~10K (high); bio-link/DM unknown. Google ~4.6–4.7★/~100, Yelp 29 reviews/61 photos, free Wi-Fi/dogs/patio amenities. FB/TikTok/Nextdoor: no verified handle found — never invent one.</p><p><strong>Workflow leak:</strong> Official /menu (priced) + /about-us (daily 6:30am–4pm, info@blvd.cafe) EXIST. Leak is the layer on top: no order-ahead, no public phone found, events = bare email, no wifi/work/patio/parking answers on official site, thin review volume.</p>
+<h4>SAY THIS</h4><ul><li>“IG's doing the heavy lifting — ~10K, patio/DJ/pop-ups work.”</li><li>“Menu and hours are on the site now; missing layer is order-ahead, events intake instead of just an email, and patio/wifi/parking answers people search for.”</li><li>Wifi + laptop welcome + patio + dogs are verified selling points the official site never mentions.</li></ul><h4>NEVER SAY</h4><ul><li>“No website / no menu / no hours” — false now.</li><li>Any FB/TikTok handle, wifi password/speed, phone, loyalty, catering packages, Square-as-fact, payment policy.</li><li>Exact review counts; co-founder roles beyond Billy = co-founder.</li></ul><h4>ASK</h4><ul><li>Bio link — where does it point today? (Check in lot first.)</li><li>POS — Square? Order-ahead plug in or simple intake?</li><li>Wifi/work policy — laptop limits, outlets, password at counter?</li><li>Parking lot rules — customer-only, time limit, validation?</li><li>Who reads info@blvd.cafe; pop-up/patio terms; want a qualifying form?</li><li>Any loyalty today; would a prepaid Patio Pass fit?</li><li>Public phone wanted, or deliberately none?</li></ul>
+<h4>Parking / arrival check</h4><p>Lot adjacent per reviews; Abbot Kinney metered/permit side streets. Arrive off-peak (~9:30–11 or early afternoon; closes 4pm). Check IG bio link + door signage before entering.</p></section>
 <p class="sub reveal">The highlights regulars come back for — finally on a page, not buried in a feed. Full board in store; ask what's fresh today.</p>
 <div class="menu">
 <article class="card reveal"><figure><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=900&auto=format&fit=crop" alt="Espresso latte with rosetta art at a Venice coffee shop on Abbot Kinney" width="900" height="600" loading="lazy" decoding="async"><span class="badge-pop">Start here</span><figcaption>Espresso</figcaption></figure>
@@ -354,7 +400,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 <p class="kicker reveal">Visit</p><h2 class="reveal">Find the sun</h2>
 <div class="visit">
 <div class="vcard reveal"><h3>📍 2321 Abbot Kinney Blvd</h3><p>Venice, CA 90291 — patio seating out front, boulevard going by.</p></div>
-<div class="vcard reveal"><h3>🕡 Thursday 6:30am–4pm</h3><p>Early enough for first light, late enough for a slow afternoon. Some listings show a 6am open — check Instagram to confirm, and for other days' hours.</p></div>
+<div class="vcard reveal"><h3>🕡 Thursday 6:30am–4pm</h3><p>Early enough for first light, late enough for a slow afternoon. Official site: open every day 6:30am–4pm. Some aggregators still show 6:00 — listing drift to fix, not the quote.</p></div>
 <div class="vcard reveal"><h3>📷 @boulevard.venice</h3><p>~10K followers, daily life from the bar. <a href="https://instagram.com/boulevard.venice" target="_blank" rel="noopener"><b>Follow along →</b></a></p></div>
 </div>
 <div class="utility-row reveal"><a class="btn primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=2321+Abbot+Kinney+Blvd+Venice+CA+90291" target="_blank" rel="noopener">Get directions →</a><button class="btn ghost share-btn" type="button">Share Boulevard</button><span class="share-msg" aria-live="polite"></span></div>
@@ -376,12 +422,32 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 <p>Order ahead, skip the line, stay for the sun. Or follow the daily ritual on Instagram.</p>
 <div class="ctas"><a class="btn sun" href="#order">Order ahead →</a><a class="btn ghost" href="https://instagram.com/boulevard.venice" target="_blank" rel="noopener">@boulevard.venice</a></div>
 </div></div></section>
-</main>
+<!-- WF-LOCKDOWN-V6 --><section class="wf" id="workflow-social" aria-label="Workflow and social upgrade"><div class="wf-wrap">
+<p class="wf-k">Patio · work · order-ahead concept</p><h2>The patio is the office. <em>Order ahead is the upgrade.</em></h2><p class="wf-lede">Official menu + hours already live on Boulevard's site — this demo adds the layer on top. Demo only: no order is sent, no payment taken.</p><div class="wf-grid"><article class="wf-card"><span class="wf-demo-tag">Concept mock · not live ordering</span>
+<h3>Order ahead, skip the line</h3><form class="wf-demo-form wf-form">
+<label>Name<input name="Name" autocomplete="name"></label><label>Mobile<input name="Mobile" type="tel"></label>
+<label>Items<textarea name="Items" placeholder="e.g. Flat white + matcha — from the official menu"></textarea></label>
+<label>Pickup time<input name="Pickup time" type="time"></label>
+<button class="wf-btn" type="submit">Preview order-ahead request — demo</button><div class="wf-summary"></div></form>
+<p>Live version plugs into whatever POS Billy confirms — this mock claims no integration.</p></article>
+<article class="wf-card"><h3>Patio / work / Wi-Fi</h3>
+<p><strong>Big shaded patio, couches, dogs welcome. Free Wi-Fi — bring a laptop, regulars work here.</strong> Parking lot next door. Open <strong>every day 6:30am–4pm</strong> (official site).</p>
+<p>Wi-Fi password / laptop policy: ask at the counter — not published here until Billy confirms the house rules.</p>
+<h3>Patio Pass — an idea to ask about</h3><p>A prepaid regulars' pass (for example 10 drinks) is a <strong>concept for Billy to approve</strong>, not an existing product. Price and terms would be his call — would it fit the vibe, or cheapen it?</p></article></div>
+<div class="wf-grid"><article class="wf-card"><span class="wf-demo-tag">Concept · events intake</span><h3>Pop-ups, patio bookings &amp; group orders</h3>
+<p>Today events go to a bare email. This form would qualify the ask first, then route to <strong>info@blvd.cafe</strong>.</p>
+<form class="wf-demo-form wf-form"><label>Type<select name="Event type"><option>Pop-up</option><option>Patio booking</option><option>Group order</option><option>Partnership</option></select></label>
+<label>Date<input name="Date" type="date"></label><label>Headcount<input name="Headcount" type="number" min="1"></label>
+<label>Contact<input name="Contact" placeholder="Name + email or mobile"></label><label>Notes<textarea name="Notes"></textarea></label>
+<button class="wf-btn" type="submit">Preview events request — demo</button><div class="wf-summary"></div></form></article>
+<article class="wf-card"><h3>Menu, hours &amp; reviews</h3><p>Priced menu and daily 6:30am–4pm hours are on the official site. Follow patio mornings and pop-ups at <strong>@boulevard.venice</strong>.</p>
+<div class="wf-social"><a class="" href="https://www.boulevardcoffeevenice.com/menu" target="_blank" rel="noopener">Official menu ↗</a><a class="wf-alt" href="https://www.boulevardcoffeevenice.com/about-us" target="_blank" rel="noopener">About / hours / events email ↗</a><a class="wf-alt" href="https://www.instagram.com/boulevard.venice/" target="_blank" rel="noopener">Instagram @boulevard.venice ↗</a><a class="wf-alt" href="https://www.google.com/search?q=Boulevard+Coffee+2321+Abbot+Kinney+Venice+reviews" target="_blank" rel="noopener">Review on Google (search) ↗</a></div>
+<p>Review button opens a Google search until Billy supplies/claims the direct review link — no fake place link.</p></article></div></div></section></main>
 
 <footer><div class="wrap">
 <b>Boulevard Coffee</b>
 <p>2321 Abbot Kinney Blvd, Venice, CA 90291 · Thu 6:30am–4pm · <a href="https://instagram.com/boulevard.venice" target="_blank" rel="noopener">@boulevard.venice</a> · Co-founded by Billy Meakes</p>
-<p style="font-size:.92rem">Demo concept by Paul — a possible website for Boulevard Coffee, replacing a site made of two screenshot images (everything real buried on Instagram) with a findable menu, hours, and order-ahead / catering intake. Not the live site; details should be confirmed with the business before launch. No prices or phone number are shown because they weren't reliably verified.</p>
+<p style="font-size:.92rem">Demo concept by Paul — a possible website for Boulevard Coffee, adding order-ahead, events intake, and patio/wifi answers on top of the official priced menu + daily 6:30am–4pm hours / catering intake. Not the live site; details should be confirmed with the business before launch. No prices or phone number are shown because they weren't reliably verified.</p>
 <p class="credits">Photos: Unsplash (concept imagery, not Boulevard's own) — cafe interior, latte art, matcha, smoothies, croissants.</p>
 <button class="owner-open" type="button" id="ownerOpen">Owner view — for Billy →</button>
 </div></footer>
@@ -392,12 +458,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 <p class="kicker">Owner view · Boulevard Coffee</p>
 <h2 id="ownerTitle">Billy, here's the idea</h2>
 <h3>The trouble</h3>
-<p>Your site right now is two screenshot images — no menu, no hours, no ordering, no text for Google to find. Everything real is buried on Instagram, so a new customer on Abbot Kinney has to scroll a feed just to learn if you're open Thursday or what you pour. ~10K followers and 4.7★ from ~100 reviews, and the front door online says almost nothing.</p>
+<p>Correction 2026-12-16: official priced menu + daily 6:30am–4pm exist; gap is order-ahead/events/patio-wifi layer. Everything real is buried on Instagram, so a new customer on Abbot Kinney has to scroll a feed just to learn if you're open Thursday or what you pour. ~10K followers and 4.7★ from ~100 reviews, and the front door online says almost nothing.</p>
 <h3>The fix</h3>
 <p>Menu, Thursday hours and order-ahead in five seconds, on one page: espresso, matcha, smoothies and house-made pastries up front, a tap-to-build order card so regulars skip the line, and a catering/events intake for the bigger orders that currently have nowhere to land.</p>
 <h3>Launch list</h3>
 <ul>
-<li>Confirm the real menu, prices, and hours for every day (only Thu 6:30am–4pm is verified here; some listings say 6am — your call which is right).</li>
+<li>Confirm the real menu, prices, and hours for every day (official daily 6:30am–4pm; aggregator 6:00 listings are drift to correct).</li>
 <li>Swap the concept photos for Boulevard's own — patio, bar, pastries.</li>
 <li>Pick where requests land: an inbox or form you actually check (no phone number is shown, because none was reliably verified).</li>
 <li>Point the Instagram bio link and Google listing at this page.</li>
@@ -410,12 +476,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 <p>No revenue figure is claimed here — multiply those example counts by your real average ticket, which only you know.</p>
 </div>
 <h3>Verified 2026-12-16 — competitor gap</h3>
-    <p><strong>Verdict: THIN live site (confidence high)</strong> &mdash; boulevardcoffeevenice.com is two Jan-2025 screenshot images, no menu/hours/phone/order text. No online ordering was found anywhere; a Square POS appears in your own pop-up post, so this page is built to plug into what you likely already run, not replace it. Menu prices from aggregators are unverified until you confirm them.</p>
+    <p><strong>Verdict (corrected 2026-12-16): official site has priced /menu + /about-us daily 6:30am–4pm + info@blvd.cafe.</strong> Gap = order-ahead, events intake, patio/wifi/parking answers, review volume. POS/payment/wifi policy = ASK Billy, never claim.</p>
     <ul>
       <li><strong>Top competitor gaps:</strong> Intelligentsia (Toast order-ahead + group box), Alfred (app order-ahead), Menotti&rsquo;s (bean subscription + DoorDash), Groundwork (rewards/subscriptions) all let people order or join online. Boulevard is the only one of the set with none of it.</li>
       <li><strong>Copy:</strong> order-ahead + office coffee box, bean/merch subscription, phone-number loyalty. <strong>Innovate:</strong> Patio Pass prepaid regulars&rsquo; tab, Saturday pop-up calendar + vendor intake, canned-smoothie pre-order drops.</li>
       <li><strong>Deeper system path:</strong> Now page + order-ahead/catering forms + listing/phone fix &rarr; Next loyalty, review engine, Saturday text list &rarr; Later subscriptions/Patio Pass and a catering pipeline.</li>
-      <li><strong>Corrected opener/close:</strong> &ldquo;your instagram&rsquo;s doing all the work &mdash; the website&rsquo;s just two screenshots, no menu or order-ahead &mdash; so i mocked up the page. want to see it?&rdquo; Close: put the real menu/photos live and wire order-ahead, or not really?</li>
+      <li><strong>Corrected opener/close:</strong> &ldquo;your instagram&rsquo;s doing the heavy lifting &mdash; menu and hours are on the site now, so i mocked up the layer on top: order-ahead, events intake, patio/wifi answers. want to see it?&rdquo; Close: put the real menu/photos live and wire order-ahead, or not really?</li>
     </ul>
     <p class="owner-close-line">Want me to put your real menu and photos on this and launch it? — Paul</p>
 </div></div>
@@ -601,7 +667,7 @@ updateBuilder();
  var el=document.getElementById('thuStatus');if(!el)return;
  var now=new Date(),mins=now.getHours()*60+now.getMinutes(),txt;
  if(now.getDay()!==4){txt='Thu hours 6:30am–4pm · other days: check @boulevard.venice';}
- else if(mins<390){txt='Thu: opens 6:30am today (some listings say 6am — check Instagram)';}
+ else if(mins<390){txt='Thu: opens 6:30am today (official daily hours)';}
  else if(mins<960){txt='Thu: open now until 4pm · 2321 Abbot Kinney';}
  else{txt='Thu: closed for today · Thu hours 6:30am–4pm · other days on Instagram';}
  el.innerHTML='<i aria-hidden="true"></i>'+txt;
@@ -647,4 +713,67 @@ if(new URLSearchParams(location.search).get('owner')==='1')openOwner();
 })();
 </script>
 <script defer src="/assets/physics.js" data-physics="boulevard-coffee"></script>
+
+<script id="wf-lockdown-js">
+(function(){
+document.querySelectorAll('[data-wf-upload]').forEach(function(group){
+ var slots=[].slice.call(group.querySelectorAll('.wf-slot'));
+ var counter=group.querySelector('.wf-counter');
+ function update(){var n=slots.filter(function(s){return s.classList.contains('has')}).length;if(counter)counter.textContent=n+' of '+slots.length+' added';group.dataset.count=n;}
+ slots.forEach(function(slot){
+  var input=slot.querySelector('input[type=file]'),img=slot.querySelector('img'),rm=slot.querySelector('.wf-remove');
+  slot.addEventListener('click',function(e){if(e.target!==rm&&e.target!==input)input.click();});
+  input.addEventListener('change',function(){var f=input.files&&input.files[0];if(!f)return;if(img.dataset.url)URL.revokeObjectURL(img.dataset.url);var u=URL.createObjectURL(f);img.dataset.url=u;img.src=u;img.alt=f.name;slot.classList.add('has');slot.dataset.name=f.name;update();});
+  if(rm)rm.addEventListener('click',function(e){e.stopPropagation();input.value='';img.removeAttribute('src');slot.classList.remove('has');delete slot.dataset.name;update();});
+ });update();
+});
+document.querySelectorAll('.wf-chips').forEach(function(g){
+ g.addEventListener('click',function(e){var b=e.target.closest('.wf-chip');if(!b)return;
+  if(g.dataset.single){g.querySelectorAll('.wf-chip').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');g.dataset.value=b.textContent.trim();}
+  else b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');});
+});
+document.querySelectorAll('[data-wf-cal]').forEach(function(cal){
+ var closed=(cal.dataset.closed||'').split(',').filter(Boolean).map(Number);
+ var days=parseInt(cal.dataset.days||'14',10),slots=(cal.dataset.slots||'9:00 AM,11:00 AM,2:00 PM').split(',');
+ var grid=document.createElement('div');grid.className='wf-cal';var times=document.createElement('div');times.className='wf-times';
+ var out=document.createElement('p');out.className='wf-counter';out.textContent='Demo calendar — not live availability. Pick a preferred day.';
+ var names=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],mons=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ for(var i=1;i<=days;i++){var d=new Date();d.setDate(d.getDate()+i);(function(d){
+  var b=document.createElement('button');b.type='button';b.className='wf-day';b.setAttribute('aria-pressed','false');
+  var isClosed=closed.indexOf(d.getDay())>-1;
+  b.innerHTML=names[d.getDay()]+'<small>'+mons[d.getMonth()]+' '+d.getDate()+(isClosed?' · Closed':'')+'</small>';
+  if(isClosed)b.disabled=true;
+  b.addEventListener('click',function(){grid.querySelectorAll('.wf-day').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
+   cal.dataset.selected=names[d.getDay()]+' '+mons[d.getMonth()]+' '+d.getDate();times.innerHTML='';
+   slots.forEach(function(s){var t=document.createElement('button');t.type='button';t.className='wf-chip';t.setAttribute('aria-pressed','false');t.textContent=s;
+    t.addEventListener('click',function(){times.querySelectorAll('.wf-chip').forEach(function(x){x.setAttribute('aria-pressed','false')});t.setAttribute('aria-pressed','true');cal.dataset.selected=names[d.getDay()]+' '+mons[d.getMonth()]+' '+d.getDate()+' · '+s;out.textContent='Preferred (demo): '+cal.dataset.selected;});
+    times.appendChild(t);});
+   out.textContent='Preferred day (demo): '+cal.dataset.selected+' — now pick a time window.';});
+  grid.appendChild(b);})(d);}
+ cal.appendChild(grid);cal.appendChild(times);cal.appendChild(out);
+});
+document.querySelectorAll('[data-wf-stepper]').forEach(function(box){
+ var items=[].slice.call(box.querySelectorAll('.wf-steps li'));var idx=0;
+ function paint(){items.forEach(function(li,i){li.classList.toggle('on',i<=idx)});box.dataset.state=items[idx]?items[idx].textContent.trim():'';}
+ var next=box.querySelector('[data-wf-next]'),reset=box.querySelector('[data-wf-reset]');
+ if(next)next.addEventListener('click',function(){idx=Math.min(idx+1,items.length-1);paint();});
+ if(reset)reset.addEventListener('click',function(){idx=0;paint();});paint();
+});
+document.querySelectorAll('.wf-demo-form').forEach(function(form){
+ form.addEventListener('submit',function(e){e.preventDefault();
+  var lines=['DEMO ONLY — nothing was sent.',''];
+  form.querySelectorAll('input,select,textarea').forEach(function(f){
+   if(f.type==='file'||!f.name)return;var v=(f.value||'').trim();if(v)lines.push(f.name+': '+v);});
+  var root=form.closest('.wf')||form.parentElement;
+  root.querySelectorAll('.wf-chips').forEach(function(g){var vals=[].slice.call(g.querySelectorAll('.wf-chip[aria-pressed="true"]')).map(function(x){return x.textContent.trim()});if(vals.length)lines.push((g.dataset.label||'Choices')+': '+vals.join(', '));});
+  root.querySelectorAll('[data-wf-cal]').forEach(function(c){if(c.dataset.selected)lines.push('Preferred time (demo): '+c.dataset.selected);});
+  root.querySelectorAll('[data-wf-upload]').forEach(function(g){var names=[].slice.call(g.querySelectorAll('.wf-slot.has')).map(function(s){return s.dataset.name||'photo'});lines.push((g.dataset.label||'Photos')+': '+(names.length?names.join(', '):'none added'));});
+  root.querySelectorAll('[data-wf-stepper]').forEach(function(s){if(s.dataset.state)lines.push('Status demo: '+s.dataset.state);});
+  var dl=form.querySelector('[data-wf-deadline]');
+  if(dl&&dl.value){var days=Math.ceil((new Date(dl.value+'T12:00:00')-new Date())/86400000);lines.push('Days to deadline: '+days+(days<=7?' — URGENT RESCUE flag':days<=14?' — RUSH flag':''));}
+  var sum=form.querySelector('.wf-summary');if(sum){sum.textContent=lines.join('\n');sum.classList.add('show');sum.scrollIntoView({behavior:'smooth',block:'nearest'});}
+ });
+});
+})();
+</script>
 </body></html>
