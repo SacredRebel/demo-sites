@@ -223,7 +223,207 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .wf-queue{display:grid;gap:.6rem}.wf-queue article{border:1px solid rgba(0,0,0,.25);border-radius:14px;padding:.8rem;background:#fff}
 </style>
 <link rel="stylesheet" href="/assets/present.css">
-</head>
+
+<style id="v7-future">
+/* V7 FUTURE — atelier editorial. Thread, tape, chalk, brass. No glass, no pills, no gradients. */
+:root{--navy:#0a1220;--navy2:#0e1a2e;--chalk:#f4eee1;--paper:#f7f2e7;--gold:#b08d4f;--gold2:#d8bc82;--ink:#131c2c;--mut:#5d6472;--line:rgba(244,238,225,.18);--ease:cubic-bezier(.16,1,.3,1);--p-bg:#0a1220;--p-fg:#f4eee1;--p-accent:#d8bc82}
+body{background:var(--paper);letter-spacing:-.006em}
+body::before{display:none}
+.wrap{width:min(1240px,100% - 3rem)}
+::selection{background:var(--gold);color:#fff}
+.eyebrow{font-size:.66rem;font-weight:700;letter-spacing:.34em}
+main{counter-reset:folio}
+main section .head .eyebrow::before{counter-increment:folio;content:"0" counter(folio) "  ·  ";color:var(--gold)}
+.folio{display:flex;justify-content:space-between;gap:2rem;padding:1.5rem 0 0;font-size:.64rem;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:rgba(244,238,225,.55);border-bottom:1px solid var(--line);padding-bottom:1rem}
+.folio span:last-child{color:var(--gold2)}
+/* tape + header */
+.tape{height:14px;opacity:.85}.tape i{display:none}
+header{background:var(--navy);backdrop-filter:none;border-bottom:1px solid rgba(176,141,79,.45)}
+.nav{padding:1rem 0}
+.mark{border-radius:2px;border:1px solid var(--gold);width:44px;height:44px}
+.brand b{font-size:1.35rem;letter-spacing:-.02em}.brand span{font-size:.6rem;letter-spacing:.3em}
+.links{font-size:.82rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.links a{padding-bottom:4px;border-bottom:1px solid transparent;transition:border-color .4s var(--ease),color .4s}
+.links a:hover{border-color:var(--gold);color:var(--gold2)}
+/* buttons: rectangular, quiet */
+.btn{border-radius:2px;padding:1rem 1.6rem;font-weight:700;font-size:.92rem;letter-spacing:.04em;box-shadow:none;transition:background .45s var(--ease),color .45s var(--ease),border-color .45s var(--ease),transform .45s var(--ease)}
+.btn::after{display:none}
+.btn:hover{transform:translateY(-1px)}
+.gold{background:var(--gold);color:#0a1220}.gold:hover{background:var(--gold2)}
+.ghost{border:1px solid rgba(244,238,225,.42);background:transparent}.ghost:hover{border-color:var(--gold2);color:var(--gold2)}
+.dark{background:var(--navy);color:var(--chalk)}
+/* hero */
+.hero{background:var(--navy)}
+.hero::after{inset:0;border:0;border-radius:0;background:radial-gradient(70% 55% at 82% 0%,rgba(176,141,79,.14),transparent 62%)}
+.hero-grid{gap:3.5rem;padding:4rem 0 6.5rem;align-items:end}
+h1{font-size:clamp(3.4rem,9vw,7.4rem);line-height:.92;letter-spacing:-.035em;font-weight:560;margin:1.6rem 0 1.8rem}
+h1 em{color:var(--gold2);font-weight:500}
+.lede{font-size:1.08rem;line-height:1.72;color:#d9d0ba;max-width:32rem}
+.cta{gap:.6rem;margin:2.4rem 0 1.4rem}
+.micro-yes{color:rgba(244,238,225,.62);font-weight:500;font-size:.88rem;margin:0 0 2rem}
+.proof{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem 2rem;border-top:1px solid var(--line);padding-top:1.4rem;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;color:rgba(244,238,225,.62)}
+.proof span{background:none;border:0;border-radius:0;padding:0}
+.proof b{color:var(--chalk);font-family:Fraunces,serif;font-size:1.25rem;letter-spacing:0;text-transform:none}
+.stars{color:var(--gold2);font-size:.72rem}
+.status-pill{text-transform:none;letter-spacing:0}
+.hero-img{border:0;border-radius:2px;padding:0;background:none;transform:none;overflow:visible}
+.hero-img .ph{border-radius:2px;aspect-ratio:4/5}
+.hero-img img,.card img,.strip img,.garment-visual img{filter:saturate(.8) contrast(1.07) sepia(.14) brightness(.98)}
+.chalk-card{left:-3rem;right:auto;bottom:2.5rem;max-width:21rem;background:var(--chalk);border-radius:0;border-left:3px solid var(--gold);padding:1.4rem 1.6rem;transform:none;box-shadow:24px 24px 0 rgba(0,0,0,.28)}
+.chalk-card b{font-size:1.35rem;letter-spacing:-.02em}.chalk-card span{font-size:.9rem;line-height:1.6}
+.thread{opacity:.55;height:52px}
+/* marquee -> folio strip */
+.marquee{background:var(--chalk);color:var(--ink);border-block:1px solid rgba(19,28,44,.16);padding:.9rem 0}
+.track{animation-duration:46s;font-size:.78rem;font-family:Inter,sans-serif;font-weight:700;letter-spacing:.28em;text-transform:uppercase}
+.track span{padding:0 2rem}
+/* sections */
+section{padding:clamp(5.5rem,11vw,9rem) 0}
+.head{max-width:46rem;margin-bottom:3.5rem}
+.head .eyebrow{color:#8a6a2f}
+h2{font-size:clamp(2.6rem,6.4vw,4.7rem);line-height:.97;letter-spacing:-.032em;font-weight:560;margin:1.1rem 0 1.2rem}
+.head p{font-size:1.02rem;line-height:1.72;max-width:36rem}
+.reveal{transform:translateY(18px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+@media(min-width:980px){
+ .hero-grid{grid-template-columns:1.12fr .88fr;padding:5rem 0 7.5rem}
+ .hero-img{margin:0 0 -3rem}
+ #work .head{margin-left:34%}
+ .steps-sec .head{margin-left:12%}
+ #visit .head{margin-left:22%}
+}
+/* trouble */
+.trouble{background:var(--navy)}
+.trouble::before{content:"G&V";right:-1rem;top:-3.5rem;font-family:Fraunces,serif;font-style:italic;font-size:15rem;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px rgba(244,238,225,.09);transform:none}
+.t-grid{gap:0}
+.t-card{border:1px solid var(--line);border-radius:2px;background:transparent;padding:2.6rem;transition:none}
+.t-card:hover{transform:none;background:transparent}
+.t-card:last-child{background:var(--chalk);color:var(--ink);border-color:var(--chalk)}
+.t-card:last-child p{color:var(--mut)}.t-card:last-child .k{color:#8a6a2f}
+.t-card .k{font-size:.64rem;letter-spacing:.32em}
+.t-card h3{font-size:clamp(1.8rem,3.4vw,2.5rem);line-height:1.02;letter-spacing:-.025em;font-weight:560;margin:1.2rem 0 1rem}
+.t-card p{line-height:1.72}
+.arrow{color:var(--gold);padding:1rem}
+@media(min-width:720px){.t-card:last-child{transform:translateY(2.5rem)}.t-grid{padding-bottom:2.5rem}}
+/* work: asymmetric editorial grid */
+.cards{gap:1.5rem}
+.card{background:#fffdf7;border:1px solid rgba(19,28,44,.14);border-radius:2px;transition:border-color .5s var(--ease)}
+.card::after{display:none}
+.card:hover{transform:none;box-shadow:none;border-color:rgba(138,106,47,.6)}
+.card.featured{outline:0;box-shadow:none}
+.card .ph{aspect-ratio:16/11}
+.card img{transition:transform 1.2s var(--ease)}
+.card:hover img{transform:scale(1.045)}
+.card .body{padding:1.9rem}
+.card h3{font-size:1.85rem;letter-spacing:-.025em;font-weight:560;margin-bottom:.7rem}
+.card p{line-height:1.68}
+.badge{top:0;left:0;background:var(--navy);color:var(--gold2);border:0;border-radius:0;padding:.55rem .9rem;font-size:.62rem;letter-spacing:.28em}
+.tag{border-top:1px solid rgba(19,28,44,.16);padding-top:.9rem;display:block;font-size:.64rem;letter-spacing:.28em}
+.card .go{color:#8a6a2f;font-size:.88rem;letter-spacing:.03em}
+@media(min-width:980px){
+ .cards{grid-template-columns:repeat(12,1fr)}
+ .card:nth-child(1){grid-column:1/8}.card:nth-child(1) .ph{aspect-ratio:16/10}
+ .card:nth-child(2){grid-column:8/13;margin-top:5rem}
+ .card:nth-child(3){grid-column:1/6}
+ .card:nth-child(4){grid-column:6/13;margin-top:3.5rem}.card:nth-child(4) .ph{aspect-ratio:16/8}
+}
+.strip{gap:1.5rem;margin-top:3rem!important}
+.strip figure{border-radius:2px}
+.strip figcaption{left:0;bottom:0;background:var(--navy);border-radius:0;padding:.6rem 1rem;font-size:.64rem;letter-spacing:.26em}
+/* steps */
+.steps-sec{background:#0d1017}
+.steps{gap:2.5rem}.steps::before{border-color:rgba(176,141,79,.4)}
+.step{border-top:1px solid var(--line);padding-top:1.6rem}
+.num{width:auto;height:auto;border:0;border-radius:0;background:none;font-size:2.6rem;font-style:italic;color:var(--gold2);place-items:start start;transition:none}
+.step:hover .num{transform:none;background:none;color:var(--gold2)}
+.step h3{font-size:1.6rem;letter-spacing:-.02em;font-weight:560}
+.step p{line-height:1.7}
+@media(min-width:980px){.step:nth-child(2){transform:translateY(2rem)}.step:nth-child(3){transform:translateY(4rem)}.steps{padding-bottom:4rem}.steps::before{display:none}}
+/* quote form */
+.aside{border:0;border-left:1px solid rgba(138,106,47,.55);background:transparent;border-radius:0;padding:.4rem 0 .4rem 1.8rem}
+.aside h3{font-size:1.9rem;letter-spacing:-.025em;font-weight:560;line-height:1.05}
+.aside li,.aside p{line-height:1.7}
+.pill{background:transparent;border:0;border-bottom:1px solid var(--gold);border-radius:0;padding:0 0 .35rem;color:#8a6a2f;font-size:.64rem;letter-spacing:.3em}
+form{background:var(--navy);border-radius:2px;padding:clamp(1.8rem,4vw,3rem);box-shadow:20px 20px 0 rgba(176,141,79,.22)}
+form::after{display:none}
+form h3{font-size:2.3rem;letter-spacing:-.03em;font-weight:560}
+.f-sub{line-height:1.65}
+legend{font-size:.66rem;letter-spacing:.3em}
+.progress p{font-size:.8rem;letter-spacing:.04em}
+.bar{height:2px;border:0;border-radius:0;background:rgba(244,238,225,.16)}
+.bar i{border-radius:0;background:var(--gold)}
+.chips{gap:.5rem}
+.chip span{border:1px solid rgba(244,238,225,.32);border-radius:2px;padding:.78rem 1.05rem;font-weight:600;font-size:.88rem;transition:background .4s var(--ease),color .4s,border-color .4s}
+.chip:hover span{transform:none;border-color:var(--gold2)}
+.chip input:checked+span{background:var(--gold);border-color:var(--gold);color:#0a1220;box-shadow:none}
+.chip.hot span{border-style:solid;border-color:rgba(216,188,130,.7)}
+.garment-visual{border:1px solid var(--line);border-radius:2px;background:transparent;padding:.9rem}
+.garment-visual .gv-ph{border-radius:2px}
+.field label{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.hint{text-transform:none;letter-spacing:0}
+input[type=text],input[type=tel],input[type=date],textarea{border:1px solid rgba(244,238,225,.3);background:rgba(244,238,225,.04);border-radius:2px;padding:1rem;transition:border-color .4s var(--ease),background .4s}
+input:focus,textarea:focus{border-color:var(--gold2);background:rgba(244,238,225,.07);box-shadow:0 1px 0 var(--gold2)}
+.upload{border:1px dashed rgba(216,188,130,.65);border-radius:2px;padding:2.2rem 1.4rem}
+.upload:hover,.upload.drag{transform:none;background:rgba(176,141,79,.08)}
+.preview img{border-radius:2px;border:1px solid var(--gold);transform:none}
+.preview button{border-radius:2px}
+.toggle{border:1px solid var(--line);border-radius:2px;padding:1.1rem 1.2rem}
+.toggle.on{background:rgba(176,141,79,.1)}
+.switch i{border-radius:2px}.switch i::after{border-radius:2px}
+.countdown{border:1px solid var(--line);border-radius:2px}
+.submit{text-transform:uppercase;letter-spacing:.14em;font-size:.86rem;padding:1.2rem}
+.note{font-size:.78rem;letter-spacing:.04em}
+.success{border:1px solid var(--ok);border-radius:2px;background:#eef3ec}
+/* visit */
+.visit{background:var(--navy)}
+.v-grid{gap:4rem}
+.info{gap:0}
+.info-card{border:0;border-top:1px solid var(--line);border-radius:0;padding:1.5rem 0;transition:none}
+.info-card:hover{transform:none;background:transparent}
+.info-card b{font-size:.68rem;font-family:Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold2);margin-bottom:.6rem}
+.info-card span{color:#d9d0ba;line-height:1.65}
+details{border-bottom:1px solid var(--line);padding:1.4rem 0}
+summary{font-size:1.35rem;font-weight:560;letter-spacing:-.015em}
+details p{line-height:1.72}
+/* final */
+.final{text-align:left;padding:clamp(6rem,12vw,10rem) 0}
+.final .wrap{max-width:1240px}
+.final h2{font-size:clamp(3.2rem,9vw,7rem);line-height:.94;letter-spacing:-.035em}
+.final p{margin:0 0 2.4rem;line-height:1.72}
+footer{background:#070d18;padding:4rem 0 8rem}
+.demo{border:1px solid rgba(244,238,225,.22);border-radius:2px;padding:1.4rem;line-height:1.7}
+.sticky{border-radius:2px;background:var(--navy);border:1px solid rgba(176,141,79,.5);backdrop-filter:none;box-shadow:0 18px 44px rgba(0,0,0,.35);padding:.45rem}
+.sticky .btn{border-radius:2px}
+/* workflow + owner */
+.wf{background:var(--paper);padding:clamp(5rem,10vw,8rem) 1.5rem;border-top:1px solid rgba(19,28,44,.14)}
+.wf .wf-k{font-size:.66rem;letter-spacing:.32em;color:#8a6a2f}
+.wf h2{letter-spacing:-.03em;font-weight:560}
+.wf-card{background:#fffdf7;border:1px solid rgba(19,28,44,.16);border-radius:2px;box-shadow:none;padding:2rem}
+.wf-demo-tag{background:var(--navy);color:var(--gold2);border-radius:0;padding:.4rem .7rem;font-size:.62rem;letter-spacing:.26em}
+.wf-form input,.wf-form select,.wf-form textarea{border:1px solid rgba(19,28,44,.3);border-radius:2px;padding:.95rem}
+.wf-btn{border-radius:2px;background:var(--navy);text-transform:uppercase;letter-spacing:.12em;font-size:.82rem;padding:1.05rem 1.4rem}
+.wf-btn2{background:transparent;border:1px solid var(--navy)}
+.wf-chip{border:1px solid rgba(19,28,44,.35);border-radius:2px;font-weight:600}
+.wf-chip[aria-pressed="true"]{background:var(--navy)}
+.wf-slot{border:1px dashed rgba(138,106,47,.65);border-radius:2px;background:#fbf7ec;min-height:148px}
+.wf-slot img{border-radius:2px}
+.wf-day{border:1px solid rgba(19,28,44,.28);border-radius:2px;background:#fffdf7}
+.wf-day[aria-pressed="true"]{background:var(--navy)}
+.wf-summary{border:1px solid var(--navy);border-radius:2px;background:#fbf7ec}
+.wf-social a{border-radius:2px;background:var(--navy);font-weight:700;font-size:.88rem}
+.wf-social a.wf-alt{background:transparent;border:1px solid var(--navy)}
+.wf-steps li{border-left:1px solid rgba(19,28,44,.25);background:transparent;border-radius:0}
+.wf-steps li.on{border-left:2px solid var(--gold)}
+.wf-lockdown{border:1px solid #8f001a;border-radius:2px}
+.owner-overlay{background:rgba(5,9,17,.88);backdrop-filter:none}
+.owner-card{background:var(--navy);border:1px solid rgba(176,141,79,.5);border-radius:2px;box-shadow:none;padding:clamp(1.8rem,4vw,3rem)}
+.owner-box{border:1px solid var(--line);border-radius:2px;background:transparent}
+.owner-box:hover{transform:none}
+.example-tag{border-radius:0;background:var(--gold);font-size:.62rem;letter-spacing:.24em}
+.owner-close{border-radius:2px;border:1px solid var(--gold)}
+.present-open-btn{border-radius:2px!important;text-transform:uppercase;letter-spacing:.1em;font-size:.82rem!important}
+@media(max-width:719px){.chalk-card{left:1rem;right:1rem;bottom:1rem;max-width:none}.hero-grid{padding-bottom:5rem}.folio span:nth-child(2){display:none}.proof{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){.track{animation:none}}
+</style>
+<style id="v7-safety">.reveal{animation:v7vis .01s linear 1.6s forwards}@keyframes v7vis{to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important;animation:none!important}}</style></head>
 <body>
 <div id="scrollProgress" aria-hidden="true"></div>
 <div class="tape" aria-hidden="true"><i></i></div>
@@ -233,12 +433,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 <a class="btn gold" style="padding:.62rem 1.1rem" href="#quote">Get a quote</a></div></header>
 
 <main id="top">
-<div class="hero"><div class="wrap hero-grid">
+<div class="hero"><div class="wrap folio" aria-hidden="true"><span>№ 01 — The Atelier</span><span>210 Pier Ave · Ocean Park</span><span>Shop since 2011</span></div><div class="wrap hero-grid">
 <div class="hero-copy">
 <p class="eyebrow">Gary &amp; Varsik, tailors · Ocean Park · 210 Pier Ave, Santa Monica</p>
 <h1>Get a quote from a photo — <em>no texting back and forth.</em></h1>
 <p class="lede">Gary and Varsik have fitted Santa Monica&rsquo;s wedding gowns, suits, leather and cashmere in Santa Monica since 2011, with decades of experience in Europe and LA. Send one photo, your deadline, and what needs doing — and hear back with a real answer before you come in.</p>
-<div class="cta"><a class="btn gold" href="#quote">✂ Send a photo, get a quote</a><a class="btn ghost" href="tel:+14242622305">Call (424) 262-2305</a><a class="btn ghost" href="sms:+13103090599">Text (310) 309-0599</a><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=G%26V+Tailoring+210+Pier+Ave+Santa+Monica+CA+90405" target="_blank" rel="noopener">Directions</a><button class="btn ghost" type="button" id="shareBtn">Share</button></div><p class="micro-yes" id="shareStatus" aria-live="polite"></p>
+<div class="cta"><a class="btn gold" href="#quote">Send a photo, get a quote →</a><a class="btn ghost" href="tel:+14242622305">Call (424) 262-2305</a><a class="btn ghost" href="sms:+13103090599">Text (310) 309-0599</a><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=G%26V+Tailoring+210+Pier+Ave+Santa+Monica+CA+90405" target="_blank" rel="noopener">Directions</a><button class="btn ghost" type="button" id="shareBtn">Share</button></div><p class="micro-yes" id="shareStatus" aria-live="polite"></p>
 <p class="micro-yes">Garment nearby? One photo is the whole first step — no account, no price list to decode.</p>
 <div class="proof"><span><span class="stars">★★★★★</span> <b>4.6</b> · 362 Yelp reviews</span><span><b>Since 2011</b> · Gary &amp; Varsik</span><span><b>210 Pier Ave</b></span><span class="status-pill" id="thuStatusHero"><span class="status-dot" aria-hidden="true"></span><span>Thu <b>8:30am–7pm</b> · checking Thu status…</span></span></div>
 </div>
@@ -353,10 +553,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 <div class="head reveal"><p class="eyebrow">Visit · Hours · FAQ</p><h2>210 Pier Ave, Santa Monica.</h2><p>Ocean Park, Santa Monica, in Santa Monica since 2011, now on Pier Ave. Walk in with the garment — or start with a photo and skip the guesswork.</p></div>
 <div class="v-grid">
 <div class="info">
-<div class="info-card reveal"><b>📍 Address</b><span>210 Pier Ave, Santa Monica, CA 90405</span><br><a href="https://www.google.com/maps/search/?api=1&amp;query=G%26V+Tailoring+210+Pier+Ave+Santa+Monica+CA+90405" target="_blank" rel="noopener">Get directions →</a></div>
-<div class="info-card reveal"><b>🕰 Hours</b><span>Thursday 8:30am – 7:00pm<br>Call for other days</span><br><span class="status-pill" id="thuStatusVisit"><span class="status-dot" aria-hidden="true"></span><span>Checking Thu status…</span></span><br><span><small>Live status covers Thursday only — the one day verified for this concept.</small></span></div>
-<div class="info-card reveal"><b>📞 Call the shop</b><a href="tel:+14242622305">(424) 262-2305</a></div>
-<div class="info-card reveal"><b>💬 Text a photo</b><a href="sms:+13103090599">(310) 309-0599</a><br><span>Or use the form above</span></div>
+<div class="info-card reveal"><b>Address</b><span>210 Pier Ave, Santa Monica, CA 90405</span><br><a href="https://www.google.com/maps/search/?api=1&amp;query=G%26V+Tailoring+210+Pier+Ave+Santa+Monica+CA+90405" target="_blank" rel="noopener">Get directions →</a></div>
+<div class="info-card reveal"><b>Hours</b><span>Thursday 8:30am – 7:00pm<br>Call for other days</span><br><span class="status-pill" id="thuStatusVisit"><span class="status-dot" aria-hidden="true"></span><span>Checking Thu status…</span></span><br><span><small>Live status covers Thursday only — the one day verified for this concept.</small></span></div>
+<div class="info-card reveal"><b>Call the shop</b><a href="tel:+14242622305">(424) 262-2305</a></div>
+<div class="info-card reveal"><b>Text a photo</b><a href="sms:+13103090599">(310) 309-0599</a><br><span>Or use the form above</span></div>
 </div>
 <div class="reveal">
 <details open><summary>How long will it take?</summary><p>It depends on the garment, the work, and your deadline — a hem and a full bridal refit are different jobs. Send the photo with your date and we&rsquo;ll confirm realistic timing in the reply. No guarantees are made here; the honest answer comes from Gary and Varsik looking at your garment.</p></details>
@@ -370,7 +570,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 <p class="eyebrow" style="color:#8a6a2f">In Santa Monica since 2011 · 362 Yelp reviews · 4.6★</p>
 <h2 class="serif">One photo.<br>One clear answer.</h2>
 <p>Stop wondering whether it can be fixed in time. Send the garment, the deadline, and what you need — Gary and Varsik take it from there.</p>
-<a class="btn gold" href="#quote" style="padding:1.05rem 2rem">✂ Get a quote from a photo</a>
+<a class="btn gold" href="#quote" style="padding:1.05rem 2rem">Get a quote from a photo →</a>
 </div></section>
 <!-- WF-LOCKDOWN-V6 --><section class="wf" id="workflow-social" aria-label="Workflow and social upgrade"><div class="wf-wrap">
 <p class="wf-k">Photo quote · fitting request</p><h2>Front, detail, damage, worn — <em>then the deadline.</em></h2><p class="wf-lede">Demo only — nothing is sent. Yelp is where G&V's reputation lives; this page turns that trust into one complete first message instead of five texts.</p><div class="wf-grid"><article class="wf-card"><span class="wf-demo-tag">Demo · multi-photo intake</span><h3>Show the garment</h3>
@@ -405,7 +605,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 
 
 <div class="owner-overlay" id="ownerOverlay" role="dialog" aria-modal="true" aria-labelledby="ownerTitle" hidden>
-<div class="owner-card">
+<div class="owner-card owner-panel">
 <button class="owner-close" type="button" id="ownerClose" aria-label="Close owner view">✕</button>
 <p class="eyebrow">Owner view · Gary &amp; Varsik</p>
 <h2 id="ownerTitle">In Santa Monica since 2011.<br>One clearer front door.</h2>
@@ -435,7 +635,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
     <p class="owner-close-line">Gary and Varsik have done the hard part for decades. This just makes sure the deadline arrives with the photo. — Paul</p>
 </div></div>
 
-<div class="sticky" id="sticky"><a class="btn gold" href="#quote">✂ Photo quote</a><a class="btn ghost" href="tel:+14242622305">Call shop</a></div>
+<div class="sticky" id="sticky"><a class="btn gold" href="#quote">Photo quote →</a><a class="btn ghost" href="tel:+14242622305">Call shop</a></div>
 
 <script>
 (function(){"use strict";

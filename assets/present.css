@@ -1,42 +1,128 @@
-/* Presentation Mode — demo talks for itself */
-.present-overlay{position:fixed;inset:0;z-index:200;background:var(--p-bg,#14100d);color:var(--p-fg,#fff8ec);display:flex;flex-direction:column;font-family:inherit;overflow:hidden}
+/* Presentation Mode — cinematic editorial. Demo talks, Paul barely talks.
+   API/beats/QR/close live in present.js; this file is presentation only. */
+.present-overlay{
+  position:fixed;inset:0;z-index:200;overflow:hidden;
+  background:var(--p-bg,#14100d);color:var(--p-fg,#f3ecdd);
+  display:flex;flex-direction:column;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+/* vignette + a single horizon hairline; no glass, no colour wash */
+.present-overlay::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(120% 90% at 50% 38%,transparent 55%,rgba(0,0,0,.55) 100%),
+    linear-gradient(180deg,rgba(255,248,236,.045),transparent 30%);
+}
+.present-overlay::after{
+  content:"";position:absolute;left:0;right:0;top:64px;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(243,236,221,.22) 18%,rgba(243,236,221,.22) 82%,transparent);
+}
 .present-overlay[hidden]{display:none}
-.present-top{display:flex;align-items:center;gap:12px;padding:16px 20px 8px}
-.present-brand{font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;opacity:.85}
-.present-dots{display:flex;gap:7px;margin-left:auto}
-.present-dots i{width:26px;height:5px;border-radius:99px;background:rgba(255,255,255,.22);transition:background .3s,transform .3s}
-.present-dots i.on{background:var(--p-accent,#f2c879);transform:scaleY(1.5)}
-.present-x{width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:inherit;font-size:1.15rem;font-weight:900;cursor:pointer;flex:none}
-.present-stage{flex:1;display:grid;place-items:center;padding:12px 24px 8px;overflow:auto}
-.present-beat{max-width:640px;width:100%;animation:presentIn .45s cubic-bezier(.2,.8,.2,1) both}
-@keyframes presentIn{from{opacity:0;transform:translateY(26px) scale(.985)}to{opacity:1;transform:none}}
-.present-kicker{letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;font-weight:900;color:var(--p-accent,#f2c879);margin:0 0 14px}
-.present-beat h2{font-size:clamp(2.1rem,8.5vw,3.6rem);line-height:1.02;margin:0 0 18px;font-weight:900;letter-spacing:-.01em}
-.present-beat p{font-size:clamp(1.05rem,4.4vw,1.3rem);line-height:1.45;opacity:.92;margin:0 0 14px;font-weight:600}
-.present-beat ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
-.present-beat li{font-size:clamp(1rem,4.2vw,1.2rem);font-weight:700;line-height:1.35;padding:14px 18px;border:1.5px solid rgba(255,255,255,.22);border-radius:18px;background:rgba(255,255,255,.05)}
-.present-evidence{border:2px dashed var(--p-accent,#f2c879);border-radius:22px;padding:26px 24px;text-align:center;background:rgba(255,255,255,.04)}
-.present-evidence .big{font-size:clamp(1.8rem,8vw,3rem);font-weight:900;line-height:1.05;display:block}
-.present-evidence .small{display:block;margin-top:10px;opacity:.8;font-weight:700;font-size:.95rem}
-.present-flow{display:grid;gap:10px}
-.present-flow .row{padding:16px 18px;border-radius:18px;font-weight:800;font-size:clamp(1rem,4.2vw,1.2rem);line-height:1.35}
-.present-flow .before{background:rgba(255,90,90,.13);border:1.5px solid rgba(255,120,120,.45)}
-.present-flow .after{background:rgba(110,230,160,.13);border:1.5px solid rgba(110,230,160,.5)}
-.present-flow .tag{display:block;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;opacity:.75;margin-bottom:5px}
-.present-qr{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:18px}
-.present-qr img{width:132px;height:132px;background:#fff;border-radius:16px;padding:8px}
-.present-qr .scan{font-weight:800;font-size:1.05rem;line-height:1.4;max-width:300px}
-.present-cue{margin:16px 24px 0;padding:10px 16px;border-radius:14px;background:rgba(255,255,255,.1);border:1px dashed rgba(255,255,255,.4);font-size:.92rem;font-weight:700}
+.present-top{position:relative;z-index:2;display:flex;align-items:center;gap:20px;padding:22px 28px 18px}
+.present-brand{font-size:.66rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* progress: fine rule segments, not pills */
+.present-dots{display:flex;gap:6px;margin-left:auto;flex:none}
+.present-dots i{width:34px;height:1px;background:rgba(243,236,221,.22);transition:background .6s ease,box-shadow .6s ease}
+.present-dots i.on{background:var(--p-accent,#d8b878);box-shadow:0 0 0 .5px var(--p-accent,#d8b878)}
+.present-x{width:44px;height:44px;flex:none;border-radius:2px;border:1px solid rgba(243,236,221,.3);background:transparent;color:inherit;font-size:1.05rem;font-weight:400;cursor:pointer;transition:border-color .3s,background .3s}
+.present-x:hover{border-color:var(--p-accent,#d8b878);background:rgba(243,236,221,.05)}
+.present-stage{position:relative;z-index:1;flex:1;display:grid;place-items:center;padding:20px 28px 12px;overflow:auto;scrollbar-width:none}
+.present-stage::-webkit-scrollbar{display:none}
+.present-beat{max-width:720px;width:100%;padding:24px 0 8px;animation:presentIn .85s cubic-bezier(.16,1,.3,1) both}
+@keyframes presentIn{from{opacity:0;transform:translateY(34px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+/* staggered children — the beat assembles, it doesn't pop */
+.present-beat>*{animation:presentRise .9s cubic-bezier(.16,1,.3,1) both}
+.present-beat>*:nth-child(1){animation-delay:.02s}
+.present-beat>*:nth-child(2){animation-delay:.1s}
+.present-beat>*:nth-child(3){animation-delay:.2s}
+.present-beat>*:nth-child(4){animation-delay:.3s}
+@keyframes presentRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.present-kicker{display:flex;align-items:center;gap:14px;letter-spacing:.3em;text-transform:uppercase;font-size:.66rem;font-weight:700;color:var(--p-accent,#d8b878);margin:0 0 26px}
+.present-kicker::after{content:"";flex:0 0 56px;height:1px;background:currentColor;opacity:.55}
+.present-beat h2{
+  font-family:Georgia,"Iowan Old Style","Times New Roman",serif;
+  font-size:clamp(2.6rem,9vw,4.6rem);line-height:1.02;font-weight:400;letter-spacing:-.015em;
+  margin:0 0 34px;text-wrap:balance;
+}
+.present-beat p{font-size:clamp(1.05rem,4.4vw,1.28rem);line-height:1.55;opacity:.88;margin:0 0 14px;font-weight:500;max-width:34em}
+/* evidence + lists: editorial rows on hairlines, numbered, no cards */
+.present-beat ul{list-style:none;padding:0;margin:0;counter-reset:beat}
+.present-beat li{
+  counter-increment:beat;position:relative;
+  font-size:clamp(1.02rem,4.2vw,1.24rem);font-weight:550;line-height:1.45;
+  padding:18px 0 18px 52px;border-top:1px solid rgba(243,236,221,.16);
+}
+.present-beat li:last-child{border-bottom:1px solid rgba(243,236,221,.16)}
+.present-beat li::before{
+  content:counter(beat,decimal-leading-zero);position:absolute;left:0;top:22px;
+  font-size:.66rem;font-weight:700;letter-spacing:.22em;color:var(--p-accent,#d8b878);
+  font-variant-numeric:tabular-nums;
+}
+.present-evidence{border-top:1px solid var(--p-accent,#d8b878);padding:30px 0 4px}
+.present-evidence .big{
+  display:block;font-family:Georgia,"Iowan Old Style","Times New Roman",serif;
+  font-size:clamp(1.9rem,7.6vw,3.2rem);font-weight:400;line-height:1.12;letter-spacing:-.01em;text-wrap:balance;
+}
+.present-evidence .small{
+  display:block;margin-top:0;padding:13px 0;border-bottom:1px solid rgba(243,236,221,.14);
+  opacity:.82;font-weight:550;font-size:.98rem;line-height:1.45;
+}
+.present-evidence .small:first-of-type{margin-top:24px;border-top:1px solid rgba(243,236,221,.14)}
+.present-evidence .small:last-child{border-bottom:none;font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;opacity:.5;padding-top:16px}
+/* before / after: two ruled columns of type, colour only in the tag */
+.present-flow{display:grid;gap:0}
+.present-flow .row{padding:22px 0 22px 20px;border-top:1px solid rgba(243,236,221,.16);border-left:1px solid rgba(243,236,221,.28);font-weight:550;font-size:clamp(1.05rem,4.4vw,1.3rem);line-height:1.5}
+.present-flow .after{border-left:1px solid var(--p-accent,#d8b878);border-bottom:1px solid rgba(243,236,221,.16)}
+.present-flow .tag{display:block;font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;opacity:.55;margin-bottom:9px;font-weight:700}
+.present-flow .after .tag{color:var(--p-accent,#d8b878);opacity:1}
+/* close beat: QR as a sharp plate beside the inevitable line */
+.present-qr{display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin-top:36px;padding-top:30px;border-top:1px solid rgba(243,236,221,.16)}
+.present-qr img{width:148px;height:148px;background:#fff;border-radius:2px;padding:10px;box-shadow:0 24px 48px -24px rgba(0,0,0,.8)}
+.present-qr .scan{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-style:italic;font-weight:400;font-size:clamp(1.15rem,4.6vw,1.45rem);line-height:1.45;max-width:17em;opacity:.94}
+.present-cue{position:relative;z-index:2;margin:14px 28px 0;padding:16px 0 4px;border-top:1px dashed rgba(243,236,221,.35);font-size:.98rem;font-weight:550;line-height:1.5}
 .present-cue[hidden]{display:none}
-.present-cue b{color:var(--p-accent,#f2c879);text-transform:uppercase;letter-spacing:.12em;font-size:.68rem;display:block;margin-bottom:3px}
-.present-nav{display:flex;gap:12px;padding:18px 20px calc(20px + env(safe-area-inset-bottom))}
-.present-nav button{flex:1;padding:17px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:inherit;font:inherit;font-weight:900;font-size:1.05rem;cursor:pointer;transition:transform .15s,background .2s}
-.present-nav button:active{transform:scale(.97)}
-.present-nav .next{background:var(--p-accent,#f2c879);color:#1c1408;border-color:transparent;flex:1.6}
-.present-nav button:disabled{opacity:.3}
-.present-cue-toggle{position:absolute;top:70px;right:20px;background:transparent;border:1px solid rgba(255,255,255,.3);color:inherit;border-radius:999px;padding:6px 12px;font:inherit;font-size:.72rem;font-weight:800;cursor:pointer;opacity:.75}
-.present-open-btn{display:inline-block;margin:14px 0 4px;padding:14px 22px;border-radius:999px;border:none;background:var(--p-accent,#f2c879);color:#1c1408;font:inherit;font-weight:900;font-size:1rem;cursor:pointer}
-@media (prefers-reduced-motion:reduce){.present-beat{animation:none}.present-dots i{transition:none}}
+.present-cue b{color:var(--p-accent,#d8b878);text-transform:uppercase;letter-spacing:.28em;font-size:.64rem;display:block;margin-bottom:6px}
+.present-nav{position:relative;z-index:2;display:flex;gap:14px;padding:22px 28px calc(24px + env(safe-area-inset-bottom))}
+.present-nav button{
+  flex:1;min-height:58px;padding:16px;border-radius:2px;cursor:pointer;
+  border:1px solid rgba(243,236,221,.32);background:transparent;color:inherit;
+  font:inherit;font-size:.72rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;
+  transition:border-color .3s,background .3s,transform .15s;
+}
+.present-nav button:hover{border-color:rgba(243,236,221,.65)}
+.present-nav button:active{transform:scale(.985)}
+.present-nav .next{background:var(--p-accent,#d8b878);color:#1c1408;border-color:transparent;flex:1.7}
+.present-nav .next:hover{background:var(--p-fg,#f3ecdd)}
+.present-nav button:disabled{opacity:.28;cursor:default}
+.present-cue-toggle{
+  position:absolute;top:82px;right:28px;z-index:3;background:transparent;border:none;
+  border-bottom:1px solid rgba(243,236,221,.35);color:inherit;border-radius:0;padding:8px 2px;
+  font:inherit;font-size:.64rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;cursor:pointer;opacity:.65;
+  transition:opacity .3s,border-color .3s;
+}
+.present-cue-toggle:hover{opacity:1;border-color:var(--p-accent,#d8b878)}
+.present-open-btn{
+  display:inline-block;margin:30px 0 4px;padding:18px 30px;border-radius:2px;border:none;cursor:pointer;
+  background:var(--p-accent,#d8b878);color:#1c1408;font:inherit;
+  font-size:.72rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;
+  transition:background .3s,transform .15s;
+}
+.present-open-btn:hover{background:var(--p-fg,#f3ecdd)}
+.present-open-btn:active{transform:scale(.985)}
+@media (max-width:560px){
+  .present-top{padding:18px 20px 14px;gap:14px}
+  .present-dots i{width:20px}
+  .present-stage{padding:12px 20px 8px}
+  .present-nav{padding:18px 20px calc(20px + env(safe-area-inset-bottom))}
+  .present-cue{margin:12px 20px 0}
+  .present-cue-toggle{right:20px;top:76px}
+  .present-beat li{padding-left:44px}
+}
+@media (prefers-reduced-motion:reduce){
+  .present-beat,.present-beat>*{animation:none}
+  .present-dots i,.present-nav button,.present-open-btn{transition:none}
+}
 /* Lockdown card is owner-only: hidden in customer view, shown inside Owner View */
 .wf-lockdown{display:none!important}
 .owner-panel .wf-lockdown,.owner-sheet .wf-lockdown{display:block!important}

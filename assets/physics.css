@@ -1,7 +1,9 @@
 /* Shared lightweight physics layer for demo sites.
    Pairs with /assets/physics.js — the script injects .phys-canvas into the
    first .hero (or main/section fallback) and tags static children with
-   .phys-above so real content always sits over the canvas. */
+   .phys-above so real content always sits over the canvas.
+   Polish intent: light through dust, not a screensaver — the canvas is
+   blended into the photograph and kept faint enough to feel, not watch. */
 
 .hero {
   isolation: isolate;
@@ -27,6 +29,8 @@
   display: block;
   pointer-events: none;
   z-index: 1;
+  opacity: .5;
+  mix-blend-mode: soft-light;
 }
 
 /* Content above the canvas. z-index alone covers children that are already
@@ -38,7 +42,8 @@
   position: relative;
 }
 
-/* Form-success confetti: fixed, above everything, never intercepts input. */
+/* Form-success confetti: fixed, above everything, never intercepts input.
+   Slightly translucent so it reads as paper in light, not clip-art. */
 .phys-confetti {
   position: fixed;
   inset: 0;
@@ -47,6 +52,7 @@
   display: block;
   pointer-events: none;
   z-index: 9999;
+  opacity: .88;
 }
 
 /* Spring/magnetic + tilt targets (fine pointers only, set from JS).

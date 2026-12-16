@@ -9,182 +9,157 @@
 <meta name="theme-color" content="#0b0e11">
 <style>
   :root{
-    --bg:#0b0e11; --bg2:#10151a; --card:#151b21; --card2:#1a2129;
-    --line:rgba(233,220,194,.14); --line-strong:rgba(233,220,194,.28);
-    --ink:#f4efe4; --muted:#b6b0a1; --faint:#8b877a;
-    --gold:#d3a95c; --gold-soft:#e8cf9a; --sea:#7fb3a8;
-    --radius:22px;
+    --bg:#0c0b09; --ink:#ece4d3; --muted:#a89f8c; --faint:#6f695c;
+    --gold:#b9975f; --gold-soft:#d3ba8a; --sea:#8fae9f;
+    --line:rgba(236,228,211,.14); --line-strong:rgba(236,228,211,.3);
     --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
     --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+    --ease:cubic-bezier(.16,1,.3,1);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{
-    margin:0; background:
-      radial-gradient(1100px 520px at 85% -10%, rgba(127,179,168,.16), transparent 60%),
-      radial-gradient(900px 480px at -10% 22%, rgba(211,169,92,.12), transparent 55%),
-      linear-gradient(180deg,var(--bg2),var(--bg) 340px);
-    color:var(--ink); font-family:var(--sans);
-    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
-  }
+  body{margin:0;background:radial-gradient(120% 60% at 50% -10%,#171410 0%,var(--bg) 55%);color:var(--ink);
+    font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
   ::selection{background:var(--gold);color:#14100a}
-  :focus-visible{outline:2px solid var(--gold); outline-offset:3px; border-radius:6px}
+  :focus-visible{outline:1px solid var(--gold);outline-offset:4px}
 
-  header.bar{
-    position:sticky; top:0; z-index:50;
-    backdrop-filter:blur(14px) saturate(1.3); -webkit-backdrop-filter:blur(14px) saturate(1.3);
-    background:rgba(11,14,17,.72); border-bottom:1px solid var(--line);
-  }
-  .bar-in{max-width:760px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:16px}
-  .bar .brand{font-size:12px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--gold-soft); white-space:nowrap}
-  .bar .when{font-size:12.5px; color:var(--muted); white-space:nowrap}
-  .bar .when b{color:var(--ink); font-weight:600}
+  header.bar{position:sticky;top:0;z-index:50;background:rgba(12,11,9,.88);border-bottom:1px solid var(--line)}
+  .bar-in{max-width:880px;margin:0 auto;padding:16px 24px;display:flex;align-items:baseline;justify-content:space-between;gap:20px}
+  .bar .brand{font-size:11px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+  .bar .when{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+  .bar .when b{color:var(--gold-soft);font-weight:700}
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px 72px}
 
-  .wrap{max-width:760px; margin:0 auto; padding:0 20px 56px}
+  /* hero: a photograph with type on it, not a card */
+  .hero{position:relative;margin:0 -24px;min-height:min(78svh,680px);display:flex;align-items:flex-end;isolation:isolate;overflow:hidden}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;
+    filter:saturate(.72) contrast(1.06) brightness(.82) sepia(.14);
+    animation:heroDrift 28s var(--ease) infinite alternate}
+  @keyframes heroDrift{from{transform:scale(1.02)}to{transform:scale(1.09) translateY(-1.5%)}}
+  .hero::after{content:"";position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(180deg,rgba(12,11,9,.42) 0%,rgba(12,11,9,.05) 34%,rgba(12,11,9,.55) 68%,var(--bg) 100%)}
+  .hero-in{padding:0 24px 44px;width:100%;max-width:880px;margin:0 auto}
+  .kicker{display:flex;align-items:center;gap:16px;font-size:11px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-soft)}
+  .kicker::after{content:"";flex:0 0 64px;height:1px;background:currentColor;opacity:.6}
+  h1{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;font-size:clamp(54px,13vw,104px);line-height:.98;margin:22px 0 24px;text-wrap:balance}
+  h1 em{font-style:italic;color:var(--gold-soft)}
+  .sub{margin:0;color:#cfc6b2;font-size:16.5px;line-height:1.65;max-width:44ch}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:34px;padding-top:20px;border-top:1px solid rgba(236,228,211,.22)}
+  .chip{font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+  .chip b{color:var(--ink);font-weight:700}
 
-  .hero{
-    position:relative; margin:22px 0 8px; border-radius:28px; overflow:hidden;
-    border:1px solid var(--line-strong); min-height:340px;
-    display:flex; align-items:flex-end; isolation:isolate;
-    box-shadow:0 30px 60px -30px rgba(0,0,0,.8);
-  }
-  .hero img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2}
-  .hero::after{content:""; position:absolute; inset:0; z-index:-1;
-    background:linear-gradient(180deg, rgba(11,14,17,.18) 0%, rgba(11,14,17,.34) 42%, rgba(11,14,17,.92) 100%)}
-  .hero-in{padding:26px 24px 24px; width:100%}
-  .kicker{font-size:11px; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--gold-soft)}
-  h1{font-family:var(--serif); font-weight:500; letter-spacing:-.01em; font-size:clamp(40px,10.5vw,64px); line-height:1.0; margin:12px 0}
-  h1 em{font-style:italic; color:var(--gold-soft)}
-  .sub{margin:0; color:#ddd6c6; font-size:16px; line-height:1.55; max-width:48ch}
-  .hero-meta{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px}
-  .chip{font-size:12px; font-weight:600; letter-spacing:.04em; color:var(--ink);
-    border:1px solid rgba(244,239,228,.35); background:rgba(11,14,17,.42);
-    padding:7px 12px; border-radius:999px; backdrop-filter:blur(6px)}
-  .chip b{color:var(--gold-soft)}
-
-  /* offline / share strip */
-  .offline{
-    margin-top:18px; display:flex; gap:18px; align-items:center;
-    background:linear-gradient(160deg,rgba(211,169,92,.13),var(--card));
-    border:1px solid rgba(211,169,92,.4); border-radius:var(--radius); padding:18px 20px;
-  }
-  .offline .txt{flex:1; min-width:0}
-  .offline h2{font-size:17px; font-family:var(--sans); font-weight:700; margin:0 0 6px; letter-spacing:0}
-  .offline p{margin:0; color:var(--muted); font-size:14px; line-height:1.55}
+  .offline{margin-top:8px;display:flex;gap:28px;align-items:center;padding:34px 0;border-bottom:1px solid var(--line)}
+  .offline .txt{flex:1;min-width:0}
+  .offline h2{font-family:var(--serif);font-weight:400;font-size:26px;margin:0 0 10px;letter-spacing:-.01em}
+  .offline p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.65;max-width:52ch}
   .offline p b{color:var(--ink)}
 
-  section{margin-top:40px}
-  .sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:6px}
-  h2{font-family:var(--serif); font-weight:500; font-size:27px; margin:0; letter-spacing:-.01em}
-  .sec-head .count{font-size:12px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--faint); white-space:nowrap}
-  .note{margin:0 0 20px; color:var(--muted); font-size:14.5px; line-height:1.55}
+  section{margin-top:76px}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding-bottom:18px;border-bottom:1px solid var(--line-strong)}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,7vw,50px);margin:0;letter-spacing:-.02em;line-height:1.05}
+  .sec-head .count{font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+  .note{margin:18px 0 8px;color:var(--muted);font-size:14.5px;line-height:1.65;max-width:56ch}
 
-  .route{position:relative; margin:0; padding:0; list-style:none}
-  .route::before{content:""; position:absolute; top:14px; bottom:14px; left:11px; width:2px; border-radius:2px;
-    background:linear-gradient(180deg, var(--gold), rgba(211,169,92,.25) 55%, rgba(127,179,168,.55))}
-  .route li{position:relative; padding-left:44px; margin:0 0 14px}
-  .route li::before{content:""; position:absolute; left:4px; top:30px; width:16px; height:16px; border-radius:50%;
-    background:var(--bg); border:2px solid var(--gold); box-shadow:0 0 0 5px rgba(211,169,92,.14)}
-  .route li.finish::before{border-color:var(--sea); box-shadow:0 0 0 5px rgba(127,179,168,.16)}
+  /* route: one fine rule, numbered folios, type does the work */
+  .route{position:relative;margin:0;padding:0;list-style:none;counter-reset:stop}
+  .route::before{content:"";position:absolute;top:0;bottom:0;left:63px;width:1px;
+    background:linear-gradient(180deg,var(--gold) 0%,rgba(185,151,95,.35) 70%,rgba(143,174,159,.6) 100%)}
+  .route li{position:relative;counter-increment:stop;padding:0 0 0 96px}
+  .route li::before{content:counter(stop,decimal-leading-zero);position:absolute;left:0;top:38px;width:44px;
+    font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--gold);font-variant-numeric:tabular-nums}
+  .route li::after{content:"";position:absolute;left:60px;top:44px;width:7px;height:7px;border-radius:50%;
+    background:var(--bg);border:1px solid var(--gold)}
+  .route li.finish::before{color:var(--sea)}
+  .route li.finish::after{border-color:var(--sea);background:var(--sea)}
 
-  .card{
-    background:linear-gradient(160deg,var(--card2),var(--card));
-    border:1px solid var(--line); border-radius:var(--radius);
-    padding:20px; transition:border-color .25s ease, box-shadow .25s ease;
-  }
-  .card:hover{border-color:rgba(211,169,92,.5); box-shadow:0 22px 40px -24px rgba(0,0,0,.85)}
-  .card-static{border-style:dashed; border-color:rgba(127,179,168,.4); background:linear-gradient(160deg,rgba(127,179,168,.10),var(--card))}
+  .card{padding:36px 0 40px;border-bottom:1px solid var(--line)}
+  .route li:last-child .card{border-bottom:none}
+  .card-static .fix{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--muted)}
+  .card-top{display:flex;align-items:baseline;gap:18px;margin-bottom:14px;flex-wrap:wrap}
+  .time{font-variant-numeric:tabular-nums;font-weight:700;font-size:13px;letter-spacing:.18em;color:var(--gold-soft);white-space:nowrap}
+  .time.beach{color:var(--sea)}
+  .area{font-size:11px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--faint)}
+  .card h3{font-family:var(--serif);font-weight:400;font-size:clamp(32px,6.4vw,44px);line-height:1.08;letter-spacing:-.015em;margin:0 0 14px;text-wrap:balance}
+  .fix{margin:0;color:var(--muted);font-size:16px;line-height:1.65;max-width:52ch}
+  .fix .bad{color:#c9b896}
+  .fix .go{color:var(--gold);padding:0 6px}
+  .fix .good{color:var(--ink);font-weight:600}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:20px;font-size:13px;color:var(--faint);align-items:baseline}
+  .meta .ask{font-weight:700;letter-spacing:.24em;text-transform:uppercase;font-size:11px;color:var(--gold-soft)}
+  .meta address{font-style:normal;letter-spacing:.04em}
 
-  .card-top{display:flex; align-items:center; gap:12px; margin-bottom:10px; flex-wrap:wrap}
-  .time{font-variant-numeric:tabular-nums; font-weight:700; font-size:15px; letter-spacing:.02em;
-    color:#171208; background:linear-gradient(180deg,var(--gold-soft),var(--gold));
-    padding:6px 12px; border-radius:999px; white-space:nowrap}
-  .time.drive{color:var(--ink); background:rgba(244,239,228,.10); border:1px solid var(--line-strong)}
-  .time.beach{color:#0c1714; background:linear-gradient(180deg,#a8d2c7,var(--sea))}
-  .area{font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--faint)}
-
-  .card h3{font-family:var(--serif); font-weight:500; font-size:24px; line-height:1.15; margin:0 0 8px}
-  .fix{margin:0; color:var(--muted); font-size:15px; line-height:1.55}
-  .fix .bad{color:#e0c9a8}
-  .fix .go{color:var(--gold); font-weight:700; padding:0 2px}
-  .fix .good{color:var(--ink); font-weight:600}
-
-  .meta{display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:13px; font-size:13.5px; color:var(--muted)}
-  .meta .ask{font-weight:700; letter-spacing:.06em; text-transform:uppercase; font-size:12px; color:var(--gold-soft);
-    border:1px solid rgba(211,169,92,.45); border-radius:999px; padding:5px 11px}
-  .meta address{font-style:normal; align-self:center}
-
-  .actions{display:flex; gap:16px; margin-top:18px; align-items:stretch}
-  .qr-btn{
-    flex:0 0 auto; width:104px; padding:8px 8px 6px; cursor:pointer;
-    background:#fff; border:1px solid rgba(255,255,255,.6); border-radius:16px;
-    display:flex; flex-direction:column; align-items:center; gap:4px;
-    transition:transform .2s ease, box-shadow .2s ease; -webkit-tap-highlight-color:transparent;
-  }
-  .qr-btn:hover{transform:translateY(-2px); box-shadow:0 14px 26px -16px rgba(0,0,0,.9)}
+  .actions{display:flex;gap:26px;margin-top:28px;align-items:flex-start}
+  .qr-btn{flex:0 0 auto;width:108px;padding:10px 10px 8px;cursor:pointer;background:#f5f1e8;border:none;border-radius:2px;
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+    transition:transform .45s var(--ease),box-shadow .45s var(--ease);-webkit-tap-highlight-color:transparent}
+  .qr-btn:hover{transform:translateY(-3px);box-shadow:0 22px 36px -20px rgba(0,0,0,.9)}
   .qr-btn:active{transform:scale(.98)}
-  .qr-btn img{width:88px; height:88px; display:block}
-  .qr-btn span{font-size:10.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#444}
-  .qr-btn.small{width:92px}
-  .qr-btn.small img{width:76px; height:76px}
+  .qr-btn img{width:88px;height:88px;display:block}
+  .qr-btn span{font-size:9.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#55503f}
+  .qr-btn.small{width:96px}.qr-btn.small img{width:76px;height:76px}
 
-  .btns{flex:1; min-width:0; display:grid; grid-template-columns:1fr 1fr; gap:9px; align-content:start}
-  .btn{
-    display:inline-flex; align-items:center; justify-content:center; gap:6px;
-    min-height:46px; padding:10px 12px; border-radius:13px; cursor:pointer;
-    font:inherit; font-size:14px; font-weight:650; text-decoration:none; text-align:center;
-    color:var(--ink); background:rgba(244,239,228,.07); border:1px solid var(--line-strong);
-    transition:transform .18s ease, background .18s ease, border-color .18s ease;
-    -webkit-tap-highlight-color:transparent;
-  }
-  .btn:hover{background:rgba(244,239,228,.13); border-color:rgba(211,169,92,.6)}
+  .btns{flex:1;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:12px 10px;border-radius:2px;cursor:pointer;
+    font:inherit;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;text-align:center;
+    color:var(--ink);background:transparent;border:1px solid var(--line-strong);
+    transition:border-color .35s,background .35s,color .35s,transform .15s;-webkit-tap-highlight-color:transparent}
+  .btn:hover{border-color:var(--gold);background:rgba(185,151,95,.08)}
   .btn:active{transform:scale(.98)}
-  .btn.primary{grid-column:1 / -1; color:#171208; background:linear-gradient(180deg,var(--gold-soft),var(--gold)); border-color:transparent}
-  .btn.primary:hover{background:linear-gradient(180deg,#f0dcab,var(--gold-soft))}
-  .btn.copied{color:#0c1714; background:linear-gradient(180deg,#a8d2c7,var(--sea)); border-color:transparent}
+  .btn.primary{grid-column:1/-1;min-height:58px;color:#14100a;background:var(--ink);border-color:transparent}
+  .btn.primary:hover{background:var(--gold-soft)}
+  .btn.copied{color:#0e1712;background:var(--sea);border-color:transparent}
 
-  footer{margin-top:48px; padding-top:22px; border-top:1px solid var(--line); color:var(--faint); font-size:13.5px; line-height:1.65}
-  footer .sig{color:var(--muted); font-weight:600}
+  footer{margin-top:72px;padding-top:26px;border-top:1px solid var(--line);color:var(--faint);font-size:13px;line-height:1.7;max-width:62ch}
+  footer .sig{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase}
   footer a{color:var(--faint)}
 
-  /* QR lightbox */
-  dialog#qrDialog{
-    border:1px solid var(--line-strong); border-radius:26px; padding:0;
-    background:linear-gradient(165deg,var(--card2),var(--card)); color:var(--ink);
-    width:min(92vw,420px); box-shadow:0 40px 80px -30px rgba(0,0,0,.9);
-  }
-  dialog#qrDialog::backdrop{background:rgba(5,7,9,.78); backdrop-filter:blur(6px)}
-  .dlg-in{padding:24px 24px 22px; text-align:center}
-  .dlg-in h3{font-family:var(--serif); font-weight:500; font-size:24px; margin:0 0 4px}
-  .dlg-in .dlg-sub{margin:0 0 18px; color:var(--muted); font-size:13.5px; word-break:break-all}
-  .dlg-qr{background:#fff; border-radius:20px; padding:14px; display:inline-block; line-height:0}
-  .dlg-qr img{width:min(72vw,300px); height:auto; display:block}
-  .dlg-in .btn{margin-top:18px; width:100%}
-  dialog[open]{animation:pop .22s ease}
-  @keyframes pop{from{opacity:0; transform:translateY(10px) scale(.98)} to{opacity:1; transform:none}}
+  dialog#qrDialog{border:1px solid var(--line-strong);border-radius:2px;padding:0;background:#14120e;color:var(--ink);
+    width:min(92vw,420px);box-shadow:0 48px 90px -36px rgba(0,0,0,.95)}
+  dialog#qrDialog::backdrop{background:rgba(6,5,4,.82)}
+  .dlg-in{padding:34px 30px 30px;text-align:center}
+  .dlg-in h3{font-family:var(--serif);font-weight:400;font-size:30px;margin:0 0 8px}
+  .dlg-in .dlg-sub{margin:0 0 24px;color:var(--faint);font-size:12px;letter-spacing:.06em;word-break:break-all}
+  .dlg-qr{background:#f5f1e8;border-radius:2px;padding:16px;display:inline-block;line-height:0}
+  .dlg-qr img{width:min(72vw,300px);height:auto;display:block}
+  .dlg-in .btn{margin-top:26px;width:100%}
+  dialog[open]{animation:pop .5s var(--ease)}
+  @keyframes pop{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 
-  .js .reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease}
-  .js .reveal.in{opacity:1; transform:none}
+  .js .reveal{opacity:0;transform:translateY(26px);transition:opacity .95s var(--ease),transform .95s var(--ease)}
+  .js .reveal.in{opacity:1;transform:none}
+
+  /* lockdown note, restyled to the cockpit (specificity beats the wf block below) */
+  body .wf{padding:56px 0 8px;background:transparent;border-top:1px solid var(--line);margin-top:76px}
+  body .wf .wf-wrap{max-width:none}
+  body .wf .wf-k{letter-spacing:.32em;font-size:11px;font-weight:700;color:var(--gold);opacity:1}
+  body .wf h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,6vw,44px);letter-spacing:-.02em;margin:16px 0 20px}
+  body .wf h2 em{font-style:italic;color:var(--gold-soft)}
+  body .wf .wf-lede{max-width:62ch;font-size:15px;line-height:1.75;color:var(--muted)}
+  body .wf .wf-lede strong{color:var(--ink)}
 
   @media (min-width:640px){
-    .hero{min-height:400px}
-    .hero-in{padding:34px 34px 30px}
-    .route li{padding-left:56px}
-    .route::before{left:15px}
-    .route li::before{left:8px}
-    .card{padding:24px 26px 22px}
-    .qr-btn{width:116px} .qr-btn img{width:100px; height:100px}
+    .hero-in{padding:0 24px 56px}
+    .route li{padding-left:128px}
+    .route::before{left:87px}
+    .route li::after{left:84px}
+    .route li::before{width:60px}
+    .qr-btn{width:120px}.qr-btn img{width:100px;height:100px}
   }
-  @media (max-width:420px){
-    .actions{gap:12px}
-    .qr-btn{width:92px} .qr-btn img{width:76px; height:76px}
-    .btn{font-size:13.5px; padding:10px 8px}
-    .offline{gap:14px; padding:16px}
+  @media (max-width:480px){
+    .bar .when{display:none}
+    .route li{padding-left:72px}
+    .route::before{left:47px}
+    .route li::after{left:44px}
+    .route li::before{width:34px;font-size:11px}
+    .actions{gap:16px}
+    .qr-btn{width:92px}.qr-btn img{width:72px;height:72px}
+    .btn{font-size:10px;letter-spacing:.16em;padding:10px 6px}
+    .offline{gap:18px}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    *,*::before,*::after{transition:none!important; animation:none!important}
-    .js .reveal{opacity:1; transform:none}
+    *,*::before,*::after{transition:none!important;animation:none!important}
+    .js .reveal{opacity:1;transform:none}
   }
 </style>
 <link rel="stylesheet" href="/assets/physics.css">
@@ -230,7 +205,7 @@
 .wf-lockdown ul{margin:.3rem 0 .8rem;padding-left:1.25rem}.wf-lockdown li{line-height:1.5;margin:.3rem 0}
 .wf-queue{display:grid;gap:.6rem}.wf-queue article{border:1px solid rgba(0,0,0,.25);border-radius:14px;padding:.8rem;background:#fff}
 </style>
-</head>
+<style id="v7-safety">.reveal{animation:v7vis .01s linear 1.6s forwards}@keyframes v7vis{to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important;animation:none!important}}</style></head>
 <body>
 
 <header class="bar">
@@ -252,7 +227,7 @@
       <div class="hero-meta">
         <span class="chip"><b>Venice</b> drive-bys first</span>
         <span class="chip">Santa Monica loop · Place check only</span>
-        <span class="chip"><b>1:30</b> beach</span>
+        <span class="chip"><b>1:15</b> beach</span>
       </div>
     </div>
   </div>
@@ -271,56 +246,14 @@
   <section aria-labelledby="venice">
     <div class="sec-head">
       <h2 id="venice">Venice drive-bys</h2>
-      <span class="count">Optional · from airport</span>
+      <span class="count">From airport · in order</span>
     </div>
-    <p class="note">On the way up from the airport drop-off — only if the morning runs ahead. Skip straight to Santa Monica if it doesn&rsquo;t.</p>
+    <p class="note">On the way up from the airport drop-off, in order. Running late? Skip straight to Santa Monica.</p>
 
     <ol class="route">
-      <li class="reveal">
+<li class="reveal">
         <article class="card">
-          <div class="card-top"><span class="time drive">Drive-by</span><span class="area">Abbot Kinney · Venice</span></div>
-          <h3>Boulevard Coffee</h3>
-          <p class="fix"><span class="bad">Menu live, no order-ahead</span><span class="go">→</span><span class="good">order-ahead + events/patio layer</span> on one page.</p>
-          <div class="meta"><span class="ask">Ask for Billy</span><address>2321 Abbot Kinney Blvd, Venice, CA 90291</address></div>
-          <div class="actions">
-            <button class="qr-btn" type="button" data-qr="qr/boulevard-coffee.svg" data-qr-title="Boulevard Coffee" data-qr-url="https://demo-sites-phi-steel.vercel.app/boulevard-coffee/" aria-label="Enlarge QR code for Boulevard Coffee demo">
-              <img src="qr/boulevard-coffee.svg" alt="QR code linking to the Boulevard Coffee demo" width="88" height="88" loading="lazy"><span>Tap to enlarge</span>
-            </button>
-            <div class="btns">
-              <a class="btn primary" href="boulevard-coffee/">Open demo →</a>
-              <a class="btn" href="boulevard-coffee/?owner=1">Owner view</a>
-              <a class="btn" href="boulevard-coffee/?present=1">▶ Present</a>
-              <button class="btn" type="button" data-copy="https://demo-sites-phi-steel.vercel.app/boulevard-coffee/">Copy link</button>
-              <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Boulevard+Coffee+2321+Abbot+Kinney+Blvd+Venice+CA+90291" target="_blank" rel="noopener">Directions ↗</a>
-            </div>
-          </div>
-        </article>
-      </li>
-
-      <li class="reveal">
-        <article class="card">
-          <div class="card-top"><span class="time drive">Drive-by</span><span class="area">Abbot Kinney · Venice</span></div>
-          <h3>William Leaf Automotive</h3>
-          <p class="fix"><span class="bad">&ldquo;Coming Soon&rdquo; site</span><span class="go">→</span><span class="good">callback triage</span> — car, problem, best time to reach them.</p>
-          <div class="meta"><span class="ask">Ask for Alex</span><address>1745 Abbot Kinney Blvd, Venice, CA 90291</address></div>
-          <div class="actions">
-            <button class="qr-btn" type="button" data-qr="qr/william-leaf.svg" data-qr-title="William Leaf Automotive" data-qr-url="https://demo-sites-phi-steel.vercel.app/william-leaf/" aria-label="Enlarge QR code for William Leaf Automotive demo">
-              <img src="qr/william-leaf.svg" alt="QR code linking to the William Leaf Automotive demo" width="88" height="88" loading="lazy"><span>Tap to enlarge</span>
-            </button>
-            <div class="btns">
-              <a class="btn primary" href="william-leaf/">Open demo →</a>
-              <a class="btn" href="william-leaf/?owner=1">Owner view</a>
-              <a class="btn" href="william-leaf/?present=1">▶ Present</a>
-              <button class="btn" type="button" data-copy="https://demo-sites-phi-steel.vercel.app/william-leaf/">Copy link</button>
-              <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=William+Leaf+Automotive+1745+Abbot+Kinney+Blvd+Venice+CA+90291" target="_blank" rel="noopener">Directions ↗</a>
-            </div>
-          </div>
-        </article>
-      </li>
-
-      <li class="reveal">
-        <article class="card">
-          <div class="card-top"><span class="time drive">Drive-by</span><span class="area">Lincoln Blvd · Venice</span></div>
+          <div class="card-top"><span class="time">10:50 AM</span><span class="area">Lincoln Blvd · Venice</span></div>
           <h3>Groomickey</h3>
           <p class="fix"><span class="bad">Domain for sale $195 when checked Dec 16</span><span class="go">→</span><span class="good">booking-request intake</span> for premium grooming.</p>
           <div class="meta"><span class="ask">Ask for the owner</span><address>1619 Lincoln Blvd, Venice, CA 90291</address></div>
@@ -338,6 +271,46 @@
           </div>
         </article>
       </li>
+<li class="reveal">
+        <article class="card">
+          <div class="card-top"><span class="time">11:12 AM</span><span class="area">Abbot Kinney · Venice</span></div>
+          <h3>William Leaf Automotive</h3>
+          <p class="fix"><span class="bad">&ldquo;Coming Soon&rdquo; site</span><span class="go">→</span><span class="good">callback triage</span> — car, problem, best time to reach them.</p>
+          <div class="meta"><span class="ask">Ask for Alex</span><address>1745 Abbot Kinney Blvd, Venice, CA 90291</address></div>
+          <div class="actions">
+            <button class="qr-btn" type="button" data-qr="qr/william-leaf.svg" data-qr-title="William Leaf Automotive" data-qr-url="https://demo-sites-phi-steel.vercel.app/william-leaf/" aria-label="Enlarge QR code for William Leaf Automotive demo">
+              <img src="qr/william-leaf.svg" alt="QR code linking to the William Leaf Automotive demo" width="88" height="88" loading="lazy"><span>Tap to enlarge</span>
+            </button>
+            <div class="btns">
+              <a class="btn primary" href="william-leaf/">Open demo →</a>
+              <a class="btn" href="william-leaf/?owner=1">Owner view</a>
+              <a class="btn" href="william-leaf/?present=1">▶ Present</a>
+              <button class="btn" type="button" data-copy="https://demo-sites-phi-steel.vercel.app/william-leaf/">Copy link</button>
+              <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=William+Leaf+Automotive+1745+Abbot+Kinney+Blvd+Venice+CA+90291" target="_blank" rel="noopener">Directions ↗</a>
+            </div>
+          </div>
+        </article>
+      </li>
+<li class="reveal">
+        <article class="card">
+          <div class="card-top"><span class="time">11:37 AM</span><span class="area">Abbot Kinney · Venice</span></div>
+          <h3>Boulevard Coffee</h3>
+          <p class="fix"><span class="bad">Menu live, no order-ahead</span><span class="go">→</span><span class="good">order-ahead + events/patio layer</span> on one page.</p>
+          <div class="meta"><span class="ask">Ask for Billy</span><address>2321 Abbot Kinney Blvd, Venice, CA 90291</address></div>
+          <div class="actions">
+            <button class="qr-btn" type="button" data-qr="qr/boulevard-coffee.svg" data-qr-title="Boulevard Coffee" data-qr-url="https://demo-sites-phi-steel.vercel.app/boulevard-coffee/" aria-label="Enlarge QR code for Boulevard Coffee demo">
+              <img src="qr/boulevard-coffee.svg" alt="QR code linking to the Boulevard Coffee demo" width="88" height="88" loading="lazy"><span>Tap to enlarge</span>
+            </button>
+            <div class="btns">
+              <a class="btn primary" href="boulevard-coffee/">Open demo →</a>
+              <a class="btn" href="boulevard-coffee/?owner=1">Owner view</a>
+              <a class="btn" href="boulevard-coffee/?present=1">▶ Present</a>
+              <button class="btn" type="button" data-copy="https://demo-sites-phi-steel.vercel.app/boulevard-coffee/">Copy link</button>
+              <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Boulevard+Coffee+2321+Abbot+Kinney+Blvd+Venice+CA+90291" target="_blank" rel="noopener">Directions ↗</a>
+            </div>
+          </div>
+        </article>
+      </li>
     </ol>
   </section>
 
@@ -346,32 +319,12 @@
       <h2 id="sm">Santa Monica loop</h2>
       <span class="count">Walk · in order</span>
     </div>
-    <p class="note">Main Street / Ocean Park on foot — Place is a pass-by check, not a slot. Beach 1:30.</p>
+    <p class="note">Main Street / Ocean Park on foot — Place is a 12:20 pass-by check, not a slot. Beach 1:15–1:30.</p>
 
     <ol class="route">
-      <li class="reveal">
+<li class="reveal">
         <article class="card">
-          <div class="card-top"><span class="time">30-sec check only</span><span class="area">Main St · Santa Monica</span></div>
-          <h3>The Place To Be</h3>
-          <p class="fix"><span class="bad">LIKELY CLOSED Nov 2026</span><span class="go">→</span><span class="good">30-sec visual check only</span> — cross off if brown paper, do not pitch.</p>
-          <div class="meta"><span class="ask">Only if open: Sandra / Matthieu</span><address>2510B Main St, Santa Monica, CA 90405</address></div>
-          <div class="actions">
-            <button class="qr-btn" type="button" data-qr="qr/place-to-be.svg" data-qr-title="The Place To Be" data-qr-url="https://demo-sites-phi-steel.vercel.app/place-to-be/" aria-label="Enlarge QR code for The Place To Be demo">
-              <img src="qr/place-to-be.svg" alt="QR code linking to The Place To Be demo" width="88" height="88" loading="lazy"><span>Tap to enlarge</span>
-            </button>
-            <div class="btns">
-              <a class="btn primary" href="place-to-be/">Open demo →</a>
-              <a class="btn" href="place-to-be/?owner=1">Owner view</a>
-              <button class="btn" type="button" data-copy="https://demo-sites-phi-steel.vercel.app/place-to-be/">Copy link</button>
-              <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=The+Place+To+Be+2510B+Main+St+Santa+Monica+CA+90405" target="_blank" rel="noopener">Directions ↗</a>
-            </div>
-          </div>
-        </article>
-      </li>
-
-      <li class="reveal">
-        <article class="card">
-          <div class="card-top"><span class="time">11:15 AM</span><span class="area">Main St · Santa Monica</span></div>
+          <div class="card-top"><span class="time">12:05 PM</span><span class="area">Main St · Santa Monica</span></div>
           <h3>Bombshell Salon</h3>
           <p class="fix"><span class="bad">Consult by phone</span><span class="go">→</span><span class="good">consult intake</span> with hair history before they sit down.</p>
           <div class="meta"><span class="ask">Ask for Eric</span><address>2431 Main St, Santa Monica, CA 90405</address></div>
@@ -389,10 +342,28 @@
           </div>
         </article>
       </li>
-
-      <li class="reveal">
+<li class="reveal">
         <article class="card">
-          <div class="card-top"><span class="time">11:45 AM</span><span class="area">Pier Ave · Ocean Park</span></div>
+          <div class="card-top"><span class="time">12:20 PM · visual only</span><span class="area">Main St · Santa Monica</span></div>
+          <h3>The Place To Be</h3>
+          <p class="fix"><span class="bad">LIKELY CLOSED Nov 2026</span><span class="go">→</span><span class="good">30-sec visual check only</span> — cross off if brown paper, do not pitch.</p>
+          <div class="meta"><span class="ask">Only if open: Sandra / Matthieu</span><address>2510B Main St, Santa Monica, CA 90405</address></div>
+          <div class="actions">
+            <button class="qr-btn" type="button" data-qr="qr/place-to-be.svg" data-qr-title="The Place To Be" data-qr-url="https://demo-sites-phi-steel.vercel.app/place-to-be/" aria-label="Enlarge QR code for The Place To Be demo">
+              <img src="qr/place-to-be.svg" alt="QR code linking to The Place To Be demo" width="88" height="88" loading="lazy"><span>Tap to enlarge</span>
+            </button>
+            <div class="btns">
+              <a class="btn primary" href="place-to-be/">Open demo →</a>
+              <a class="btn" href="place-to-be/?owner=1">Owner view</a>
+              <button class="btn" type="button" data-copy="https://demo-sites-phi-steel.vercel.app/place-to-be/">Copy link</button>
+              <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=The+Place+To+Be+2510B+Main+St+Santa+Monica+CA+90405" target="_blank" rel="noopener">Directions ↗</a>
+            </div>
+          </div>
+        </article>
+      </li>
+<li class="reveal">
+        <article class="card">
+          <div class="card-top"><span class="time">12:27 PM</span><span class="area">Pier Ave · Ocean Park</span></div>
           <h3>G&amp;V Tailoring</h3>
           <p class="fix"><span class="bad">Dead site + &ldquo;text us&rdquo; intake</span><span class="go">→</span><span class="good">photo quote</span> — garment photo + deadline in one go.</p>
           <div class="meta"><span class="ask">Ask for Varsik</span><address>210 Pier Ave, Santa Monica, CA 90405</address></div>
@@ -410,10 +381,9 @@
           </div>
         </article>
       </li>
-
-      <li class="reveal">
+<li class="reveal">
         <article class="card">
-          <div class="card-top"><span class="time">12:20 PM</span><span class="area">Ocean Park · Santa Monica</span></div>
+          <div class="card-top"><span class="time">12:52 PM</span><span class="area">Ocean Park · Santa Monica</span></div>
           <h3>Merrihew&rsquo;s Sunset Gardens</h3>
           <p class="fix"><span class="bad">Thin front door, real shop hidden</span><span class="go">→</span><span class="good">plant hold &amp; gift</span> requests, sorted before the call.</p>
           <div class="meta"><span class="ask">Ask for Frank</span><address>1526 Ocean Park Blvd, Santa Monica, CA 90405</address></div>
@@ -431,10 +401,9 @@
           </div>
         </article>
       </li>
-
-      <li class="finish reveal">
+<li class="finish reveal">
         <article class="card card-static">
-          <div class="card-top"><span class="time beach">1:30 PM</span><span class="area">Finish</span></div>
+          <div class="card-top"><span class="time beach">1:15–1:30 PM</span><span class="area">Finish</span></div>
           <h3>Santa Monica beach</h3>
           <p class="fix">Meet a friend. Route done — whatever landed, landed.</p>
           <div class="btns" style="margin-top:16px">
