@@ -40,6 +40,7 @@
 .hero > .phys-above,
 .phys-host > .phys-above {
   position: relative;
+  z-index: 2;
 }
 
 /* Form-success confetti: fixed, above everything, never intercepts input.

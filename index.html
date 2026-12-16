@@ -6,10 +6,13 @@
 <title>Thursday Route — Demo Sites · Dec 17, 2026</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Paul's Thursday walk-in route: Venice drive-bys from the airport, then the Santa Monica loop, finishing at the beach. Seven demo concepts, QR codes, one tap each.">
-<meta name="theme-color" content="#0b0e11">
+<meta name="theme-color" content="#0c0b09">
+<link rel="canonical" href="https://demo-sites-phi-steel.vercel.app/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230c0b09'/%3E%3Cpath d='M18 50V22a8 8 0 0 1 8-8h20' fill='none' stroke='%23b9975f' stroke-width='5'/%3E%3Ccircle cx='18' cy='50' r='6' fill='%23ece4d3'/%3E%3Ccircle cx='46' cy='14' r='6' fill='%238fae9f'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
 <style>
   :root{
-    --bg:#0c0b09; --ink:#ece4d3; --muted:#a89f8c; --faint:#6f695c;
+    --bg:#0c0b09; --ink:#ece4d3; --muted:#a89f8c; --faint:#948b76;
     --gold:#b9975f; --gold-soft:#d3ba8a; --sea:#8fae9f;
     --line:rgba(236,228,211,.14); --line-strong:rgba(236,228,211,.3);
     --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
@@ -24,11 +27,11 @@
   :focus-visible{outline:1px solid var(--gold);outline-offset:4px}
 
   header.bar{position:sticky;top:0;z-index:50;background:rgba(12,11,9,.88);border-bottom:1px solid var(--line)}
-  .bar-in{max-width:880px;margin:0 auto;padding:16px 24px;display:flex;align-items:baseline;justify-content:space-between;gap:20px}
+  .bar-in{max-width:880px;margin:0 auto;padding:16px max(24px,env(safe-area-inset-right)) 16px max(24px,env(safe-area-inset-left));display:flex;align-items:baseline;justify-content:space-between;gap:20px}
   .bar .brand{font-size:11px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
   .bar .when{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
   .bar .when b{color:var(--gold-soft);font-weight:700}
-  .wrap{max-width:880px;margin:0 auto;padding:0 24px 72px}
+  .wrap{max-width:880px;margin:0 auto;padding:0 max(24px,env(safe-area-inset-right)) calc(72px + env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
 
   /* hero: a photograph with type on it, not a card */
   .hero{position:relative;margin:0 -24px;min-height:min(78svh,680px);display:flex;align-items:flex-end;isolation:isolate;overflow:hidden}
@@ -147,6 +150,12 @@
   }
   @media (max-width:480px){
     .bar .when{display:none}
+    .kicker{font-size:10px;letter-spacing:.22em;gap:12px}
+    .kicker::after{flex-basis:32px}
+    .sec-head{flex-direction:column;gap:8px}
+    .offline{flex-direction:column;align-items:flex-start}
+    .actions{flex-wrap:wrap}
+    .btns{flex:1 1 100%}
     .route li{padding-left:72px}
     .route::before{left:47px}
     .route li::after{left:44px}
@@ -205,7 +214,14 @@
 .wf-lockdown ul{margin:.3rem 0 .8rem;padding-left:1.25rem}.wf-lockdown li{line-height:1.5;margin:.3rem 0}
 .wf-queue{display:grid;gap:.6rem}.wf-queue article{border:1px solid rgba(0,0,0,.25);border-radius:14px;padding:.8rem;background:#fff}
 </style>
-<style id="v7-safety">.reveal{animation:v7vis .01s linear 1.6s forwards}@keyframes v7vis{to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important;animation:none!important}}</style></head>
+<style>
+/* v8 presentability polish */
+*{-webkit-tap-highlight-color:transparent}
+h1,h2,h3{text-wrap:balance}
+img[src=""]{visibility:hidden}
+.wf-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:.7rem}
+@media(max-width:360px){.wf-slot{min-height:104px;padding:.55rem}}
+</style><style id="v7-safety">.reveal{animation:v7vis .01s linear 1.6s forwards}@keyframes v7vis{to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important;animation:none!important}}</style></head>
 <body>
 
 <header class="bar">
@@ -218,8 +234,9 @@
 <div class="wrap">
 
   <div class="hero">
-    <img src="https://images.unsplash.com/photo-1459258350879-34886319a3c9?q=80&amp;w=1600&amp;auto=format&amp;fit=crop"
-         alt="Santa Monica Pier and Ferris wheel on the coast" fetchpriority="high">
+    <img src="https://images.unsplash.com/photo-1459258350879-34886319a3c9?q=80&amp;w=1200&amp;auto=format&amp;fit=crop"
+         srcset="https://images.unsplash.com/photo-1459258350879-34886319a3c9?q=80&amp;w=800&amp;auto=format&amp;fit=crop 800w, https://images.unsplash.com/photo-1459258350879-34886319a3c9?q=80&amp;w=1600&amp;auto=format&amp;fit=crop 1600w" sizes="100vw" width="1600" height="1067"
+         alt="Santa Monica Pier and Ferris wheel on the coast" fetchpriority="high" decoding="async">
     <div class="hero-in">
       <div class="kicker">Walk-ins · Demo concepts</div>
       <h1>Thursday,<br><em>built before the walk-in.</em></h1>
@@ -430,7 +447,7 @@ Every demo now carries workflow + social/review section and an Owner View lockdo
   <div class="dlg-in">
     <h3 id="dlgTitle">QR code</h3>
     <p class="dlg-sub" id="dlgUrl"></p>
-    <div class="dlg-qr"><img id="dlgImg" src="qr/index.svg" alt="Enlarged QR code"></div>
+    <div class="dlg-qr"><img id="dlgImg" src="qr/index.svg" alt="Enlarged QR code" width="300" height="300"></div>
     <button class="btn primary" type="button" id="dlgClose">Done</button>
   </div>
 </dialog>

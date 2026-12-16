@@ -1,7 +1,7 @@
 /* Presentation Mode — cinematic editorial. Demo talks, Paul barely talks.
    API/beats/QR/close live in present.js; this file is presentation only. */
 .present-overlay{
-  position:fixed;inset:0;z-index:200;overflow:hidden;
+  position:fixed;inset:0;z-index:400;overflow:hidden;
   background:var(--p-bg,#14100d);color:var(--p-fg,#f3ecdd);
   display:flex;flex-direction:column;
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
@@ -19,8 +19,8 @@
   background:linear-gradient(90deg,transparent,rgba(243,236,221,.22) 18%,rgba(243,236,221,.22) 82%,transparent);
 }
 .present-overlay[hidden]{display:none}
-.present-top{position:relative;z-index:2;display:flex;align-items:center;gap:20px;padding:22px 28px 18px}
-.present-brand{font-size:.66rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.present-top{position:relative;z-index:2;display:flex;align-items:center;gap:20px;padding:calc(22px + env(safe-area-inset-top)) 28px 18px}
+.present-brand{min-width:0;flex:1;font-size:.66rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* progress: fine rule segments, not pills */
 .present-dots{display:flex;gap:6px;margin-left:auto;flex:none}
 .present-dots i{width:34px;height:1px;background:rgba(243,236,221,.22);transition:background .6s ease,box-shadow .6s ease}
@@ -96,7 +96,7 @@
 .present-nav .next:hover{background:var(--p-fg,#f3ecdd)}
 .present-nav button:disabled{opacity:.28;cursor:default}
 .present-cue-toggle{
-  position:absolute;top:82px;right:28px;z-index:3;background:transparent;border:none;
+  position:absolute;top:calc(82px + env(safe-area-inset-top));right:28px;z-index:3;background:transparent;border:none;
   border-bottom:1px solid rgba(243,236,221,.35);color:inherit;border-radius:0;padding:8px 2px;
   font:inherit;font-size:.64rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;cursor:pointer;opacity:.65;
   transition:opacity .3s,border-color .3s;
@@ -125,4 +125,7 @@
 }
 /* Lockdown card is owner-only: hidden in customer view, shown inside Owner View */
 .wf-lockdown{display:none!important}
-.owner-panel .wf-lockdown,.owner-sheet .wf-lockdown{display:block!important}
+.owner-panel .wf-lockdown,.owner-sheet .wf-lockdown,.owner-card .wf-lockdown{display:block!important}
+
+.present-overlay button:focus-visible{outline:3px solid var(--p-accent,#d8b878);outline-offset:3px}
+.present-overlay{-webkit-tap-highlight-color:transparent}

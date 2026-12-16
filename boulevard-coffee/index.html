@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Coffee Shop on Abbot Kinney, Venice | Boulevard Coffee — Menu &amp; Order Ahead</title>
 <meta name="description" content="Boulevard Coffee at 2321 Abbot Kinney Blvd, Venice — espresso, matcha, smoothies &amp; pastries on the patio. ★~4.7 (~100 Google reviews). See the menu, daily hours &amp; order ahead to skip the line.">
 <link rel="canonical" href="https://demo-sites-phi-steel.vercel.app/boulevard-coffee/">
@@ -133,7 +133,7 @@ footer{background:var(--ink);color:#e8d8c2;padding:46px 0 36px;margin-top:64px}
 footer b{font-family:Fraunces,serif;color:var(--cream);font-size:1.7rem}footer a{color:#f2c879}
 .credits{font-size:.82rem;color:#bda98f}
 /* STICKY CTA morph */
-.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:grid;grid-template-columns:1.4fr 1fr;gap:8px;background:rgba(255,253,247,.95);backdrop-filter:blur(12px);border:1.5px solid var(--line);border-radius:999px;padding:7px;box-shadow:0 14px 34px rgba(43,26,18,.25);transition:transform .45s cubic-bezier(.3,.8,.3,1),opacity .45s}
+.sticky{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:grid;grid-template-columns:1.4fr 1fr;gap:8px;background:rgba(255,253,247,.95);backdrop-filter:blur(12px);border:1.5px solid var(--line);border-radius:999px;padding:7px;box-shadow:0 14px 34px rgba(43,26,18,.25);transition:transform .45s cubic-bezier(.3,.8,.3,1),opacity .45s}
 .sticky a{text-align:center;text-decoration:none;font-weight:800;border-radius:999px;padding:13px 8px;transition:background .3s}
 .sticky a:first-child{background:var(--ink);color:var(--cream)}
 .sticky.compact{left:auto;grid-template-columns:auto}
@@ -144,7 +144,7 @@ footer b{font-family:Fraunces,serif;color:var(--cream);font-size:1.7rem}footer a
  .menu{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(3,1fr)}
  .split{grid-template-columns:1fr 1.05fr}.grid{grid-template-columns:1fr 1fr}.full{grid-column:1/-1}
  .visit{grid-template-columns:repeat(3,1fr)}.formwrap{padding:38px}.steps-wrap{padding:52px 44px}
- .sticky{left:auto;right:22px;bottom:22px;width:380px}
+ .sticky{left:auto;right:22px;bottom:calc(22px + env(safe-area-inset-bottom));width:380px}
  .sticky.compact{width:auto}
 }
 @media(min-width:1040px){.menu{grid-template-columns:repeat(4,1fr)}.card figure{height:190px}}
@@ -540,10 +540,16 @@ footer b{font-size:2.4rem;font-weight:600;letter-spacing:-.03em}
  .reveal{opacity:1;transform:none}
 }
 </style>
-<style id="v7-safety">.reveal{animation:v7vis .01s linear 1.6s forwards}@keyframes v7vis{to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important;animation:none!important}}</style></head>
+<style>
+/* v8 presentability polish */
+*{-webkit-tap-highlight-color:transparent}
+h1,h2,h3{text-wrap:balance}
+img[src=""]{visibility:hidden}
+.wf-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:.7rem}
+@media(max-width:360px){.wf-slot{min-height:104px;padding:.55rem}}
+</style><style id="v7-safety">.reveal{animation:v7vis .01s linear 1.6s forwards}@keyframes v7vis{to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important;animation:none!important}}</style></head>
 <body>
 <div id="scrollProgress" aria-hidden="true"></div>
-<div class="top">Concept demo — not the live Boulevard Coffee website</div>
 <header><div class="wrap nav">
 <a class="logo" href="#top" aria-label="Boulevard Coffee home"><span class="mark" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2b1a12" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span><b>Boulevard</b><small>Coffee · Venice</small></span></a>
 <nav class="links" aria-label="Main"><a href="#menu">Menu</a><a href="#how">Order ahead</a><a href="#visit">Visit</a><a href="#faq">FAQ</a></nav>
@@ -553,7 +559,7 @@ footer b{font-size:2.4rem;font-weight:600;letter-spacing:-.03em}
 <main id="top">
 <!-- HERO -->
 <div class="hero">
-<div class="hero-media"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=1800&auto=format&fit=crop" alt="Sunlit coffee shop patio interior near Abbot Kinney Boulevard in Venice, California" width="1800" height="1200" fetchpriority="high" decoding="async"></div>
+<div class="hero-media"><img src="https://images.squarespace-cdn.com/content/v1/66d224ddb3f0a6634e26cc03/4eb47105-cfa9-48a9-bbeb-5bdaefe49f0d/BLVD43.jpg?format=1500w" alt="Boulevard Coffee white-brick storefront and wood patio under the big tree on Abbot Kinney, Venice" width="1500" height="1000" fetchpriority="high" decoding="async"></div>
 <svg class="steam" width="70" height="110" viewBox="0 0 70 110" fill="none" stroke="#fff6e8" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M22 100 q12-18 0-36 q-12-18 0-36"/><path d="M48 100 q12-18 0-36 q-12-18 0-36"/></svg>
 <aside class="hero-card rise d3" aria-label="Boulevard Coffee rating"><span class="stars" aria-hidden="true">★★★★★</span><b>~4.7 from ~100 Google reviews</b><span>On Abbot Kinney — patio, sun, no feed-digging.</span></aside>
 <div class="hero-in">
@@ -564,7 +570,7 @@ footer b{font-size:2.4rem;font-weight:600;letter-spacing:-.03em}
 <div class="ctas rise d3"><a class="btn sun" href="#order">Order ahead — skip the line →</a><a class="btn ghost" href="#menu">See the menu</a></div>
 <p class="hero-note rise d4">★ ~4.7 from ~100 Google reviews · 2321 Abbot Kinney · Pastries &amp; syrups · Daily 6:30am–4pm · Patio · wifi · laptop-friendly · dogs welcome</p>
 <div class="live-row rise d4"><span class="status-pill" id="thuStatus" role="status"><i aria-hidden="true"></i>daily hours 6:30am–4pm · open every day</span><a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=2321+Abbot+Kinney+Blvd+Venice+CA+90291" target="_blank" rel="noopener">Directions →</a><button class="btn ghost share-btn" type="button">Share</button><span class="share-msg" aria-live="polite"></span></div>
-<p class="hero-note rise d4" style="font-weight:600">Order-ahead concept: request pickup, Boulevard confirms.</p>
+<p class="hero-note rise d4" style="font-weight:600">Request pickup — Boulevard confirms.</p>
 </div></div>
 
 <!-- PROOF -->
@@ -599,7 +605,7 @@ footer b{font-size:2.4rem;font-weight:600;letter-spacing:-.03em}
 <article class="card reveal"><figure><img src="https://images.unsplash.com/photo-1505252585461-04db1eb84625?q=80&w=900&auto=format&fit=crop" alt="Fresh-blended smoothies and high-protein drinks near Abbot Kinney, Venice" width="900" height="600" loading="lazy" decoding="async"><figcaption>Smoothies</figcaption></figure>
 <div class="card-body"><h3>Smoothies &amp; protein</h3><p>Fresh-blended smoothies, including our smoothie line — post-beach, post-workout, or just because.</p><div class="tags"><span>Fresh-blended</span><span>Smoothies</span></div></div></article>
 
-<article class="card reveal"><figure><img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=900&auto=format&fit=crop" alt="In-house board golden pastries fresh from the oven in Venice, California" width="900" height="600" loading="lazy" decoding="async"><figcaption>In-house board</figcaption></figure>
+<article class="card reveal"><figure><img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=900&auto=format&fit=crop" alt="Golden pastries fresh from the oven at Boulevard Coffee in Venice, California" width="900" height="600" loading="lazy" decoding="async"><figcaption>In-house board</figcaption></figure>
 <div class="card-body"><h3>Pastries</h3><p>See the official menu for today’s pastry board.</p><div class="tags"><span>Baked in-house</span><span>While they last</span></div></div></article>
 </div></div></section>
 
@@ -625,12 +631,12 @@ footer b{font-size:2.4rem;font-weight:600;letter-spacing:-.03em}
 <ul class="list">
 <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6f8262" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Order ahead for pickup at 2321 Abbot Kinney Blvd</li>
 <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6f8262" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Catering &amp; events — coffee, matcha and pastries for your crew</li>
-<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6f8262" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Demo form — nothing is sent or charged</li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6f8262" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Pickup confirmed by Boulevard before you head over</li>
 </ul></div>
 
 <div class="formwrap reveal">
 <h3 style="font-size:1.75rem">Start a request</h3>
-<p style="color:var(--muted);margin:6px 0 0">Demo only — this shows exactly how it would work. Most people finish in under a minute.</p>
+<p style="color:var(--muted);margin:6px 0 0">Most people finish in under a minute.</p>
 <div class="progress" aria-hidden="true"><p id="progLabel">You're already started — step 1 of 2</p><div class="bar"><i id="progBar"></i></div></div>
 <div class="toggle" id="toggle" role="group" aria-label="Request type">
 <span class="pill" aria-hidden="true"></span>
@@ -646,22 +652,22 @@ footer b{font-size:2.4rem;font-weight:600;letter-spacing:-.03em}
 <div class="field full"><p class="micro" id="microQ">Build your order — tap a drink or pastry</p>
 <div class="chips" role="group" aria-labelledby="microQ"><button type="button" class="chip" data-item="latte" aria-pressed="false">Latte</button><button type="button" class="chip" data-item="espresso" aria-pressed="false">Espresso</button><button type="button" class="chip" data-item="iced matcha" aria-pressed="false">Iced matcha</button><button type="button" class="chip" data-item="smoothie" aria-pressed="false">Smoothie</button><button type="button" class="chip" data-item="smoothie" aria-pressed="false">Smoothies</button><button type="button" class="chip" data-item="house pastry" aria-pressed="false">House pastry</button></div>
 <div class="builder" aria-label="Order builder">
-<div class="builder-head"><h4 id="builderTitle">Your order card</h4><span class="demo-tag">Demo estimate</span></div>
+<div class="builder-head"><h4 id="builderTitle">Your order card</h4><span class="demo-tag">Estimate</span></div>
 <div class="builder-toggle" role="group" aria-label="Builder type"><button type="button" id="builder-order" aria-pressed="true">Order ahead</button><button type="button" id="builder-catering" aria-pressed="false">Catering</button></div>
 <ul class="order-list" id="orderList" aria-live="polite"><li class="empty">Nothing yet — tap a chip above and your order builds here.</li></ul>
 <div class="builder-meta">
 <div><label for="pickupName" id="pickupNameLabel">Pickup name</label><input id="pickupName" autocomplete="name" autocapitalize="words" placeholder="Name for the cup"></div>
-<p class="ready-est" id="readyEst" role="status"><b>Demo estimate:</b> add a drink or pastry and a ready time appears here. Boulevard confirms the real pickup.</p>
+<p class="ready-est" id="readyEst" role="status"><b>Estimate:</b> add a drink or pastry and a ready time appears here. Boulevard confirms the real pickup.</p>
 </div>
 <p class="builder-note">Prices: see the official priced menu, so none are invented here. Chips fill the box below; you can still type or edit it.</p>
 </div>
 <label for="items" id="itemsLabel">What would you like? <span aria-hidden="true">*</span></label><textarea id="items" rows="3" required placeholder="e.g. 1 iced matcha with house syrup, 1 latte, 2 pastries"></textarea><p class="err">Tell us what you'd like.</p></div>
 <div class="field full"><label for="notes">Notes</label><textarea id="notes" rows="2" placeholder="Allergies, milk preference, event details…"></textarea></div>
 </div></div>
-<p class="note">Demo-labeled concept: submitting shows a summary here only. No order is placed and no payment is taken.</p>
-<button class="btn primary" type="submit" style="width:100%" id="submitBtn">Request pickup →</button>
+<p class="note">No payment is taken here — Boulevard confirms first.</p>
+<button class="btn primary" type="submit" style="width:100%" id="submitBtn">Request pickup →</button><p class="preview-note" style="font-size:.78rem;opacity:.72;margin:.6rem 0 0;text-align:center">Preview only — nothing is sent yet.</p>
 <div class="success" id="success" role="status" aria-live="polite" tabindex="-1">
-<h3>☀ Request ready (demo)</h3>
+<h3>☀ Request ready</h3>
 <p style="margin:0;color:var(--muted)">Here's what Boulevard would receive:</p>
 <dl id="summary"></dl><p style="font-weight:800;margin:14px 0 0">What happens next</p><ol class="whatnext"><li><b>1.</b> Boulevard confirms your pickup / event.</li><li><b>2.</b> You arrive at 2321 Abbot Kinney Blvd — no line.</li><li><b>3.</b> Grab it to go, or take the patio and slow down.</li></ol>
 <div class="success-actions"><button class="btn primary" type="button" id="copySummary">Copy summary</button><a class="btn ghost" href="https://instagram.com/boulevard.venice" target="_blank" rel="noopener">Instagram @boulevard.venice →</a><button class="btn ghost" type="button" id="again">Start another request</button><span class="copy-msg" id="copyMsg" aria-live="polite"></span></div>
@@ -699,23 +705,23 @@ footer b{font-size:2.4rem;font-weight:600;letter-spacing:-.03em}
 <div class="ctas"><a class="btn sun" href="#order">Order ahead →</a><a class="btn ghost" href="https://instagram.com/boulevard.venice" target="_blank" rel="noopener">@boulevard.venice</a></div>
 </div></div></section>
 <!-- WF-LOCKDOWN-V6 --><section class="wf" id="workflow-social" aria-label="Workflow and social upgrade"><div class="wf-wrap">
-<p class="wf-k">Patio · work · order-ahead concept</p><h2>The patio is the office. <em>Order ahead is the upgrade.</em></h2><p class="wf-lede">Official menu + hours already live on Boulevard's site — this demo adds the layer on top. Demo only: no order is sent, no payment taken.</p><div class="wf-grid"><article class="wf-card"><span class="wf-demo-tag">Concept mock · not live ordering</span>
+<p class="wf-k">Patio · work · order ahead</p><h2>The patio is the office. <em>Order ahead is the upgrade.</em></h2><p class="wf-lede">Official menu + hours already live on Boulevard's site — this adds the layer on top. No payment taken here.</p><div class="wf-grid"><article class="wf-card"><span class="wf-demo-tag">Preview · order ahead</span>
 <h3>Order ahead, skip the line</h3><form class="wf-demo-form wf-form">
 <label>Name<input name="Name" autocomplete="name"></label><label>Mobile<input name="Mobile" type="tel"></label>
 <label>Items<textarea name="Items" placeholder="e.g. Flat white + matcha — from the official menu"></textarea></label>
 <label>Pickup time<input name="Pickup time" type="time"></label>
-<button class="wf-btn" type="submit">Preview order-ahead request — demo</button><div class="wf-summary"></div></form>
+<button class="wf-btn" type="submit">Preview order-ahead request</button><div class="wf-summary"></div></form>
 <p>Live version plugs into whatever POS Billy confirms — this mock claims no integration.</p></article>
 <article class="wf-card"><h3>Patio / work / Wi-Fi</h3>
 <p><strong>Patio seating, dogs welcome. Free Wi-Fi — bring a laptop, regulars work here.</strong> Parking lot next door. Open <strong>every day 6:30am–4pm</strong> (official site).</p>
 <p>Wi-Fi password / laptop policy: ask at the counter — not published here until Billy confirms the house rules.</p>
-<h3>Patio Pass — an idea to ask about</h3><p>A prepaid regulars' pass (for example 10 drinks) is a <strong>concept for Billy to approve</strong>, not an existing product. Price and terms would be his call — would it fit the vibe, or cheapen it?</p></article></div>
-<div class="wf-grid"><article class="wf-card"><span class="wf-demo-tag">Concept · events intake</span><h3>Pop-ups, patio bookings &amp; group orders</h3>
+<h3>Patio Pass — an idea to ask about</h3><p>A prepaid regulars' pass (for example 10 drinks) is a <strong>idea for Billy to approve</strong>, not an existing product. Price and terms would be his call — would it fit the vibe, or cheapen it?</p></article></div>
+<div class="wf-grid"><article class="wf-card"><span class="wf-demo-tag">Events intake</span><h3>Pop-ups, patio bookings &amp; group orders</h3>
 <p>Today events go to a bare email. This form would qualify the ask first, then route to <strong>info@blvd.cafe</strong>.</p>
 <form class="wf-demo-form wf-form"><label>Type<select name="Event type"><option>Pop-up</option><option>Patio booking</option><option>Group order</option><option>Partnership</option></select></label>
 <label>Date<input name="Date" type="date"></label><label>Headcount<input name="Headcount" type="number" min="1"></label>
 <label>Contact<input name="Contact" placeholder="Name + email or mobile"></label><label>Notes<textarea name="Notes"></textarea></label>
-<button class="wf-btn" type="submit">Preview events request — demo</button><div class="wf-summary"></div></form></article>
+<button class="wf-btn" type="submit">Preview events request</button><div class="wf-summary"></div></form></article>
 <article class="wf-card"><h3>Menu, hours &amp; reviews</h3><p>Priced menu and daily 6:30am–4pm hours are on the official site. Follow patio mornings and pop-ups at <strong>@boulevard.venice</strong>.</p>
 <div class="wf-social"><a class="" href="https://www.boulevardcoffeevenice.com/menu" target="_blank" rel="noopener">Official menu ↗</a><a class="wf-alt" href="https://www.boulevardcoffeevenice.com/about-us" target="_blank" rel="noopener">About / hours / events email ↗</a><a class="wf-alt" href="https://www.instagram.com/boulevard.venice/" target="_blank" rel="noopener">Instagram @boulevard.venice ↗</a><a class="wf-alt" href="https://www.google.com/search?q=Boulevard+Coffee+2321+Abbot+Kinney+Venice+reviews" target="_blank" rel="noopener">Review on Google (search) ↗</a></div>
 <p>Review button opens a Google search until Billy supplies/claims the direct review link — no fake place link.</p></article></div></div></section></main>
@@ -724,7 +730,7 @@ footer b{font-size:2.4rem;font-weight:600;letter-spacing:-.03em}
 <b>Boulevard Coffee</b>
 <p>2321 Abbot Kinney Blvd, Venice, CA 90291 · Daily 6:30am–4pm · <a href="https://instagram.com/boulevard.venice" target="_blank" rel="noopener">@boulevard.venice</a> · Co-founded by Billy Meakes</p>
 <p style="font-size:.92rem">Demo concept by Paul — a possible website for Boulevard Coffee, adding order-ahead, events intake, and patio/wifi answers on top of the official priced menu + daily 6:30am–4pm hours / catering intake. Not the live site; details should be confirmed with the business before launch. Prices live on the official menu; no public phone number was found.</p>
-<p class="credits">Photos: Unsplash (concept imagery, not Boulevard's own) — cafe interior, latte art, matcha, smoothies, croissants.</p>
+<p class="credits">Storefront photo: Boulevard Coffee (boulevardcoffeevenice.com). Other photos: Unsplash — latte art, matcha, smoothies, pastries.</p>
 <button class="owner-open" type="button" id="ownerOpen">Owner view — for Billy →</button>
 </div></footer>
 
@@ -909,15 +915,15 @@ function updateBuilder(){
  if(total&&mode==='order'&&countInput)countInput.value=total;
  if(est){
   if(mode==='catering'){
-   est.innerHTML='<b>Demo estimate:</b> catering is confirmed by date &amp; headcount — no ready time is promised here. Boulevard confirms the details.';
+   est.innerHTML='<b>Estimate:</b> catering is confirmed by date &amp; headcount — no ready time is promised here. Boulevard confirms the details.';
   }else if(!total){
-   est.innerHTML='<b>Demo estimate:</b> add a drink or pastry and a ready time appears here. Boulevard confirms the real pickup.';
+   est.innerHTML='<b>Estimate:</b> add a drink or pastry and a ready time appears here. Boulevard confirms the real pickup.';
   }else{
    var mins=Math.min(25,8+2*(total-1));
    var ready=new Date(Date.now()+mins*60000);
    var who=pickupName&&pickupName.value.trim()?' for '+pickupName.value.trim():'';
    est.textContent='';
-   var b=document.createElement('b');b.textContent='Demo estimate: ';
+   var b=document.createElement('b');b.textContent='Estimate: ';
    est.append(b,document.createTextNode('ready ~'+fmtTime(ready)+' ('+mins+' min, '+total+' item'+(total>1?'s':'')+')'+who+' — Boulevard confirms the actual pickup.'));
   }
  }

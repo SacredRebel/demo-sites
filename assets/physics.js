@@ -230,17 +230,11 @@
   }
 
   function initConfetti() {
-    document.addEventListener('submit', function (e) {
-      var form = e.target;
-      var r = form && form.getBoundingClientRect
-        ? form.getBoundingClientRect() : null;
-      var x = r ? r.left + r.width / 2 : window.innerWidth / 2;
-      var y = r ? Math.max(r.top, 60) : window.innerHeight / 3;
-      setTimeout(function () { burstConfetti(x, y); }, 60);
-    }, true);
+    /* No confetti on submit itself: a failed validation must not
+       celebrate. The success-visibility observer below is the trigger. */
 
     var wasVisible = new WeakSet();
-    var successSel = '[class*="success"], [id*="success"]';
+    var successSel = '[class*="success"], [id*="success"], .wf-summary';
     document.querySelectorAll(successSel).forEach(function (el) {
       if (isVisible(el)) wasVisible.add(el); /* don't fire on page load */
     });

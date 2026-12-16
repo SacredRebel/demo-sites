@@ -49,20 +49,20 @@ var DATA={
 {k:"Close",h:CLOSE.h,li:[CLOSE.price,"Front door on your Shopify · hold requests to your phone · shop/events/gift surfaced","Yes? Mobile → deposit → who updates Shopify → confirm rules/hours → live in days"],qr:1,cue:"Frank slammed = 30 seconds + link."}]}
 };
 var cfg=DATA[slug]; if(!cfg) return;
-var i=0,cues=false,ov,stage,dots,cueBox,prev,next;
+var i=0,cues=false,ov,stage,dots,cueBox,prev,next,lastFocus=null;
 function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt)e.textContent=txt;return e;}
 function build(){
- ov=el("div","present-overlay");ov.hidden=true;ov.setAttribute("role","dialog");ov.setAttribute("aria-label",cfg.name+" presentation");
+ ov=el("div","present-overlay");ov.hidden=true;ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label",cfg.name+" presentation");
  ov.style.setProperty("--p-bg",cfg.bg);ov.style.setProperty("--p-accent",cfg.accent);
  var top=el("div","present-top");top.appendChild(el("span","present-brand",cfg.name+" · Presentation"));
- dots=el("div","present-dots");cfg.beats.forEach(function(){dots.appendChild(el("i"));});top.appendChild(dots);
- var x=el("button","present-x","×");x.setAttribute("aria-label","Exit presentation");x.onclick=close;top.appendChild(x);ov.appendChild(top);
- var ct=el("button","present-cue-toggle","Presenter cues");ct.onclick=function(){cues=!cues;render();};ov.appendChild(ct);
- stage=el("div","present-stage");ov.appendChild(stage);
+ dots=el("div","present-dots");dots.setAttribute("role","img");dots.setAttribute("aria-label","Beat 1 of "+cfg.beats.length);cfg.beats.forEach(function(b,j){var d=el("i");d.setAttribute("aria-hidden","true");dots.appendChild(d);});top.appendChild(dots);
+ var x=el("button","present-x","×");x.type="button";x.setAttribute("aria-label","Exit presentation");x.onclick=close;top.appendChild(x);ov.appendChild(top);
+ var ct=el("button","present-cue-toggle","Presenter cues");ct.type="button";ct.setAttribute("aria-pressed","false");ct.onclick=function(){cues=!cues;ct.setAttribute("aria-pressed",cues?"true":"false");render();};ov.appendChild(ct);
+ stage=el("div","present-stage");stage.setAttribute("aria-live","polite");ov.appendChild(stage);
  cueBox=el("div","present-cue");cueBox.hidden=true;ov.appendChild(cueBox);
  var nav=el("div","present-nav");
- prev=el("button","","← Back");prev.onclick=function(){go(i-1);};
- next=el("button","next","Next →");next.onclick=function(){if(i>=cfg.beats.length-1)close();else go(i+1);};
+ prev=el("button","","← Back");prev.type="button";prev.onclick=function(){go(i-1);};
+ next=el("button","next","Next →");next.type="button";next.onclick=function(){if(i>=cfg.beats.length-1)close();else go(i+1);};
  nav.appendChild(prev);nav.appendChild(next);ov.appendChild(nav);
  var tx=null;
  ov.addEventListener("touchstart",function(e){tx=e.touches[0].clientX;},{passive:true});
@@ -79,26 +79,27 @@ function render(){
  if(b.before){var f=el("div","present-flow");
    var r1=el("div","row before");r1.appendChild(el("span","tag","Before"));r1.appendChild(document.createTextNode(b.before));f.appendChild(r1);
    var r2=el("div","row after");r2.appendChild(el("span","tag","After"));r2.appendChild(document.createTextNode(b.after));f.appendChild(r2);s.appendChild(f);}
- if(b.demo){var db=el("button","present-open-btn","Tap the live demo ↓");db.onclick=function(){close();window.scrollTo({top:0,behavior:"smooth"});};s.appendChild(db);}
+ if(b.demo){var db=el("button","present-open-btn","Tap the live demo ↓");db.type="button";db.onclick=function(){close();window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});};s.appendChild(db);}
  if(b.qr){var q=el("div","present-qr");var img=document.createElement("img");img.src="/qr/"+slug+".svg";img.alt="QR code to this demo";q.appendChild(img);
    q.appendChild(el("span","scan","Scan it — the demo lives on your phone, not just mine. Then tell me yes or not really."));s.appendChild(q);}
  stage.appendChild(s);
- Array.prototype.forEach.call(dots.children,function(d,j){d.className=j<=i?"on":"";});
+ Array.prototype.forEach.call(dots.children,function(d,j){d.className=j<=i?"on":"";});dots.setAttribute("aria-label","Beat "+(i+1)+" of "+cfg.beats.length+": "+b.k);
  prev.disabled=i===0;next.textContent=i>=cfg.beats.length-1?"Done ✓":"Next →";
  cueBox.hidden=!cues;
  if(cues){cueBox.innerHTML="";cueBox.appendChild(el("b","","Paul — say only this"));cueBox.appendChild(document.createTextNode(b.cue||""));}
 }
 function go(n){i=Math.max(0,Math.min(cfg.beats.length-1,n));render();}
-function open(){if(!ov)build();ov.hidden=false;document.body.style.overflow="hidden";i=0;render();}
-function close(){if(ov)ov.hidden=true;document.body.style.overflow="";}
+function open(){if(!ov)build();lastFocus=document.activeElement;ov.hidden=false;document.body.style.overflow="hidden";i=0;render();if(next)next.focus();}
+function close(){if(!ov||ov.hidden)return;ov.hidden=true;document.body.style.overflow=document.querySelector(".owner-overlay.open")?"hidden":"";if(lastFocus&&lastFocus.focus)lastFocus.focus();}
 window.__presentOpen=open;
 document.addEventListener("keydown",function(e){
- if(e.key==="Escape")close();
- if(ov&&!ov.hidden){if(e.key==="ArrowRight"||e.key===" ")go(i+1);if(e.key==="ArrowLeft")go(i-1);}
- else if((e.key==="p"||e.key==="P")&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))open();
+ if(e.key==="Escape"&&ov&&!ov.hidden)close();
+ if(ov&&!ov.hidden){if(e.key==="ArrowRight"||(e.key===" "&&!/BUTTON|A/.test(document.activeElement.tagName))){e.preventDefault();go(i+1);}if(e.key==="ArrowLeft")go(i-1);}
+ else if((e.key==="p"||e.key==="P")&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!document.querySelector(".owner-overlay.open,.owner-backdrop.open"))open();
+ if(ov&&!ov.hidden&&e.key==="Tab"){var f=Array.prototype.filter.call(ov.querySelectorAll("button:not([disabled])"),function(x){return x.offsetParent!==null;});if(f.length){var first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}}
 });
 function injectOwnerButton(){
- var panel=document.querySelector(".owner-panel,.owner-sheet");
+ var panel=document.querySelector(".owner-panel,.owner-sheet,.owner-card");
  var lock=document.querySelector(".wf-lockdown");
  if(panel&&lock&&!panel.contains(lock))panel.appendChild(lock);
  if(!panel||panel.querySelector(".present-open-btn"))return;

@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Place To Be | French Bakery &amp; Croissants, Santa Monica</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Place To Be — verify open first | French Bakery, Santa Monica</title>
 <meta name="description" content="Concept page only — verify open first. The Place To Be, 2510B Main St, Santa Monica: conditional link-hub/catering concept if reopened; nothing here is a live order.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="author" content="The Place To Be">
@@ -449,8 +449,9 @@ header.site{animation:fadein 1s var(--ease) .25s both}
   .btn::after{display:none}
   .menu-photo:hover img,.visit-photo:hover img,.photo-strip figure:hover img,.final:hover img{transform:none}
 }
+body.at-form .sticky{visibility:hidden}body{padding-bottom:env(safe-area-inset-bottom)}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Bakery", "name": "The Place To Be", "description": "Family French bakery in Santa Monica since 2018. Butter croissant, almond croissant, pain au chocolat, ham and cheese croissant, quiche and sandwich parisien, baked with ask about allergens (not gluten-free) flour.", "url": "https://demo-sites-phi-steel.vercel.app/place-to-be/", "telephone": "+1-310-399-0743", "servesCuisine": "French", "foundingDate": "2018", "address": {"@type": "PostalAddress", "streetAddress": "2510B Main St", "addressLocality": "Santa Monica", "addressRegion": "CA", "postalCode": "90405", "addressCountry": "US"}, "sameAs": ["https://www.instagram.com/theplacetobesm"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Bakery", "name": "The Place To Be", "description": "Family French bakery in Santa Monica since 2018. Butter croissant, almond croissant, pain au chocolat, ham and cheese croissant, quiche and sandwich parisien, baked with wheat flour (ask about allergens).", "url": "https://demo-sites-phi-steel.vercel.app/place-to-be/", "telephone": "+1-310-399-0743", "servesCuisine": "French", "foundingDate": "2018", "address": {"@type": "PostalAddress", "streetAddress": "2510B Main St", "addressLocality": "Santa Monica", "addressRegion": "CA", "postalCode": "90405", "addressCountry": "US"}, "sameAs": ["https://www.instagram.com/theplacetobesm"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this preorder live yet?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet — this page is a concept demo, so the form sends nothing. Today, ordering ahead runs through DoorDash, Uber Eats, or a call to (310) 399-0743. The idea here is ordering direct: bakery price, your box set aside, pickup on Main Street."}}, {"@type": "Question", "name": "Why not just use a delivery app?", "acceptedAnswer": {"@type": "Answer", "text": "You can — but apps add markup and fees, and the pastry travels. Preordering direct means the bakery’s price at the counter, a box with your name on it, and a croissant that’s still warm."}}, {"@type": "Question", "name": "What about the flour (ask the bakery about allergens)?", "acceptedAnswer": {"@type": "Answer", "text": "The bakery bakes with flour (ask the bakery about allergens). For a specific item or an allergy, add a note to your preorder or ask Matthieu when you call."}}, {"@type": "Question", "name": "Can I order for an office or brunch?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — switch the form to “Catering,” add a headcount and date, and note the occasion. Butter and almond croissants with a quiche travel very well."}}, {"@type": "Question", "name": "When are you closed?", "acceptedAnswer": {"@type": "Answer", "text": "Mondays. Thursday hours are 7:30am–3pm — and the good stuff goes early, which is rather the point of reserving."}}]}</script>
 <link rel="stylesheet" href="/assets/physics.css">
 
@@ -515,7 +516,14 @@ section{padding-top:clamp(4.5rem,9vw,7.5rem);padding-bottom:clamp(4.5rem,9vw,7.5
 .head p,.hero-lede{line-height:1.74}
 @media(prefers-reduced-motion:reduce){.hero-media img{animation:none}}
 </style>
-<style id="v7-safety">.reveal{animation:v7vis .01s linear 1.6s forwards}@keyframes v7vis{to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important;animation:none!important}}</style></head>
+<style>
+/* v8 presentability polish */
+*{-webkit-tap-highlight-color:transparent}
+h1,h2,h3{text-wrap:balance}
+img[src=""]{visibility:hidden}
+.wf-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:.7rem}
+@media(max-width:360px){.wf-slot{min-height:104px;padding:.55rem}}
+</style><style id="v7-safety">.reveal{animation:v7vis .01s linear 1.6s forwards}@keyframes v7vis{to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important;animation:none!important}}</style></head>
 <body>
 <div id="scroll-progress" aria-hidden="true"></div>
 <div class="ribbon">Concept demo — <strong>verify open first.</strong> Nothing here is sent; do not rely on hours/menu until confirmed open.</div>
@@ -529,7 +537,7 @@ section{padding-top:clamp(4.5rem,9vw,7.5rem);padding-bottom:clamp(4.5rem,9vw,7.5
     <nav class="nav-links" aria-label="Main">
       <a href="#menu">Today’s case</a><a href="#direct">Order direct</a><a href="#preorder">Preorder</a><a href="#visit">Visit</a>
     </nav>
-    <a class="btn nav-call" href="#workflow-social" aria-label="Call The Place To Be at (310) 399-0743">
+    <a class="btn nav-call" href="tel:+13103990743" aria-label="Call The Place To Be at (310) 399-0743">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg>
       <span>(310) 399-0743</span>
     </a>
@@ -685,7 +693,7 @@ section{padding-top:clamp(4.5rem,9vw,7.5rem);padding-bottom:clamp(4.5rem,9vw,7.5
             <p class="form-intro">You’re already started — pick a box, tap a time, done in about a minute. Nothing is charged here.</p>
             <div class="progress" aria-live="polite">
               <div class="progress-top"><span id="progress-label">Step 1 of 3 · Your box is started</span><span id="progress-pct">22%</span></div>
-              <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
+              <div class="progress-track" role="progressbar" aria-label="Preorder progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="22" id="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
             </div>
 
             <fieldset>
@@ -744,12 +752,7 @@ section{padding-top:clamp(4.5rem,9vw,7.5rem);padding-bottom:clamp(4.5rem,9vw,7.5
                 <div class="field">
                   <label for="pickup-time">Pickup time</label>
                   <input type="time" id="pickup-time" min="07:30" max="15:00" aria-describedby="time-error time-hint">
-                  <div class="time-chips" role="group" aria-label="Quick pickup times">
-                    <button type="button" class="chip" data-time="07:30">7:30am</button>
-                    <button type="button" class="chip" data-time="08:30">8:30am</button>
-                    <button type="button" class="chip" data-time="10:00">10:00am</button>
-                    <button type="button" class="chip" data-time="12:00">12:00pm</button>
-                  </div>
+                  
                   <p class="hint" id="time-hint" style="margin:.45rem 0 0">Thursday 7:30am–3pm; we confirm your slot.</p>
                   <p class="error" id="time-error">Please choose a pickup time.</p>
                 </div>
@@ -776,18 +779,18 @@ section{padding-top:clamp(4.5rem,9vw,7.5rem);padding-bottom:clamp(4.5rem,9vw,7.5
 
             <div class="demo-note" role="note">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 11v5"/></svg>
-              <span><strong>Demo concept:</strong> submitting shows exactly what confirmation would look like — nothing is sent to the bakery. For a real order today, call <a href="#workflow-social">(310) 399-0743</a>.</span>
+              <span><strong>Preview:</strong> submitting shows exactly what confirmation would look like — nothing is sent to the bakery. For a real order today, call <a href="tel:+13103990743">(310) 399-0743</a>.</span>
             </div>
 
             <button class="btn btn-ink submit-btn" type="submit">Send preorder request
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </button>
+            </button><p class="preview-note" style="font-size:.78rem;opacity:.72;margin:.6rem 0 0;text-align:center">Preview only — nothing is sent yet.</p>
             <ol class="next-steps" aria-label="What happens next">
-              <li><b>1.</b><span>You send the request (demo: nothing leaves this page).</span></li>
+              <li><b>1.</b><span>You send the request.</span></li>
               <li><b>2.</b><span>Live, the bakery confirms by phone and labels your box.</span></li>
               <li><b>3.</b><span>You pick up warm at 2510B Main St and pay the bakery price.</span></li>
             </ol>
-            <p class="form-fine">Demo only — no payment, no account, nothing sent.</p>
+            <p class="form-fine">No payment, no account.</p>
           </form>
 
           <div class="success" id="success" tabindex="-1" role="status" aria-live="polite">
@@ -796,14 +799,14 @@ section{padding-top:clamp(4.5rem,9vw,7.5rem);padding-bottom:clamp(4.5rem,9vw,7.5
             <p id="success-copy"></p>
             <div class="recap" id="success-recap"></div>
             <p><strong>Your next step:</strong> add a phone reminder for pickup, and bring your name — your box would be waiting behind the counter. Want a second box for someone? Start another request below.</p>
-            <p><strong>Demo reminder:</strong> this request was not sent anywhere. Live, the bakery would confirm by phone — only if verified open, call <a href="#workflow-social">(310) 399-0743</a>.</p>
+            <p><strong>Reminder:</strong> this request was not sent anywhere. Live, the bakery would confirm by phone — only if verified open, call <a href="tel:+13103990743">(310) 399-0743</a>.</p>
             <div class="actions">
               <button class="btn btn-ghost" type="button" id="copy-summary-btn">Copy summary</button>
               <a class="btn btn-butter" id="text-summary-btn" href="sms:+13103990743?&amp;body=">Text summary to bakery</a>
               <button class="btn btn-ghost" type="button" id="again-btn">Make another request</button>
               <a class="btn btn-ghost" href="#workflow-social">Verify open first</a>
             </div>
-            <p style="margin-top:.9rem"><strong>Demo:</strong> “Text summary” opens your own messages app with the summary prefilled to (310) 399-0743 — you review it and send it yourself; nothing is sent automatically. <span id="copy-feedback" aria-live="polite" style="font-weight:700;color:var(--ok)"></span></p>
+            <p style="margin-top:.9rem">“Text summary” opens your own messages app with the summary prefilled to (310) 399-0743 — you review it and send it yourself; nothing is sent automatically. <span id="copy-feedback" aria-live="polite" style="font-weight:700;color:var(--ok)"></span></p>
           </div>
         </div>
 
@@ -839,7 +842,7 @@ section{padding-top:clamp(4.5rem,9vw,7.5rem);padding-bottom:clamp(4.5rem,9vw,7.5
           </div>
           <div class="visit-row">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg>
-            <div><strong><a href="#workflow-social">(310) 399-0743</a></strong><span>Call for today’s case or a real order</span></div>
+            <div><strong><a href="tel:+13103990743">(310) 399-0743</a></strong><span>Call for today’s case or a real order</span></div>
           </div>
           <div class="visit-row">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></svg>
@@ -852,7 +855,7 @@ section{padding-top:clamp(4.5rem,9vw,7.5rem);padding-bottom:clamp(4.5rem,9vw,7.5
           <div style="display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.6rem">
             <a class="btn btn-ink" href="#preorder">Reserve pickup</a>
             <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=The+Place+To+Be%2C+2510B+Main+St%2C+Santa+Monica%2C+CA+90405" target="_blank" rel="noopener">Get directions</a>
-            <a class="btn btn-ghost" href="#workflow-social">Tap to call</a>
+            <a class="btn btn-ghost" href="tel:+13103990743">Tap to call</a>
             <button class="btn btn-ghost share-btn" type="button" data-share>Share</button>
             <span class="share-feedback" data-share-feedback aria-live="polite"></span>
           </div>
@@ -868,7 +871,7 @@ section{padding-top:clamp(4.5rem,9vw,7.5rem);padding-bottom:clamp(4.5rem,9vw,7.5
         <h2 class="serif" style="font-size:clamp(2.2rem,7vw,3.2rem);margin:.7rem 0 .6rem">Before you <em style="color:var(--caramel)">reserve</em></h2>
         <details>
           <summary>Is this preorder live yet?</summary>
-          <p>Not yet — this page is a concept demo, so the form sends nothing. Today, ordering ahead runs through DoorDash, Uber Eats, or a call to <a href="#workflow-social">(310) 399-0743</a>. The idea here is ordering direct: bakery price, your box set aside, pickup on Main Street.</p>
+          <p>Not yet — this page is a concept demo, so the form sends nothing. Today, ordering ahead runs through DoorDash, Uber Eats, or a call to <a href="tel:+13103990743">(310) 399-0743</a>. The idea here is ordering direct: bakery price, your box set aside, pickup on Main Street.</p>
         </details>
         <details>
           <summary>Why not just use a delivery app?</summary>
@@ -912,7 +915,7 @@ section{padding-top:clamp(4.5rem,9vw,7.5rem);padding-bottom:clamp(4.5rem,9vw,7.5
 <article class="wf-card"><span class="wf-demo-tag">Conditional · owner sets terms</span><h3>Catering inquiry, only if open</h3>
 <form class="wf-demo-form wf-form"><label>Date<input name="Catering date" type="date"></label><label>Headcount<input name="Headcount" type="number" min="1"></label>
 <label>Type<select name="Type"><option>Corporate</option><option>Private</option><option>Dozen croissants / pickup</option></select></label>
-<label>Contact<input name="Contact"></label><button class="wf-btn" type="submit">Preview inquiry — demo, not sent</button><div class="wf-summary"></div></form>
+<label>Contact<input name="Contact"></label><button class="wf-btn" type="submit">Preview inquiry — not sent</button><div class="wf-summary"></div></form>
 <p>Minimum, deposit, delivery, and lead time stay blank until the owner re-confirms them.</p></article></div></div></section></main>
 
 <footer>
@@ -928,7 +931,7 @@ section{padding-top:clamp(4.5rem,9vw,7.5rem);padding-bottom:clamp(4.5rem,9vw,7.5
       </div>
       <div>
         <strong style="color:#fff">Say bonjour</strong>
-        <p style="margin:.6rem 0 0"><a href="#workflow-social">(310) 399-0743</a><br><a href="https://www.instagram.com/theplacetobesm" target="_blank" rel="noopener">@theplacetobesm</a><br><a href="#preorder">Preorder concept</a></p>
+        <p style="margin:.6rem 0 0"><a href="tel:+13103990743">(310) 399-0743</a><br><a href="https://www.instagram.com/theplacetobesm" target="_blank" rel="noopener">@theplacetobesm</a><br><a href="#preorder">Preorder concept</a></p>
       </div>
     </div>
     <div class="footer-note">
@@ -942,7 +945,7 @@ section{padding-top:clamp(4.5rem,9vw,7.5rem);padding-bottom:clamp(4.5rem,9vw,7.5
 
 
 <div class="owner-backdrop" id="owner-backdrop" hidden>
-  <div class="owner-panel" id="owner-panel" role="dialog" aria-modal="true" aria-labelledby="owner-title">
+  <div class="owner-panel" id="owner-panel" inert role="dialog" aria-modal="true" aria-labelledby="owner-title">
     <div class="owner-top">
       <div><p class="eyebrow">Owner view · Matthieu</p>
       <h2 id="owner-title">Here&rsquo;s what&rsquo;s broken, and what this <em>fixes.</em></h2></div>
@@ -990,7 +993,7 @@ section{padding-top:clamp(4.5rem,9vw,7.5rem);padding-bottom:clamp(4.5rem,9vw,7.5
     <span id="sticky-label">Verify open first</span>
     <span class="badge" id="sticky-badge">0</span>
   </a>
-  <a class="call" href="#workflow-social">
+  <a class="call" href="tel:+13103990743">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg>
     Call
   </a>
@@ -1341,7 +1344,6 @@ section{padding-top:clamp(4.5rem,9vw,7.5rem);padding-bottom:clamp(4.5rem,9vw,7.5
     document.body.classList.toggle("scrolled", window.scrollY > window.innerHeight * .75);
     var r = formSection.getBoundingClientRect();
     document.body.classList.toggle("at-form", r.top < window.innerHeight * .55 && r.bottom > window.innerHeight * .4);
-    render();
     ticking = false;
   }
   window.addEventListener("scroll", function(){
@@ -1349,23 +1351,8 @@ section{padding-top:clamp(4.5rem,9vw,7.5rem);padding-bottom:clamp(4.5rem,9vw,7.5
   }, {passive:true});
 
 
-  /* ===== V4 live utility ===== */
-  /* Thu hours status: open/closed computed ONLY for Thursday (known 7:30-3);
-     other days just state Thu hours; Mondays are known closed. */
-  (function thuStatus(){
-    var now = new Date(), day = now.getDay(), mins = now.getHours() * 60 + now.getMinutes();
-    document.querySelectorAll("[data-thu-status]").forEach(function(el){
-      el.classList.remove("is-open","is-closed");
-      if(day === 4){
-        var open = mins >= 450 && mins < 900;
-        el.textContent = "Thu hours 7:30-3 · " + (open ? "Open now" : "Closed now");
-        el.classList.add(open ? "is-open" : "is-closed");
-      } else {
-        el.textContent = "Thu: 7:30am-3pm" + (day === 1 ? " · Closed Mondays" : "");
-      }
-    });
-  })();
-
+  /* Static verify-open status: no open-now computation for a conditional page. */
+  document.querySelectorAll("[data-thu-status]").forEach(function(el){el.textContent="Verify open first · Thu hours were 7:30am–3pm";});
   /* share: native sheet, fallback copy link with feedback */
   document.querySelectorAll("[data-share]").forEach(function(btn){
     btn.addEventListener("click", function(){
@@ -1419,12 +1406,12 @@ section{padding-top:clamp(4.5rem,9vw,7.5rem);padding-bottom:clamp(4.5rem,9vw,7.5
   function openOwner(){
     lastFocus = document.activeElement;
     ownerBackdrop.hidden = false;
-    requestAnimationFrame(function(){ ownerBackdrop.classList.add("open"); });
+    requestAnimationFrame(function(){ ownerBackdrop.classList.add("open"); ownerPanel.removeAttribute("inert"); });
     document.body.classList.add("owner-open");
     document.getElementById("owner-close").focus();
   }
   function closeOwner(){
-    ownerBackdrop.classList.remove("open");
+    ownerBackdrop.classList.remove("open"); ownerPanel.setAttribute("inert","");
     ownerBackdrop.hidden = true;
     document.body.classList.remove("owner-open");
     if(lastFocus && lastFocus.focus) lastFocus.focus();

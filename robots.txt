@@ -1,4 +1,2 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://demo-sites-phi-steel.vercel.app/sitemap.xml
