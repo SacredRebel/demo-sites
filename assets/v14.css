@@ -213,3 +213,7 @@ body.v14-gv header .mark{border:1.5px solid #14213d!important;background:#f5efe1
 }
 body.v14-gv header .brand *,body.v14-gv header .brand{color:#14213d!important;opacity:1!important}
 body.v14-gv header .btn{color:#f4eee1!important}
+@media(max-width:899px){
+ body.v14 header .brand>span:last-child .brand-sub,body.v14 header .logo>span:last-child small{display:none!important}
+ body.v14 header .brand>span:last-child .brand-name{display:block!important}
+}
