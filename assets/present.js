@@ -36,7 +36,7 @@ var DATA={
 {k:"Workflow fixed",h:"Consult starts informed, not cold.",before:"New color client → calls → front desk guesses → consult starts cold.",after:"Photos + history first → right stylist → consult starts informed.",cue:"Fewer wrong-slot bookings, fewer surprise corrections."},
 {k:"Deeper system next",h:"Now intake. Next, fill the gaps.",li:["Now: photo-first consult layer in front of site/booking","Next: deposit/cancel policy page","Cancellation-fill text list · rebook reminders · review asks"],cue:"Next only if the intake layer earns it."},
 {k:"Become the competitor",h:"They book chairs. You own the journey.",li:["Today rivals win on: three Main St neighbors on Vagaro, prices up front","With Hair Journey you win on: photos, history, formula remembered","New standard: premium consults that start informed"],demo:1,cue:"Tap the match quiz."},
-{k:"Close",h:CLOSE.h,li:[CLOSE.price+" · B Grow · C Own It — A/B/C in Owner View","Intake layer live · consult cards to front desk/stylist · site stays yours","Yes? Mobile → deposit → confirm Book Now system → live in days"],qr:1,cue:"Parking-lot Book Now tap picks the opener."}]},
+{k:"Close",h:CLOSE.h,li:[CLOSE.price+" · B Grow · C Own It — A/B/C in Owner View","Intake layer live · consult cards to front desk/stylist · site stays yours","Yes? Mobile → deposit → confirm Book Now system → live in days"],qr:1,cue:"Book Now verified dead anchor Thu morning — site real, button broken, tel only."}]},
 "gv-tailoring":{name:"G&V Tailoring",bg:"#101a2e",accent:"#e3c878",beats:[
 {k:"Their world today",h:"360 Yelp reviews. Your website link isn’t loading.",ev:["Yelp 4.6/362 · Google ~4.5/83–90","Instagram @gandvtailoring · 124 followers, sparse","No photo, no deadline, no complete first message"],cue:"Varsik bridal, Gary suits, Santa Monica since 2011."},
 {k:"What neighbors already have",h:"Prices and booking, before the first call.",li:["Santa Monica Tailor by Bello — prices published, book appointment, text-a-photo estimate","Fazio Cleaners — schedule pickup online","Sterling Fine Cleaning — schedule pickup online, no minimum"],cue:"Bello is the direct comparison."},
@@ -78,7 +78,7 @@ function build(){
 function render(){
  var b=cfg.beats[i];stage.innerHTML="";
  var s=el("section","present-beat");
- s.appendChild(el("p","present-kicker","Beat "+(i+1)+" of 6 · "+b.k));
+ s.appendChild(el("p","present-kicker","Beat "+(i+1)+" of "+cfg.beats.length+" · "+b.k));
  s.appendChild(el("h2","",b.h));
  if(b.ev){var ev=el("div","present-evidence");ev.appendChild(el("span","big",b.ev[0]));b.ev.slice(1).forEach(function(t){ev.appendChild(el("span","small",t));});ev.appendChild(el("span","small","Evidence card · checked Dec 16 · typographic, not a screenshot"));s.appendChild(ev);}
  if(b.li){var ul=el("ul");b.li.forEach(function(t){ul.appendChild(el("li","",t));});s.appendChild(ul);}
