@@ -817,7 +817,7 @@ img[src=""]{visibility:hidden}
 .v9-abc div{border:1px solid rgba(255,255,255,.25);padding:16px;border-radius:4px}
 .v9-abc b{letter-spacing:.14em;text-transform:uppercase;font-size:12px}
 @media(max-width:560px){.v9-row{grid-template-columns:1fr;gap:4px}.v9{padding:52px 0}}
-</style><link rel="manifest" href="/manifest.json"></head>
+</style><link rel="manifest" href="/manifest.json"><link rel="stylesheet" href="../assets/innovation.css"></head>
 <body>
 <div id="scrollProgress" aria-hidden="true"></div>
 
@@ -1246,6 +1246,70 @@ img[src=""]{visibility:hidden}
 
 <section aria-label="Meet the Bombshell team" style="padding:3rem 0"><div class="wrap" style="max-width:1120px;margin:auto;padding:0 20px"><p style="letter-spacing:.24em;text-transform:uppercase;font-size:.68rem;font-weight:800;opacity:.65">The team</p><h2 style="text-wrap:balance">Faces behind the chairs</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-top:1.2rem"><figure style="margin:0"><img src="https://images.squarespace-cdn.com/content/v1/68421bdbe289e51802f951be/3c5eacd1-4dcd-4771-860a-b4ff4cf54429/marley+headshot.jpg?format=750w" alt="Marley, stylist at Bombshell Salon, Santa Monica" width="750" height="750" loading="lazy" decoding="async" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"><figcaption style="padding:.55rem 0;font-weight:700">Marley</figcaption></figure><figure style="margin:0"><img src="https://images.squarespace-cdn.com/content/v1/68421bdbe289e51802f951be/9adbd275-2aa2-4165-874e-1ac59790a488/jaclyn+headshot.jpg?format=750w" alt="Jaclyn, stylist at Bombshell Salon, Santa Monica" width="750" height="750" loading="lazy" decoding="async" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"><figcaption style="padding:.55rem 0;font-weight:700">Jaclyn</figcaption></figure><figure style="margin:0"><img src="https://images.squarespace-cdn.com/content/v1/68421bdbe289e51802f951be/c137996f-9ab4-46d4-8e39-d2a2ace9e4a2/Holly+Burns.jpeg?format=750w" alt="Holly Burns, stylist at Bombshell Salon, Santa Monica" width="750" height="750" loading="lazy" decoding="async" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"><figcaption style="padding:.55rem 0;font-weight:700">Holly Burns</figcaption></figure></div></div></section>
 
+
+<section class="inn" id="innovation" aria-label="Hair Journey">
+ <div class="inn-wrap">
+  <p class="inn-eyebrow">Hair Journey</p>
+  <h2>Your hair, remembered.</h2>
+  <p class="inn-lede">Nine stylists, one memory. Tell us where your hair is and where you want it to go, get matched with the right chair, and after your visit your formula and notes stay on file — so every refresh starts from exactly what worked last time.</p>
+  <p class="inn-preview">Preview — tap through it</p>
+  <div class="inn-grid">
+   <div class="inn-card" id="bombshell-quiz">
+    <h3>Find your stylist match</h3>
+    <p class="inn-small">Three quick answers. Your route tells the consult where to start.</p>
+    <p class="inn-small" style="margin-top:1rem"><strong>Your goal</strong></p>
+    <div class="inn-chips" data-inn-chips="#bombshell-quiz-out" role="group" aria-label="Your hair goal">
+     <button class="inn-chip" type="button" aria-pressed="false" data-value="Lived-in blonde"><span>Lived-in blonde</span></button>
+     <button class="inn-chip" type="button" aria-pressed="false" data-value="Big change"><span>Big change</span></button>
+     <button class="inn-chip" type="button" aria-pressed="false" data-value="Maintain &amp; shine"><span>Maintain &amp; shine</span></button>
+    </div>
+    <p class="inn-small"><strong>Your hair history</strong></p>
+    <div class="inn-chips" data-inn-chips="#bombshell-quiz-out" role="group" aria-label="Your hair history">
+     <button class="inn-chip" type="button" aria-pressed="false" data-value="Virgin hair"><span>Virgin hair</span></button>
+     <button class="inn-chip" type="button" aria-pressed="false" data-value="Box dye past"><span>Box dye past</span></button>
+     <button class="inn-chip" type="button" aria-pressed="false" data-value="Bleach past"><span>Bleach past</span></button>
+    </div>
+    <p class="inn-small"><strong>Your vibe in the chair</strong></p>
+    <div class="inn-chips" data-inn-chips="#bombshell-quiz-out" role="group" aria-label="Your vibe in the chair">
+     <button class="inn-chip" type="button" aria-pressed="false" data-value="Quiet &amp; calm"><span>Quiet &amp; calm</span></button>
+     <button class="inn-chip" type="button" aria-pressed="false" data-value="Chatty &amp; fun"><span>Chatty &amp; fun</span></button>
+     <button class="inn-chip" type="button" aria-pressed="false" data-value="Efficient, in and out"><span>Efficient, in &amp; out</span></button>
+    </div>
+    <button class="inn-btn" type="button" data-inn-quiz-go="#bombshell-quiz" data-out="#bombshell-quiz-out" data-msg="Send your photos and history through the consult below, and the right stylist replies before you commit to a chair."><span>Show my route</span></button>
+    <div class="inn-result" id="bombshell-quiz-out" aria-live="polite"><strong>Your route appears here.</strong> Answer the three rows, then tap the button.</div>
+   </div>
+   <div class="inn-card">
+    <div class="inn-pass">
+     <div class="inn-pass-top"><span>Bombshell Salon</span><span>Formula Vault</span></div>
+     <p class="inn-pass-name">Your formula, on file.</p>
+     <p class="inn-small">No starting over, no guessing what was mixed last time — whoever's chair you are in, your hair history comes with you.</p>
+     <div class="inn-kv">
+      <div><small>Your formula</small>Saved after your visit</div>
+      <div><small>Stylist notes</small>What worked, what to tweak</div>
+      <div><small>Next visit</small>Refresh target, remembered</div>
+      <div><small>First step</small>Photos + history consult</div>
+     </div>
+    </div>
+    <label for="bombshell-refresh">Next refresh target</label>
+    <input type="date" id="bombshell-refresh" data-inn-count="#bombshell-refresh-out">
+    <div class="inn-result" id="bombshell-refresh-out" aria-live="polite"><strong>Pick the date you want fresh color by.</strong> We will count it down so the refresh never sneaks up on you.</div>
+    <p style="margin-top:1.2rem"><a class="inn-btn" href="#intake" style="display:inline-flex;align-items:center;text-decoration:none"><span>Start your consult</span></a></p>
+    <p class="inn-small">Consults start with your photos and hair history, so your stylist sees the real starting point before you sit down.</p>
+   </div>
+  </div>
+  <div class="inn-card" style="margin-top:1.25rem">
+   <h3>Before, after, and everything between</h3>
+   <div class="inn-steps" id="bombshell-journey-steps">
+    <div class="inn-step" data-msg="<strong>Before.</strong> Your inspo photos and hair history set the honest starting point — no surprises in the chair."><b>1</b><div><strong>Before — photo consult</strong><br><span class="inn-small">Inspo, history, and goal, shared up front.</span></div></div>
+    <div class="inn-step" data-msg="<strong>The plan.</strong> Your matched stylist maps the route — one session or a few — before any color is mixed."><b>2</b><div><strong>In the chair — the plan</strong><br><span class="inn-small">Route, timing, and upkeep, agreed together.</span></div></div>
+    <div class="inn-step" data-msg="<strong>After.</strong> The finished look is photographed and your exact formula is saved to the vault."><b>3</b><div><strong>After — formula saved</strong><br><span class="inn-small">Your after photo and formula, on file.</span></div></div>
+    <div class="inn-step" data-msg="<strong>Refresh.</strong> When your target date approaches, a reminder brings you back before the grow-out wins."><b>4</b><div><strong>Refresh — right on time</strong><br><span class="inn-small">A nudge before roots and fade take over.</span></div></div>
+   </div>
+   <button class="inn-btn inn-btn-ghost" type="button" data-inn-step="#bombshell-journey-steps" data-out="#bombshell-journey-out" data-label="Walk the journey"><span>Walk the journey</span></button>
+   <div class="inn-result" id="bombshell-journey-out" aria-live="polite"><strong>Four steps, one memory.</strong> Tap through the journey above.</div>
+  </div>
+ </div>
+</section>
 <section class="v9" id="map-location" aria-label="Map and location">
  <div class="wrap">
   <p class="v9-eyebrow">Visit</p>
@@ -1327,6 +1391,25 @@ img[src=""]{visibility:hidden}
 <h4>Google check — Dec 16, 2026</h4>
 <p>Google 4.7★/106, Yelp 4.7★/227 — Yelp-heavier, Google volume trails Brambila 141/Crown Envy 203 despite 9 stylists since 2013. Photos thin (36–47 proxies). Book Now destination still unknown: Fresha says call-to-book, YupUp claims online booking, a reviewer called scheduling confusing — parking-lot tap decides. Place ID from public listing path, medium-high confidence. Do NOT claim Google hours wrong — mirrors match site.</p>
 <p><strong>Review QR:</strong> /bombshell-salon/review/ + printable card at /qr/bombshell-salon-review.svg. Counter card, receipt, or text-after-visit. Happy path goes to Google; unhappy path is private feedback on the same page — both visible, no gating tricks.</p>
+
+<h4>Become the competitor</h4>
+<div class="inn-rival">
+ <p><strong>What rivals win on today:</strong> Hair Color Collective on the same block, Allen Pacheco, and Eco Color Lab all run on Vagaro with visible prices — a new client can compare, pick a stylist, and book in one sitting.</p>
+ <p><strong>Where Bombshell wins:</strong> make the premium standard impossible to miss — a photo-first Hair Journey that matches the client to the right of the nine stylists before the chair, and a formula vault that remembers every mix and note. Rivals sell a booking slot. Bombshell sells hair that is remembered.</p>
+</div>
+<h4>Innovation Menu</h4>
+<div class="inn-menu">
+ <div class="inn-menu-item"><h4>Hair Journey dossier + formula vault<span class="inn-tier">B tier</span></h4><p>Photo-first consult intake builds a client dossier; after each visit the formula and stylist notes are saved for the next refresh. <strong>Neutralizes:</strong> Vagaro's book-in-one-sitting ease — Bombshell's consult feels more premium, not slower. <strong>Price band:</strong> $450–950 setup.</p></div>
+ <div class="inn-menu-item"><h4>Cancellation-fill alerts<span class="inn-tier">C tier</span></h4><p>When a chair opens, the waitlist gets one text and the slot fills itself instead of sitting empty. <strong>Neutralizes:</strong> rivals' always-open online calendars — Bombshell chairs stay full without front-desk phone tag. <strong>Price band:</strong> setup in the $450–950 band, +$99–199/mo suggested.</p></div>
+ <div class="inn-menu-item"><h4>Deposit + no-show protection<span class="inn-tier">B tier</span></h4><p>Long color sessions hold with a deposit and a clear, kind policy, so a no-show stops costing a stylist half a day. <strong>Neutralizes:</strong> the visible-price certainty rivals offer — Bombshell clients know exactly what holding their chair means. <strong>Price band:</strong> $450–950 setup.</p></div>
+ <div class="inn-menu-item"><h4>Stylist review engine<span class="inn-tier">C tier</span></h4><p>After each visit, a text invites a review that names the stylist — nine stylists building nine reputations under one roof. <strong>Neutralizes:</strong> same-block rivals collecting reviews by default — Bombshell's 4.7-star story grows on purpose. <strong>Price band:</strong> setup in the $450–950 band, +$99–199/mo suggested.</p></div>
+</div>
+<p class="inn-small" style="margin-top:1rem"><strong>Owner dashboard — simulated numbers.</strong> What Eric would glance at between clients:</p>
+<div class="inn-dash">
+ <div><b>7</b><small>Consults waiting on a reply</small></div>
+ <div><b>11</b><small>Chairs filled from the waitlist</small></div>
+ <div><b>386</b><small>Formulas on file</small></div>
+</div>
 <h4>Option A / B / C — point and say it</h4>
 <div class="v9-abc">
 <div><b>A · Launch — $850 · $425 to start</b><p>This page live on your domain + map &amp; directions + review QR card + Google profile link/hours fixed. People can find you, tap directions, scan to review.</p></div>
@@ -1753,5 +1836,5 @@ document.querySelectorAll('.wf-demo-form').forEach(function(form){
 })();
 </script>
 <script defer src="/assets/present.js" data-present="bombshell-salon"></script>
-</body>
+<script src="../assets/innovation.js" defer></script></body>
 </html>

@@ -580,7 +580,7 @@ img[src=""]{visibility:hidden}
 .v9-abc div{border:1px solid rgba(255,255,255,.25);padding:16px;border-radius:4px}
 .v9-abc b{letter-spacing:.14em;text-transform:uppercase;font-size:12px}
 @media(max-width:560px){.v9-row{grid-template-columns:1fr;gap:4px}.v9{padding:52px 0}}
-</style><link rel="manifest" href="/manifest.json"></head>
+</style><link rel="manifest" href="/manifest.json"><link rel="stylesheet" href="../assets/innovation.css"></head>
 <body>
 <div id="scrollProgress" aria-hidden="true"></div>
 <header><div class="wrap nav">
@@ -760,6 +760,63 @@ img[src=""]{visibility:hidden}
 <p>Review button opens a Google search until Billy supplies/claims the direct review link — no fake place link.</p></article></div></div></section></main>
 
 
+
+<section class="inn" id="innovation" aria-label="Patio Pass and Your Usual">
+ <div class="inn-wrap">
+  <p class="inn-eyebrow">Regulars, remembered</p>
+  <h2>Patio Pass + Your Usual.</h2>
+  <p class="inn-lede">Chains have apps. The patio has regulars. Save your usual, collect a stamp each visit, and watch your pickup move from ordered to ready at the pass — then settle in. Open daily 6:30am–4:00pm, with wifi, laptop-friendly tables, a big patio, and dogs welcome outside.</p>
+  <p class="inn-preview">Preview — tap through it</p>
+  <div class="inn-grid">
+   <div class="inn-card">
+    <div class="inn-pass">
+     <div class="inn-pass-top"><span>Boulevard Coffee</span><span>Patio Pass</span></div>
+     <p class="inn-pass-name">Your usual, remembered.</p>
+     <p class="inn-small">One pass for stamps, your regular order, and pickup status. No paper card to lose in a tote bag.</p>
+     <div class="inn-kv">
+      <div><small>Hours</small>Daily 6:30am–4:00pm</div>
+      <div><small>The patio</small>Dogs welcome</div>
+      <div><small>Inside</small>Wifi + laptops</div>
+      <div><small>Questions</small><a href="mailto:info@blvd.cafe" style="color:inherit">info@blvd.cafe</a></div>
+     </div>
+    </div>
+    <h3 style="margin-top:1.4rem">Ten stamps, one on the house</h3>
+    <div class="inn-stamps" id="blvd-stamps" aria-label="Stamp card, ten stamps">
+     <span class="inn-stamp">✦</span><span class="inn-stamp">✦</span><span class="inn-stamp">✦</span><span class="inn-stamp">✦</span><span class="inn-stamp">✦</span><span class="inn-stamp">✦</span><span class="inn-stamp">✦</span><span class="inn-stamp">✦</span><span class="inn-stamp">✦</span><span class="inn-stamp">✦</span>
+    </div>
+    <button class="inn-btn" type="button" data-inn-stamp="#blvd-stamps" data-out="#blvd-stamp-out"><span>Add today's stamp</span></button>
+    <div class="inn-result" id="blvd-stamp-out" aria-live="polite"><strong>Your card starts empty.</strong> Tap to stamp a visit and watch the pass fill up.</div>
+   </div>
+   <div class="inn-card">
+    <h3>What's your usual?</h3>
+    <p class="inn-small">Pick it once. Next time it is one tap, not a whole order recited at the counter.</p>
+    <div class="inn-chips" data-inn-chips="#blvd-usual-out" role="group" aria-label="Choose your usual">
+     <button class="inn-chip" type="button" aria-pressed="false" data-value="Flat white" data-msg="<strong>Flat white — saved as your usual.</strong> One tap next visit and it goes straight on the bar."><span>Flat white</span></button>
+     <button class="inn-chip" type="button" aria-pressed="false" data-value="Iced latte" data-msg="<strong>Iced latte — saved as your usual.</strong> Patio weather or not, we will remember how you take it."><span>Iced latte</span></button>
+     <button class="inn-chip" type="button" aria-pressed="false" data-value="Smoothie" data-msg="<strong>Smoothie — saved as your usual.</strong> Post-beach, post-run, or just because. One tap and it is blending."><span>Smoothie</span></button>
+     <button class="inn-chip" type="button" aria-pressed="false" data-value="Breakfast" data-msg="<strong>Breakfast — saved as your usual.</strong> Order ahead, grab a patio table, and let the morning slow down."><span>Breakfast</span></button>
+    </div>
+    <div class="inn-result" id="blvd-usual-out" aria-live="polite"><strong>Nothing saved yet.</strong> Choose above and your usual sticks to the pass.</div>
+    <h3 style="margin-top:1.6rem">Pickup, without hovering</h3>
+    <div class="inn-steps" id="blvd-pickup-steps">
+     <div class="inn-step" data-msg="<strong>Ordered.</strong> Your usual is in — find a table instead of crowding the counter."><b>1</b><div><strong>Ordered</strong><br><span class="inn-small">Your usual goes in with one tap.</span></div></div>
+     <div class="inn-step" data-msg="<strong>On the bar.</strong> It is being made now. Patio, wifi, dog under the table — almost there."><b>2</b><div><strong>On the bar</strong><br><span class="inn-small">Being made, in order, no guessing.</span></div></div>
+     <div class="inn-step" data-msg="<strong>Ready at the pass.</strong> Come grab it — and your stamp lands on the pass automatically."><b>3</b><div><strong>Ready at the pass</strong><br><span class="inn-small">Pick up and settle back in.</span></div></div>
+    </div>
+    <button class="inn-btn inn-btn-ghost" type="button" data-inn-step="#blvd-pickup-steps" data-out="#blvd-pickup-out" data-label="Start pickup"><span>Start pickup</span></button>
+    <div class="inn-result" id="blvd-pickup-out" aria-live="polite"><strong>Three taps, start to sip.</strong> Try the pickup flow above.</div>
+   </div>
+  </div>
+  <div class="inn-card" style="margin-top:1.25rem">
+   <h3>Work morning or patio hangout?</h3>
+   <div class="inn-chips" data-inn-chips="#blvd-mode-out" role="group" aria-label="Choose your Boulevard mode">
+    <button class="inn-chip" type="button" aria-pressed="false" data-value="Work" data-msg="<strong>Work mode.</strong> Wifi on, laptop out, usual saved for a one-tap refill run. Doors open 6:30am, so the early shift is yours — just wrap by 4:00pm."><span>Work</span></button>
+    <button class="inn-chip" type="button" aria-pressed="false" data-value="Patio" data-msg="<strong>Patio mode.</strong> Big patio, dogs at your feet, no rush to be anywhere. Open daily 6:30am–4:00pm — mornings belong to the regulars."><span>Patio</span></button>
+   </div>
+   <div class="inn-result" id="blvd-mode-out" aria-live="polite"><strong>Either way, you are a regular here.</strong> Pick a mode and the pass keeps up.</div>
+  </div>
+ </div>
+</section>
 <section class="v9" id="map-location" aria-label="Map and location">
  <div class="wrap">
   <p class="v9-eyebrow">Visit</p>
@@ -823,6 +880,25 @@ img[src=""]{visibility:hidden}
 <h4>Google check — Dec 16, 2026</h4>
 <p>Google 4.6★/~101, Yelp 4.0★/29 (widest Google–Yelp gap of the six). Hours conflict: Google/Yelp list 6:00am open, official site 6:30 — fix GBP. No public phone anywhere. Possible predecessor listing “US of E” at same address still in directories — check for duplicate GBP. Card-only is a review complaint theme; patio/parking/dogs are differentiators vs Blue Bottle (no wifi by design).</p>
 <p><strong>Review QR:</strong> /boulevard-coffee/review/ + printable card at /qr/boulevard-coffee-review.svg. Counter card, receipt, or text-after-visit. Happy path goes to Google; unhappy path is private feedback on the same page — both visible, no gating tricks.</p>
+
+<h4>Become the competitor</h4>
+<div class="inn-rival">
+ <p><strong>What rivals win on today:</strong> Intelligentsia runs Toast order-ahead, so regulars skip the line entirely. Alfred has its own app for order-and-pay ahead. Menotti's builds recurring pull with subscriptions and gift cards.</p>
+ <p><strong>Where Boulevard wins:</strong> none of them can copy the patio ritual — dogs, laptops, neighbors who know each other's orders. A Patio Pass turns that ritual into something saved on the phone: stamps, your usual, pickup status. Chains have apps. The patio has regulars — now the regulars are remembered.</p>
+</div>
+<h4>Innovation Menu</h4>
+<div class="inn-menu">
+ <div class="inn-menu-item"><h4>Patio Pass — wallet pass + stamps<span class="inn-tier">B tier</span></h4><p>Regulars save their usual, collect stamps, and see pickup status from their phone. <strong>Neutralizes:</strong> Alfred's app and Intelligentsia's order-ahead — the convenience, wrapped in the patio ritual they cannot copy. <strong>Price band:</strong> $450–950 setup.</p></div>
+ <div class="inn-menu-item"><h4>Saturday list + drop texts<span class="inn-tier">C tier</span></h4><p>One opt-in text list for Saturday specials, fresh bakes, and slow-day nudges that fill the patio. <strong>Neutralizes:</strong> Menotti's subscription and gift-card recurring pull — Boulevard gets its own repeat-visit engine. <strong>Price band:</strong> setup in the $450–950 band, +$99–199/mo suggested.</p></div>
+ <div class="inn-menu-item"><h4>Table QR — order + review<span class="inn-tier">B tier</span></h4><p>A QR on each patio table opens ordering and, after the visit, the review path. No counter queue, no lost regulars. <strong>Neutralizes:</strong> Toast order-ahead line-skipping — guests order from the table they already love. <strong>Price band:</strong> $450–950 setup.</p></div>
+ <div class="inn-menu-item"><h4>Catering pipeline<span class="inn-tier">C tier</span></h4><p>A simple catering request flow with sizes, timing, and follow-up texts, so office and beach-house orders stop living in email threads. <strong>Neutralizes:</strong> chain catering portals — Boulevard answers faster and feels local. <strong>Price band:</strong> setup in the $450–950 band, +$99–199/mo suggested.</p></div>
+</div>
+<p class="inn-small" style="margin-top:1rem"><strong>Owner dashboard — simulated numbers.</strong> What Billy would glance at with coffee in hand:</p>
+<div class="inn-dash">
+ <div><b>214</b><small>Patio Passes active</small></div>
+ <div><b>63</b><small>Stamps this week</small></div>
+ <div><b>148</b><small>On the Saturday list</small></div>
+</div>
 <h4>Option A / B / C — point and say it</h4>
 <div class="v9-abc">
 <div><b>A · Launch — $850 · $425 to start</b><p>This page live on your domain + map &amp; directions + review QR card + Google profile link/hours fixed. People can find you, tap directions, scan to review.</p></div>
@@ -1155,4 +1231,4 @@ document.querySelectorAll('.wf-demo-form').forEach(function(form){
 })();
 </script>
 <script defer src="/assets/present.js" data-present="boulevard-coffee"></script>
-</body></html>
+<script src="../assets/innovation.js" defer></script></body></html>

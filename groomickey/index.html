@@ -542,7 +542,7 @@ img[src=""]{visibility:hidden}
 .v9-abc div{border:1px solid rgba(255,255,255,.25);padding:16px;border-radius:4px}
 .v9-abc b{letter-spacing:.14em;text-transform:uppercase;font-size:12px}
 @media(max-width:560px){.v9-row{grid-template-columns:1fr;gap:4px}.v9{padding:52px 0}}
-</style><link rel="manifest" href="/manifest.json"></head>
+</style><link rel="manifest" href="/manifest.json"><link rel="stylesheet" href="../assets/innovation.css"></head>
 <body>
 <div id="scroll-progress" aria-hidden="true"></div>
 <a href="#booking" style="position:absolute;left:16px;top:-60px;background:var(--teal);color:#fff;padding:10px 16px;border-radius:999px;z-index:99;font-weight:700" onfocus="this.style.top='14px'" onblur="this.style.top='-60px'">Skip to booking request</a>
@@ -848,6 +848,45 @@ img[src=""]{visibility:hidden}
 <p><strong>Phone to verify:</strong> listings show two different numbers — owner to confirm which one customers should call. Until then, request here.</p></article></div></section></main>
 
 
+
+<section class="inn" id="innovation" aria-labelledby="g-inn-h"><div class="inn-wrap">
+<p class="inn-eyebrow">The Pet Passport</p>
+<h2 id="g-inn-h">Most groomers book you in. We remember your pet between visits.</h2>
+<p class="inn-lede">One pet at a time, no cages — and a simple pass that keeps coat notes, photos and the next rhythm date together, so every visit starts where the last one left off. Dogs &amp; cats welcome.</p>
+<p class="inn-preview">Preview — tap through it</p>
+<div class="inn-grid">
+<div>
+<div class="inn-pass"><div class="inn-pass-top"><span>Groomickey · Pet Passport</span><span>Venice</span></div>
+<div class="inn-pass-name">Your pet</div><p class="inn-small">One dog at a time · No kennels, no cages · Dogs &amp; cats</p>
+<div class="inn-kv"><div><small>Full groom</small>from $95</div><div><small>Bath</small>from $60</div><div><small>Nails</small>$20</div><div><small>Next rhythm</small>Set at pickup</div></div></div>
+<div class="inn-card" style="margin-top:1.25rem"><h3>Freshness Meter</h3>
+<p class="inn-small">Slide to how long it has been since the last visit.</p>
+<label for="g-inn-days">Days since last visit</label>
+<input type="range" id="g-inn-days" min="0" max="56" value="21" data-inn-meter="#g-inn-bar" data-label="#g-inn-meter-out">
+<div class="inn-meter" aria-hidden="true"><i id="g-inn-bar"></i></div>
+<p class="inn-result" id="g-inn-meter-out" aria-live="polite"></p>
+<h3 style="margin-top:1.4rem">Pick a rhythm</h3>
+<div class="inn-chips" data-inn-chips="#g-inn-rhythm-out" role="group" aria-label="Grooming rhythm">
+<button type="button" class="inn-chip" aria-pressed="false" data-value="4 weeks" data-msg="&lt;strong&gt;Every 4 weeks.&lt;/strong&gt; Best for coats that mat or grow fast — short, easy visits, never a big reset."><span>Every 4 weeks</span></button>
+<button type="button" class="inn-chip" aria-pressed="true" data-value="6 weeks" data-msg="&lt;strong&gt;Every 6 weeks.&lt;/strong&gt; The sweet spot for most regulars — coat stays manageable and your pet knows the routine."><span>Every 6 weeks</span></button>
+<button type="button" class="inn-chip" aria-pressed="false" data-value="8 weeks" data-msg="&lt;strong&gt;Every 8 weeks.&lt;/strong&gt; For slower-growing coats — we will flag it at pickup if 8 weeks is stretching it."><span>Every 8 weeks</span></button>
+</div>
+<p class="inn-result" id="g-inn-rhythm-out" aria-live="polite"><strong>Every 6 weeks.</strong> The sweet spot for most regulars — coat stays manageable and your pet knows the routine.</p>
+<p style="margin-top:1.2rem"><a class="inn-btn" href="#booking" style="display:inline-block;text-decoration:none"><span>Book the next visit</span></a></p>
+</div></div>
+<div class="inn-card"><h3>Report card, every visit</h3>
+<p class="inn-small">Tap through what lands on your pet&rsquo;s pass after a groom.</p>
+<div class="inn-steps" id="g-inn-steps">
+<div class="inn-step" data-msg="&lt;strong&gt;Before photo.&lt;/strong&gt; Coat condition on arrival, noted honestly — no surprises at pickup."><b>1</b><div><strong>Before photo</strong><br><span class="inn-small">How the coat arrived</span></div></div>
+<div class="inn-step" data-msg="&lt;strong&gt;Bath &amp;amp; coat notes.&lt;/strong&gt; Skin, matting, sensitive spots — remembered for next time, so your pet is never a stranger."><b>2</b><div><strong>Bath &amp; coat notes</strong><br><span class="inn-small">What we noticed, kept on the pass</span></div></div>
+<div class="inn-step" data-msg="&lt;strong&gt;After photo.&lt;/strong&gt; The finished look, sent to you — the one worth sharing."><b>3</b><div><strong>After photo</strong><br><span class="inn-small">Ready for pickup</span></div></div>
+<div class="inn-step" data-msg="&lt;strong&gt;Next rhythm date.&lt;/strong&gt; Set before you leave, matched to the coat — rebooking is one tap, not a phone call you keep putting off."><b>4</b><div><strong>Next rhythm date</strong><br><span class="inn-small">Booked before the coat needs it</span></div></div>
+</div>
+<button type="button" class="inn-btn" data-inn-step="#g-inn-steps" data-out="#g-inn-step-out" data-label="Next step"><span>Next step</span></button>
+<p class="inn-result" id="g-inn-step-out" aria-live="polite">Your pet&rsquo;s history, in one place — not scattered across texts.</p>
+</div>
+</div></div></section>
+
 <section class="v9" id="map-location" aria-label="Map and location">
  <div class="wrap">
   <p class="v9-eyebrow">Visit</p>
@@ -919,6 +958,19 @@ img[src=""]{visibility:hidden}
 <h4>Google check — Dec 16, 2026</h4>
 <p>Google 4.8★/61 (growing), Yelp claimed 4.5★/16, 47 Yelp photos. GBP website link still points to groomickey.com (for-sale domain, unreachable Nov check). Phone split: Google (424) 353-9841 vs Yelp (323) 847-7571 — confirm which rings, fix the other. Balanced Dog nearby: 4.9★/~176 reviews — review volume is the gap, rating is not. Attributes already good: women-owned, LGBTQ+ friendly, free parking, walk-ins.</p>
 <p><strong>Review QR:</strong> /groomickey/review/ + printable card at /qr/groomickey-review.svg. Counter card, receipt, or text-after-visit. Happy path goes to Google; unhappy path is private feedback on the same page — both visible, no gating tricks.</p>
+
+<h4>Become the competitor</h4>
+<div class="inn-rival"><p><strong>Today rivals win on booking and review volume:</strong> all 5 nearby groomers book online, and Balanced Dog — also no-cage — sits at ~176 reviews vs your 61. A customer comparing tabs sees easier booking and more proof, even though your one-dog, no-cage room is the stronger story.</p>
+<p><strong>With this, you win on memory:</strong> the Pet Passport remembers coat, temperament, photos and rhythm between visits — the thing a booking app cannot copy. <strong>New standard: the groomer who remembers your pet, not just your appointment.</strong></p></div>
+<h4>Innovation Menu <span class="inn-small">(suggested price bands)</span></h4>
+<div class="inn-menu">
+<div class="inn-menu-item"><h4>Pet Passport + report cards<span class="inn-tier">Tier B</span></h4><p>Before/after photos, coat notes and next rhythm date on one pass per pet; rebook in one tap. <em>Neutralizes:</em> rivals&rsquo; online-booking edge — booking becomes the start of a relationship, not a transaction. <strong>Suggested: $650–950 setup.</strong></p>
+<div class="inn-dash" aria-label="Simulated owner dashboard preview"><div><b>38</b><small>pets on a rhythm</small></div><div><b>6</b><small>due this week</small></div><div><b>4</b><small>report cards sent</small></div></div><p class="inn-small">Simulated preview — illustrative numbers, not your live data.</p></div>
+<div class="inn-menu-item"><h4>No-show deposit + waitlist fill<span class="inn-tier">Tier B</span></h4><p>Small deposit to hold a one-dog slot; cancellations auto-offered to the waitlist by text. <em>Neutralizes:</em> the empty-slot cost rivals spread across many cages — you cannot, with one dog at a time. <strong>Suggested: $450–750 setup.</strong></p></div>
+<div class="inn-menu-item"><h4>NFC tap-to-review counter card<span class="inn-tier">Tier B</span></h4><p>Tap phone on the counter card at pickup, review page opens — happy owners asked at the happiest moment. <em>Neutralizes:</em> Balanced Dog&rsquo;s ~176-vs-61 review-volume gap, one pickup at a time. <strong>Suggested: $450–650 setup incl. cards.</strong></p></div>
+<div class="inn-menu-item"><h4>Referral card generator<span class="inn-tier">Tier C</span></h4><p>After-photo turned into a shareable card with your booking link; regulars send it, new pets arrive pre-sold on no-cage. <em>Neutralizes:</em> rivals buying attention on directories while your best proof sits in customers&rsquo; camera rolls. <strong>Suggested: +$99–149/mo.</strong></p></div>
+</div>
+
 <h4>Option A / B / C — point and say it</h4>
 <div class="v9-abc">
 <div><b>A · Launch — $850 · $425 to start</b><p>This page live on your domain + map &amp; directions + review QR card + Google profile link/hours fixed. People can find you, tap directions, scan to review.</p></div>
@@ -1324,4 +1376,4 @@ document.querySelectorAll('.wf-demo-form').forEach(function(form){
 })();
 </script>
 <script defer src="/assets/present.js" data-present="groomickey"></script>
-</body></html>
+<script src="../assets/innovation.js" defer></script></body></html>
