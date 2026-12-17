@@ -1,0 +1,74 @@
+/* V13 MOBILE-FIRST — Paul walking Thu: beautiful first screen, photo above fold, clean rhythm */
+@media(max-width:899px){
+ body{font-size:16px}
+ .wrap{padding-left:20px!important;padding-right:20px!important}
+ header{padding:0!important}
+ header .wrap,header .nav,header .header-in,header .topbar-in,header .bar-in{min-height:58px!important;padding-top:8px!important;padding-bottom:8px!important;gap:12px!important}
+ .brand-sub,.logo span small,header nav a:not(.btn):not(.header-call){display:none!important}
+ header .btn,header .header-call{min-height:42px!important;padding:10px 14px!important;font-size:.78rem!important;white-space:nowrap}
+ .brand-name,.logo{font-size:1rem!important}
+ /* HERO reorder: eyebrow, title, lede, PHOTO, CTA, proof */
+ .hero{padding-top:26px!important;padding-bottom:36px!important}
+ .hero-grid,.hero-in,.hero-inner{display:flex!important;flex-direction:column!important;gap:0!important;padding-left:20px!important;padding-right:20px!important}
+ .hero-grid>*:first-child,.hero-in>*:first-child,.hero-inner>*:first-child{display:contents!important}
+ .hero .eyebrow,.hero .kicker,.hero .demo-pill,.hero .v7-folio{order:1;margin:0 0 12px!important;font-size:.68rem!important;letter-spacing:.16em!important}
+ .hero h1{order:2;font-size:clamp(2.15rem,10.5vw,2.75rem)!important;line-height:1.02!important;margin:0 0 14px!important}
+ .hero .lede,.hero .hero-sub,.hero .hero-lede,.hero .sub{order:3;font-size:1.02rem!important;line-height:1.55!important;margin:0 0 20px!important;max-width:34ch}
+ .hero-media,.hero-img,.hero-art{order:4;width:100%!important;margin:0 0 20px!important}
+ .hero-media img,.hero-img img,.hero-art img,.hero>img{height:min(64vw,300px)!important;max-height:300px!important;border-radius:18px!important;object-fit:cover!important;filter:saturate(1.05) contrast(1.03)!important}
+ .hero-media figcaption,.hero-img figcaption,.arch-caption{display:none!important}
+ .hero-actions,.hero-ctas,.hero .ctas,.hero .cta,.hero-cta{order:5;display:flex!important;flex-direction:column!important;gap:10px!important;margin:0 0 16px!important;width:100%}
+ .hero-actions .btn,.hero-ctas .btn,.hero .ctas .btn,.hero .cta .btn,.hero-cta .btn{min-height:54px!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:.9rem!important;width:100%!important}
+ .hero .cta .btn:nth-child(n+3){display:none!important}
+ .rating-row,.trust,.hero-proof,.proof{order:6;margin:0!important;font-size:.85rem!important;line-height:1.5!important}
+ .hero-meta,.hero-note,.live-row,.capacity,.utility-row,.micro-yes,.hero-micro,.status-pill,.folio,.tape,.marquee{display:none!important}
+ .hero-card,.chalk-card{order:7;margin-top:16px!important}
+ /* focal crops */
+ img[alt*="doodle wearing a bandana"]{object-position:50% 28%!important}
+ img[alt*="red classics"]{object-position:50% 42%!important}
+ img[alt*="patio lounge"]{object-position:50% 45%!important}
+ img[alt*="Styling chairs and mirrors inside Bombshell Salon"]{object-position:50% 50%!important}
+ img[alt*="Fitted lace wedding gown"]{object-position:50% 30%!important}
+ img[alt*="Pergola"]{object-position:50% 45%!important}
+ /* sections + cards */
+ section{padding-top:48px!important;padding-bottom:48px!important}
+ h2{font-size:clamp(1.7rem,7.5vw,2.15rem)!important;line-height:1.12!important;margin-bottom:12px!important}
+ h3{font-size:1.12rem!important}
+ .section-head,.sec-head,.head{margin-bottom:24px!important}
+ .gal-grid,.gallery{grid-template-columns:1fr 1fr!important;gap:12px!important}
+ .gal-grid figure img,.gallery figure img,.gal-grid img,.gallery img{height:190px!important;aspect-ratio:4/5;object-fit:cover!important;border-radius:14px!important}
+ figcaption{font-size:.8rem!important;line-height:1.4!important;padding-top:7px!important}
+ figure img{height:240px!important;border-radius:16px!important;filter:saturate(1.04) contrast(1.02)}
+ .cards,.service-grid,.price-grid,.dept-grid,.proof-grid,.visit-grid,.trouble-grid,.step-grid,.inn-grid,.wf-grid,.direct-grid,.feature-grid,.t-grid,.v-grid{gap:14px!important}
+ [class*="card"]{padding:20px!important;border-radius:16px!important}
+ .btn,button{min-height:50px}
+ input,select,textarea{min-height:52px!important;padding:13px 14px!important;border-radius:12px!important}
+ label{font-size:.9rem!important}
+ .sticky-cta,.sticky{padding:10px 14px calc(10px + env(safe-area-inset-bottom))!important;box-shadow:0 -8px 30px rgba(0,0,0,.18)}
+ body{padding-bottom:0}
+ /* index */
+ .hero-meta .chip{font-size:.72rem!important}
+ .offline{margin-top:20px!important}
+ /* present */
+ .present-stage{padding:16px 20px 8px!important}
+ .present-beat h2{font-size:clamp(1.8rem,8vw,2.4rem)!important}
+ .present-beat p,.present-beat li{font-size:1rem!important;line-height:1.55!important}
+ .present-nav button{min-height:54px!important}
+}
+@media(max-width:380px){.hero h1{font-size:2.05rem!important}.hero-media img,.hero-img img,.hero-art img{height:240px!important}}
+@media(max-width:899px){
+ .hero-grid>*,.hero-in>*,.hero-inner>*{order:8}
+ .hero .eyebrow,.hero .kicker,.hero .demo-pill{order:1!important}
+ .hero h1{order:2!important}.hero .lede,.hero .hero-sub,.hero .hero-lede,.hero .sub{order:3!important}
+ .hero-media,.hero-img,.hero-art{order:4!important}
+ .hero-actions,.hero-ctas,.hero .ctas,.hero .cta,.hero-cta{order:5!important}
+ .rating-row,.trust,.hero-proof{order:6!important}
+ .hero-micro,.hero-meta,.hero-note,.chalk-card,.v7-folio{display:none!important}
+ header .logo,header .brand{min-width:0!important;flex:1 1 auto!important;overflow:hidden}
+ header .btn,header .header-call{flex:0 0 auto!important;font-size:.72rem!important;padding:9px 11px!important}
+ .logo span{white-space:nowrap}
+ section .wrap,form,[class*="card"],[class*="grid"]>*{max-width:100%!important;min-width:0!important}
+ input,select,textarea{width:100%!important}
+ .gal-grid,.gallery{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:899px){.thu-status{display:none!important}.hero .lede,.hero .hero-lede{font-size:.98rem!important;line-height:1.5!important}.hero h1{font-size:clamp(2.05rem,9.8vw,2.55rem)!important}}
