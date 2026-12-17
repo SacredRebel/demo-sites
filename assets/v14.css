@@ -199,3 +199,17 @@ body.v14 .hero h1,body.v14 .hero .eyebrow,body.v14 .hero .kicker,body.v14 .hero 
 }
 @media(max-width:899px){body.v14 .brand-sub{display:none!important}}
 body.v14 .hero-copy h1,body.v14 .hero-inner h1,body.v14 .hero-grid h1{margin-inline:0!important}
+@media(max-width:899px){
+ body.v14 .brand-sub,body.v14 .logo small{display:none!important}
+ body.v14 .brand-name{white-space:nowrap!important}
+ body.v14 .proof-grid>*,body.v14 .proof-item{padding:18px 16px!important}
+ body.v14 .proof-grid b,body.v14 .proof-item strong{font-size:1.35rem!important;line-height:1.15!important;display:block}
+}
+body.v14-gv header .brand,body.v14-gv header .brand b,body.v14-gv header .mark{color:#14213d!important;opacity:1!important}
+body.v14-gv header .mark{border:1.5px solid #14213d!important;background:#f5efe1!important;font-weight:800}
+@media(max-width:899px){
+ body.v14 header .brand-sub,body.v14 header .logo small{display:none!important}
+ body.v14 header .brand-name{display:block!important;white-space:nowrap!important}
+}
+body.v14-gv header .brand *,body.v14-gv header .brand{color:#14213d!important;opacity:1!important}
+body.v14-gv header .btn{color:#f4eee1!important}
