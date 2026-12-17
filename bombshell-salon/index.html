@@ -784,7 +784,40 @@ h1,h2,h3{text-wrap:balance}
 img[src=""]{visibility:hidden}
 .wf-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:.7rem}
 @media(max-width:360px){.wf-slot{min-height:104px;padding:.55rem}}
-</style><style id="v7-safety">.reveal{animation:v7vis .01s linear 1.6s forwards}@keyframes v7vis{to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important;animation:none!important}}</style></head>
+</style><style id="v7-safety">.reveal{animation:v7vis .01s linear 1.6s forwards}@keyframes v7vis{to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important;animation:none!important}}</style><style>
+/* v9 maps / reviews / retention / owner A-B-C */
+.v9{padding:72px 0}
+.v9 .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.v9-eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;opacity:.65;margin:0 0 14px}
+.v9 h2{font-size:clamp(30px,5.4vw,52px);line-height:1.04;letter-spacing:-.02em;margin:0 0 16px;font-weight:650}
+.v9-lede{font-size:17px;line-height:1.65;max-width:38em;opacity:.85;margin:0 0 30px}
+.v9-map{border:1px solid rgba(0,0,0,.14);border-radius:4px;overflow:hidden;background:#e8e2d4}
+.v9-map iframe{display:block;width:100%;height:340px;border:0}
+.v9-grid{display:grid;gap:0;border-top:1px solid rgba(0,0,0,.16);margin-top:26px}
+.v9-row{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid rgba(0,0,0,.16);font-size:15.5px;line-height:1.55}
+.v9-row b{font-size:11px;letter-spacing:.22em;text-transform:uppercase;padding-top:4px;opacity:.65;font-weight:650}
+.v9-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.v9-btn{display:inline-block;padding:13px 20px;border:1px solid currentColor;border-radius:999px;text-decoration:none;font-size:14.5px;font-weight:600;color:inherit;background:transparent}
+.v9-btn.solid{color:#fff}
+.v9-cards{display:grid;gap:14px}
+@media(min-width:760px){.v9-cards{grid-template-columns:1fr 1fr}}
+.v9-card{border:1px solid rgba(0,0,0,.16);border-radius:4px;padding:22px;background:rgba(255,255,255,.45)}
+.v9-card h3{margin:0 0 8px;font-size:19px;letter-spacing:-.01em}
+.v9-card p{margin:0;font-size:15px;line-height:1.6;opacity:.85}
+.v9-num{font-size:11px;letter-spacing:.24em;opacity:.55;display:block;margin-bottom:12px}
+.v9-qr{display:grid;gap:26px;align-items:center}
+@media(min-width:760px){.v9-qr{grid-template-columns:1fr 280px}}
+.v9-qrcard{background:#fff;color:#16130e;border:1px solid rgba(0,0,0,.16);border-radius:4px;padding:26px;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.10)}
+.v9-qrcard img{width:190px;height:190px}
+.v9-qrcard p{margin:12px 0 0;font-size:13.5px;line-height:1.5}
+.v9-optin{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.v9-optin input{flex:1 1 220px;padding:14px 16px;border:1px solid rgba(0,0,0,.3);border-radius:999px;font-size:16px;background:#fff;color:#16130e}
+.v9-note{font-size:12.5px;opacity:.65;margin-top:10px}
+.v9-abc{display:grid;gap:12px;margin:16px 0}
+.v9-abc div{border:1px solid rgba(255,255,255,.25);padding:16px;border-radius:4px}
+.v9-abc b{letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+@media(max-width:560px){.v9-row{grid-template-columns:1fr;gap:4px}.v9{padding:52px 0}}
+</style><link rel="manifest" href="/manifest.json"></head>
 <body>
 <div id="scrollProgress" aria-hidden="true"></div>
 
@@ -1212,6 +1245,55 @@ img[src=""]{visibility:hidden}
 <div class="wf-social"><a class="" href="https://www.instagram.com/bombshellsm/" target="_blank" rel="noopener">Instagram @bombshellsm ↗</a><a class="wf-alt" href="https://www.yelp.com/biz/bombshell-salon-santa-monica" target="_blank" rel="noopener">Yelp reviews ↗</a><a class="wf-alt" href="https://www.google.com/search?q=Bombshell+Salon+2431+Main+St+Santa+Monica+reviews" target="_blank" rel="noopener">Review on Google (search) ↗</a></div></article></div></section></main>
 
 <section aria-label="Meet the Bombshell team" style="padding:3rem 0"><div class="wrap" style="max-width:1120px;margin:auto;padding:0 20px"><p style="letter-spacing:.24em;text-transform:uppercase;font-size:.68rem;font-weight:800;opacity:.65">The team</p><h2 style="text-wrap:balance">Faces behind the chairs</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-top:1.2rem"><figure style="margin:0"><img src="https://images.squarespace-cdn.com/content/v1/68421bdbe289e51802f951be/3c5eacd1-4dcd-4771-860a-b4ff4cf54429/marley+headshot.jpg?format=750w" alt="Marley, stylist at Bombshell Salon, Santa Monica" width="750" height="750" loading="lazy" decoding="async" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"><figcaption style="padding:.55rem 0;font-weight:700">Marley</figcaption></figure><figure style="margin:0"><img src="https://images.squarespace-cdn.com/content/v1/68421bdbe289e51802f951be/9adbd275-2aa2-4165-874e-1ac59790a488/jaclyn+headshot.jpg?format=750w" alt="Jaclyn, stylist at Bombshell Salon, Santa Monica" width="750" height="750" loading="lazy" decoding="async" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"><figcaption style="padding:.55rem 0;font-weight:700">Jaclyn</figcaption></figure><figure style="margin:0"><img src="https://images.squarespace-cdn.com/content/v1/68421bdbe289e51802f951be/c137996f-9ab4-46d4-8e39-d2a2ace9e4a2/Holly+Burns.jpeg?format=750w" alt="Holly Burns, stylist at Bombshell Salon, Santa Monica" width="750" height="750" loading="lazy" decoding="async" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"><figcaption style="padding:.55rem 0;font-weight:700">Holly Burns</figcaption></figure></div></div></section>
+
+<section class="v9" id="map-location" aria-label="Map and location">
+ <div class="wrap">
+  <p class="v9-eyebrow">Visit</p>
+  <h2>Find us. Park. Come in.</h2>
+  <p class="v9-lede">Main Street, Santa Monica — Edgemar Center, 2hr free parking.</p>
+  <div class="v9-map"><iframe title="Map — Bombshell Salon" src="https://www.google.com/maps?q=Bombshell+Salon+2431+Main+St%2C+Santa+Monica%2C+CA+90405&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+  <div class="v9-grid">
+   <div class="v9-row"><b>Address</b><span>2431 Main St, Santa Monica, CA 90405</span></div>
+   <div class="v9-row"><b>Hours</b><span>Tue–Fri 9am–7pm · Sat 9am–6pm · Sun–Mon closed</span></div>
+   <div class="v9-row"><b>Parking</b><span>Validated / private-lot parking, bike parking, free wifi listed.</span></div>
+   <div class="v9-row"><b>On Google</b><span>4.7★ · 106 Google reviews · 4.7★ · 227 Yelp reviews</span></div>
+  </div>
+  <div class="v9-btns">
+   <a class="v9-btn solid" style="background:#161210;border-color:#161210" href="https://www.google.com/maps/dir/?api=1&destination=Bombshell+Salon+2431+Main+St%2C+Santa+Monica%2C+CA+90405" target="_blank" rel="noopener">Directions — Google Maps</a>
+   <a class="v9-btn" href="https://maps.apple.com/?daddr=Bombshell+Salon+2431+Main+St%2C+Santa+Monica%2C+CA+90405" target="_blank" rel="noopener">Apple Maps</a>
+  </div>
+ </div>
+</section>
+<section class="v9" id="reviews" aria-label="Reviews" style="background:#f4eee3">
+ <div class="wrap">
+  <p class="v9-eyebrow">Reviews</p>
+  <div class="v9-qr">
+   <div>
+    <h2>4.7★ on Google. Help the next neighbor find us.</h2>
+    <p class="v9-lede">What people praise: Named stylists, color/balayage skill, welcoming — “Most Loved Salon in Santa Monica.” Scan the code, tap the stars, one honest line. Something off? Tell us directly on the same page — we read every one.</p>
+    <div class="v9-btns"><a class="v9-btn solid" style="background:#161210;border-color:#161210" href="/bombshell-salon/review/">Leave a review</a></div>
+   </div>
+   <div class="v9-qrcard">
+    <img src="/qr/bombshell-salon-review.svg" alt="QR code to leave a review for Bombshell" width="190" height="190" loading="lazy">
+    <p><strong>Scan to review Bombshell</strong><br>Counter card · receipt · text after your visit</p>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="v9" id="keep-coming-back" aria-label="Keep coming back">
+ <div class="wrap">
+  <p class="v9-eyebrow">Keep coming back</p>
+  <h2>Good once. Easy every time after.</h2>
+  <p class="v9-lede">The visit is the start. This is how regulars stay regulars — reminders, first dibs, and no phone tag.</p>
+  <div class="v9-cards"><div class="v9-card"><span class="v9-num">01</span><h3>Rebook before you leave</h3><p>Color cycle on the calendar at checkout + reminder with your inspo photos attached.</p></div><div class="v9-card"><span class="v9-num">02</span><h3>Cancellation-fill list</h3><p>One text fills a color slot same-day instead of an empty chair.</p></div><div class="v9-card"><span class="v9-num">03</span><h3>Review ask by stylist</h3><p>106 Google vs Brambila 141 / Crown Envy 203 nearby — ask at the mirror, QR at front desk.</p></div><div class="v9-card"><span class="v9-num">04</span><h3>Redo promise, written</h3><p>The complaint theme is redo policy + surprise add-ons. Publish both plainly, trust goes up.</p></div></div>
+  <form class="v9-optin" data-v9-optin>
+   <input type="tel" inputmode="tel" autocomplete="tel" placeholder="Mobile number" aria-label="Mobile number">
+   <button class="v9-btn solid" style="background:#161210;border-color:#161210" type="submit">Get cancellation openings + rebook reminders</button>
+  </form>
+  <p class="v9-note" data-v9-optin-note>Preview only — nothing is sent yet. At launch this connects to text reminders you control; stop anytime.</p>
+ </div>
+</section>
+<script>(function(){var f=document.querySelector('[data-v9-optin]');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var n=document.querySelector('[data-v9-optin-note]');if(n)n.textContent='You are on the list — preview only, nothing sent yet.';f.reset();});})();</script>
 <footer>
   <div class="wrap footer-grid">
     <div>
@@ -1232,7 +1314,7 @@ img[src=""]{visibility:hidden}
     <span><button class="owner-link" id="ownerOpen" type="button">Owner view</button> <span aria-hidden="true">·</span> <a href="?owner=1">?owner=1</a></span>
     <span>Salon photos: Bombshell Salon (bombshellsantamonica.com). Inspiration imagery via <a href="https://unsplash.com" rel="noopener">Unsplash</a>. Confirm hours, pricing and availability with the salon.</span>
   </div>
-</footer>
+<p style="text-align:center;font-size:12.5px;opacity:.65;padding:0 22px 26px"><a href="/legal/" style="color:inherit">Privacy · Terms · Accessibility</a></p></footer>
 
 
 <div class="owner-overlay" id="ownerOverlay" hidden>
@@ -1241,6 +1323,20 @@ img[src=""]{visibility:hidden}
       <div><p class="eyebrow">Owner view · for Eric</p>
       <h2 id="ownerTitle">Great site. <em>Consults still start with a phone call.</em></h2></div>
       <button class="owner-close" id="ownerClose" type="button" aria-label="Close owner view">×</button>
+<div class="v9-owner-add">
+<h4>Google check — Dec 16, 2026</h4>
+<p>Google 4.7★/106, Yelp 4.7★/227 — Yelp-heavier, Google volume trails Brambila 141/Crown Envy 203 despite 9 stylists since 2013. Photos thin (36–47 proxies). Book Now destination still unknown: Fresha says call-to-book, YupUp claims online booking, a reviewer called scheduling confusing — parking-lot tap decides. Place ID from public listing path, medium-high confidence. Do NOT claim Google hours wrong — mirrors match site.</p>
+<p><strong>Review QR:</strong> /bombshell-salon/review/ + printable card at /qr/bombshell-salon-review.svg. Counter card, receipt, or text-after-visit. Happy path goes to Google; unhappy path is private feedback on the same page — both visible, no gating tricks.</p>
+<h4>Option A / B / C — point and say it</h4>
+<div class="v9-abc">
+<div><b>A · Launch — $850 · $425 to start</b><p>This page live on your domain + map &amp; directions + review QR card + Google profile link/hours fixed. People can find you, tap directions, scan to review.</p></div>
+<div><b>B · Grow — from $1,450</b><p>A + Photo-first consult intake + calendar, cancellation-fill list, front-desk review QR. People can book/order/ask without calling; you get requests on your phone.</p></div>
+<div><b>C · Own It — B + from $149/mo care</b><p>Deposit/no-show system, stylist rebook cycles, winback for lapsed color clients, monthly care. Regulars come back on rhythm; you stop renting attention from apps and directories.</p></div>
+</div>
+<h4>Publish-ready checklist (launch week)</h4>
+<p>☐ Domain pointed · ☐ noindex flipped off · ☐ forms send to owner phone/email · ☐ hours + phone confirmed by owner · ☐ Google profile website link updated · ☐ real-photo rights confirmed / swapped · ☐ analytics on (Plausible/Umami + call/form/directions events, monthly owner report) · ☐ legal footer (privacy/terms) · ☐ review QR cards printed · ☐ sitemap submitted</p>
+</div>
+
     </div>
     <p>Hey Eric — this page is already built as a concept. Here's the plain version of why, and what putting it live would actually involve.</p>
     <h3>The trouble</h3>
