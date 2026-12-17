@@ -1,0 +1,70 @@
+/* v11 CLEAN layer — Paul: text overlapping, messiness. Clean beats clever. */
+*,*::before,*::after{box-sizing:border-box!important}
+html,body{overflow-x:clip!important;max-width:100%}
+img,iframe,video,canvas,svg{max-width:100%}
+img{height:auto}
+body{padding-bottom:0}
+/* physics particles over text = mess. Off. */
+.phys-canvas,canvas[class*="phys"]{display:none!important}
+/* reveal animations left blank sections. Always visible. */
+.reveal,.rise,.reveal-img,[class*="reveal"],[class*="rise"]{opacity:1!important;transform:none!important;visibility:visible!important;transition:none!important;animation:none!important}
+/* ghost/vertical decorative type colliding with real text */
+.vertical,[class*="ghost"],[class*="outline-text"]{display:none!important}
+@media(max-width:760px){.v7-ghost,.ghost-year,.hero-ghost{display:none!important}}
+/* marquee: contained, slower, smaller */
+.marquee{overflow:hidden!important;max-width:100vw}
+.marquee-track{will-change:auto}
+/* sticky CTA: never wider than screen, hidden until scrolled past hero (clean.js adds .show) */
+.sticky-cta,.sticky{max-width:100vw!important;left:0!important;right:0!important;width:auto!important;box-sizing:border-box!important;transform:translateY(120%);transition:transform .35s ease;z-index:60}
+.sticky-cta.show,.sticky.show{transform:translateY(0)}
+.sticky-cta a,.sticky a{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* headings: no tight leading collisions */
+h1,h2,h3{line-height:1.06!important;overflow-wrap:break-word}
+p,li{overflow-wrap:break-word}
+/* eyebrow/folio rules overlapping headings */
+[class*="eyebrow"],[class*="folio"],[class*="kicker"]{position:static!important;margin-bottom:14px!important}
+.section-head h2,.sec-head h2,.head h2{margin-top:6px!important}
+/* hero photos under text: darken for clean contrast */
+.hero img,.hero-media img,[class*="hero"]>img{filter:brightness(.62) saturate(.92)}
+/* index bad/good spans colliding */
+.bad,.good{display:block!important;margin:2px 0}
+/* cards/figures: captions below image, not over it, on mobile */
+@media(max-width:760px){
+  figure figcaption{position:static!important;background:transparent!important;color:inherit!important;padding:10px 2px 0!important}
+  .arch-caption{position:static!important;display:block;margin-top:10px}
+  .badge{position:static!important;display:inline-block;margin-bottom:8px}
+  h1{font-size:clamp(2.4rem,11vw,3.4rem)!important}
+  h2{font-size:clamp(1.9rem,8.5vw,2.6rem)!important}
+  section{padding-top:56px!important;padding-bottom:56px!important}
+}
+/* forms/widgets never overflow */
+input,select,textarea,button{max-width:100%}
+table{display:block;overflow-x:auto;max-width:100%}
+/* owner dashboard / innovation cards spacing */
+.inn-card,.owner-card,[class*="dashboard"]{overflow:hidden}
+/* ghost pseudo-type off */
+.hero::before,.hero::after,.final::before,.trouble::before,.direct::after{content:none!important;display:none!important}
+/* Present Mode: readable, never clipped */
+.present-overlay{max-width:100vw!important}
+.present-overlay,.present-beat,.present-beat h2,.present-beat p,.present-beat li,.present-evidence .big{color:#f3ecdd!important}
+.present-beat,.present-beat>*{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
+.present-stage{padding:16px 20px 8px!important}
+.present-beat h2{font-size:clamp(2rem,8.5vw,3.4rem)!important}
+.present-evidence .big{font-size:clamp(1.5rem,6.5vw,2.4rem)!important}
+.present-kicker{flex-wrap:wrap}
+.present-top,.present-nav{padding-left:20px!important;padding-right:20px!important}
+[class*="eyebrow"]::before,[class*="kicker"]::before{content:none!important;display:none!important}
+.hero img{filter:brightness(.5) saturate(.9)!important;object-position:center 32%!important}
+.star,.stamp,.proof-badge{display:none!important}
+figure{position:relative!important}
+figure img{position:static!important}
+.gal,.gallery figure{height:auto!important}
+.badge,.disc,.ring{display:none!important}
+figure img{width:100%!important;height:auto!important;max-height:440px;object-fit:cover}
+.arch img{height:100%!important;max-height:none}
+.reveal-img,.reveal-img img,.reveal-l,.reveal-r{clip-path:none!important;opacity:1!important;transform:none!important}
+section{margin-top:0!important}
+.hero,[class*="hero-"],.hero-media,.arch{position:relative!important}
+.hero{min-height:0!important;height:auto!important;overflow:hidden!important}
+.arch{margin-top:28px!important}
+.hero-media img{position:relative!important}
