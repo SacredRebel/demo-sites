@@ -194,6 +194,18 @@ h1{font-weight:400}
   section{padding-left:20px;padding-right:20px}
   .stickybar{bottom:calc(12px + env(safe-area-inset-bottom))}
 }
+
+/* v4 elegant image-text treatment */
+.hero-bg img{filter:saturate(1.05) contrast(1.03)}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:radial-gradient(120% 90% at 50% 30%,transparent 55%,rgba(10,22,14,.38) 100%)}
+.svc::after{background:linear-gradient(180deg,rgba(10,22,14,.08) 30%,rgba(10,22,14,.55) 62%,rgba(10,22,14,.92) 100%)}
+.svc-body{text-shadow:0 1px 18px rgba(0,0,0,.55)}
+.svc img{filter:saturate(1.06) contrast(1.02)}
+.svc p{color:#fff}
+.ba-tag{background:rgba(10,22,14,.68);letter-spacing:.3em}
+.strip img{filter:saturate(1.05)}
+footer .foot-big{text-shadow:0 2px 30px rgba(0,0,0,.4)}
 </style>
 </head>
 <body>
