@@ -130,6 +130,23 @@ footer{background:var(--pine);color:#dfe8d4;padding:80px 0 40px;margin-top:20px}
 .rv{opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+.auto-sec{background:linear-gradient(160deg,#22301f,#2f4a2c 55%,#3c5a36);color:#eef3e6;border-radius:36px;padding:64px;margin:0 16px;position:relative;overflow:hidden}
+.auto-sec .sec-head p{color:#c9d6bf}.auto-sec h2 em{color:var(--blush)}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:10px}
+.node{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:24px;opacity:.45;transition:.6s;position:relative}
+.node.on{opacity:1;background:rgba(255,255,255,.12);border-color:var(--blush);transform:translateY(-4px);box-shadow:0 24px 44px -20px rgba(0,0,0,.5)}
+.node .n{font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--blush);font-weight:700}
+.node h3{font-size:1.25rem;margin:8px 0 6px}.node p{font-size:.9rem;color:#d5dfca}
+.node .st{margin-top:14px;font-size:.78rem;font-weight:600;color:#9fb894}.node.on .st{color:#bfe3ae}
+.runbar{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:34px 0 6px}
+.runbar .btn{background:var(--clay);border-color:var(--clay)}.runbar .btn:hover{background:#fff;color:var(--pine);border-color:#fff}
+.runbar span{font-size:.92rem;color:#c9d6bf}
+.dash{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+.metric{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:22px}
+.metric b{font-family:Fraunces,serif;font-size:2rem;display:block;color:#fff}
+.metric span{font-size:.8rem;color:#c9d6bf;text-transform:uppercase;letter-spacing:.1em}
+@media(max-width:900px){.auto-sec{padding:40px 22px}.flow{grid-template-columns:1fr}.dash{grid-template-columns:1fr 1fr}}
 </style></head><body>
 <nav id="nav"><div class="nav-in">
 <a class="logo" href="#top"><i>🌿</i>Boost &amp; Bloom</a>
@@ -221,6 +238,29 @@ footer{background:var(--pine);color:#dfe8d4;padding:80px 0 40px;margin-top:20px}
 </ul>
 <a class="btn" href="#book">Let's grow together →</a></div>
 </div></div></section>
+
+
+<div class="auto-sec"><div class="wrap" style="padding:0">
+<div class="sec-head rv"><div class="eyebrow" style="color:var(--blush)">The automation garden</div>
+<h2>You asked for automation. <em>Watch it run.</em></h2>
+<p>Every enquiry, booking and follow-up handled while you're with clients, with family, or asleep. Press the button and watch a new client flow through Boost &amp; Bloom — start to finish, hands-free.</p></div>
+<div class="runbar rv"><button class="btn" id="runAuto" type="button">▶ Run the automation</button><span id="runMsg">One click. Zero admin for Liz.</span></div>
+<div class="flow" id="flow">
+<div class="node"><div class="n">Step 1 · Capture</div><h3>🌱 A visitor becomes a lead</h3><p>Consultation form, package picker and a "not sure yet" path — every enquiry captured, tagged and saved automatically.</p><div class="st">Waiting…</div></div>
+<div class="node"><div class="n">Step 2 · Book</div><h3>📅 Instant scheduling</h3><p>Real availability, instant confirmation, calendar invite sent. No "does Tuesday work?" email tennis, ever again.</p><div class="st">Waiting…</div></div>
+<div class="node"><div class="n">Step 3 · Remind</div><h3>🔔 Gentle reminders</h3><p>Email + text reminders before the call, with a prep note so every consultation starts useful from minute one.</p><div class="st">Waiting…</div></div>
+<div class="node"><div class="n">Step 4 · Onboard</div><h3>🌿 Welcome sequence</h3><p>New client? Onboarding, content intake, brand assets and approvals flow in through one calm, guided path.</p><div class="st">Waiting…</div></div>
+<div class="node"><div class="n">Step 5 · Deliver</div><h3>🌸 Content on rails</h3><p>Monthly calendar approvals, posting schedule and check-ins — clients approve in minutes, you create in flow.</p><div class="st">Waiting…</div></div>
+<div class="node"><div class="n">Step 6 · Grow</div><h3>🌳 Reviews &amp; rebooking</h3><p>Automatic review requests, renewal nudges and referral asks — happy clients turn into your next clients.</p><div class="st">Waiting…</div></div>
+</div>
+<div class="dash rv">
+<div class="metric"><b>24/7</b><span>Booking while you sleep</span></div>
+<div class="metric"><b>0</b><span>Enquiries lost in DMs</span></div>
+<div class="metric"><b>1 tap</b><span>Client calendar approvals</span></div>
+<div class="metric"><b>∞</b><span>Room to expand</span></div>
+</div>
+<p style="margin-top:26px;color:#c9d6bf;font-size:.95rem" class="rv">And when you're ready: client portal, online payments, digital products, courses and a shop plug straight into this same system. Built once, growing with you.</p>
+</div></div>
 
 <section id="packages" style="padding-top:20px"><div class="wrap">
 <div class="sec-head rv"><div class="eyebrow">Packages</div>
@@ -315,4 +355,13 @@ if(window.Lenis&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
  const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf);
  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
   const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{offset:-70});}}));}
+
+const nodes=[...document.querySelectorAll('#flow .node')];
+document.getElementById('runAuto').addEventListener('click',()=>{
+ nodes.forEach(n=>{n.classList.remove('on');n.querySelector('.st').textContent='Waiting…';});
+ document.getElementById('runMsg').textContent='A new client just found Boost & Bloom…';
+ nodes.forEach((n,i)=>setTimeout(()=>{n.classList.add('on');
+  n.querySelector('.st').textContent='✓ Done automatically';
+  if(i===nodes.length-1)document.getElementById('runMsg').textContent='Done. Liz never touched her keyboard. 🌸';
+ },650*(i+1)));});
 </script></body></html>
