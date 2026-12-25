@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Kuzeni Landscaping — Gardens built to be lived in</title>
 <meta name="description" content="Landscape design, build and care. Send a photo of your yard, get a straight answer and a quote.">
-<link rel="preload" as="image" href="https://images.unsplash.com/photo-1558904541-efa843a96f01?q=80&w=2000&auto=format&fit=crop">
+<link rel="preload" as="image" href="https://www.lmcd.london/wp-content/uploads/2026/12/garden-landscaping-design-cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -167,6 +167,33 @@ footer{background:var(--ink);color:var(--cream);padding:70px clamp(20px,4vw,48px
 .stickybar .call{background:#fff;color:var(--pine)}
 .stickybar .quote-btn{background:var(--clay);color:#fff}
 @media(max-width:760px){.stickybar{display:flex}}
+
+/* v3 stability + readability */
+.hero::after{background:linear-gradient(180deg,rgba(10,22,14,.55),rgba(10,22,14,.08) 34%,rgba(10,22,14,.55) 62%,rgba(10,22,14,.92) 96%)}
+.hero-inner{text-shadow:0 2px 24px rgba(0,0,0,.45)}
+h1{font-weight:400}
+.hero-sub{color:#fff;font-weight:500}
+.eyebrow{color:#f0c9a8}
+.hero-meta{background:rgba(10,22,14,.35);backdrop-filter:blur(8px)}
+.svc,.strip figure,.ba{contain:layout paint}
+.svc{aspect-ratio:4/3;min-height:0}
+.s1,.s4{aspect-ratio:16/10}
+.rv{transform:translateY(12px)}
+.svc.rv,.strip figure.rv{transform:none}
+.ba{aspect-ratio:3/2}
+.ba-img{position:absolute;inset:0;background-size:100% auto;background-repeat:no-repeat;pointer-events:none}
+.ba-before{background-position:50% 5%}
+.ba-after{background-position:50% 95%;clip-path:inset(0 0 0 var(--split,55%))}
+@media(max-width:760px){
+  h1{font-size:clamp(2.6rem,13vw,3.6rem)}
+  .hero-inner{padding-bottom:26px}
+  .hero-meta{gap:14px;font-size:.76rem;padding:14px 20px 84px}
+  .hero-meta b{font-size:1.02rem}
+  .svc,.s1,.s4{aspect-ratio:4/3}
+  .ba{aspect-ratio:4/3}
+  section{padding-left:20px;padding-right:20px}
+  .stickybar{bottom:calc(12px + env(safe-area-inset-bottom))}
+}
 </style>
 </head>
 <body>
@@ -180,7 +207,7 @@ footer{background:var(--ink);color:var(--cream);padding:70px clamp(20px,4vw,48px
 </nav>
 
 <header class="hero">
-  <div class="hero-bg" id="heroBg"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1558904541-efa843a96f01?q=80&w=2000&auto=format&fit=crop" alt="" fetchpriority="high"></div>
+  <div class="hero-bg" id="heroBg"><img loading="lazy" decoding="async" src="https://www.lmcd.london/wp-content/uploads/2026/12/garden-landscaping-design-cover.jpg" alt="" fetchpriority="high"></div>
   <div class="hero-inner">
     <p class="eyebrow rv in">Landscape design · Build · Care</p>
     <h1 id="headline">Gardens built to be <em>lived in.</em></h1>
@@ -209,25 +236,25 @@ footer{background:var(--ink);color:var(--cream);padding:70px clamp(20px,4vw,48px
   </div>
   <div class="svc-grid">
     <article class="svc s1 rv">
-      <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?q=80&w=1600&auto=format&fit=crop" alt="Layered planting design">
+      <img loading="lazy" decoding="async" src="https://nmslandscapes.com/wp-content/uploads/2026/06/25-four-season-landscape-design-how-to-keep-a-bergen-county-yard-interesting-year-round.webp" alt="Layered planting design">
       <div class="svc-body"><span class="svc-num">01</span><h3>Garden design</h3>
       <p>Planting plans that grow into themselves — colour in every season, structure that holds in winter.</p>
       <a class="go" href="#quote">Plan my garden <i>→</i></a></div>
     </article>
     <article class="svc s2 rv d1">
-      <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?q=80&w=1400&auto=format&fit=crop" alt="Stone path through planting">
+      <img loading="lazy" decoding="async" src="https://wentworthlandscapes.com/img/asset/YXNzZXRzL2Jsb2cvZGVzaWduaW5nLWZvci1vdXRkb29yLWxpdmluZy0xLmpwZw/designing-for-outdoor-living-1.jpg?p=lg&s=e25f0d876c5cd610cd8b28bfe6cf14cc" alt="Stone path through planting">
       <div class="svc-body"><span class="svc-num">02</span><h3>Stone &amp; paths</h3>
       <p>Patios, walkways and walls laid to stay level and drain right.</p>
       <a class="go" href="#quote">Get a price <i>→</i></a></div>
     </article>
     <article class="svc s3 rv">
-      <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1598902108854-10e335adac99?q=80&w=1400&auto=format&fit=crop" alt="Fresh striped lawn">
+      <img loading="lazy" decoding="async" src="https://deanluxuryroyal.com/images/garden6.jpeg" alt="Fresh striped lawn">
       <div class="svc-body"><span class="svc-num">03</span><h3>Lawns</h3>
       <p>New turf, renovation and irrigation that keeps it green without wasting water.</p>
       <a class="go" href="#quote">Fix my lawn <i>→</i></a></div>
     </article>
     <article class="svc s4 rv d1">
-      <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?q=80&w=1600&auto=format&fit=crop" alt="Sunlight through garden leaves">
+      <img loading="lazy" decoding="async" src="https://elitrawo.com/wp-content/uploads/2026/05/218-backyard-garden-landscaping-ideas-vertical.jpg" alt="Sunlight through garden leaves">
       <div class="svc-body"><span class="svc-num">04</span><h3>Care &amp; maintenance</h3>
       <p>Pruning, cleanups and seasonal visits on a schedule you don't have to chase.</p>
       <a class="go" href="#quote">Book care <i>→</i></a></div>
@@ -240,8 +267,8 @@ footer{background:var(--ink);color:var(--cream);padding:70px clamp(20px,4vw,48px
   <h2 class="rv d1">Drag it. <em>That's the difference.</em></h2>
   <p class="lede rv d2">Tired yards don't need more stuff — they need a plan, the right plants, and a crew that finishes. This is the standard we build to.</p>
   <div class="ba rv d2" id="ba">
-    <img class="before" src="https://images.unsplash.com/photo-1558904541-efa843a96f01?q=80&w=1800&auto=format&fit=crop" alt="Garden before">
-    <img class="after" src="https://images.unsplash.com/photo-1558904541-efa843a96f01?q=80&w=1800&auto=format&fit=crop" alt="Garden after">
+    <div class="ba-img ba-before" style="background-image:url('https://www.homestratosphere.com/wp-content/uploads/2025/12/wild-unmaintained-space-e28692-english-cottage-garden-escape.jpeg')"></div>
+    <div class="ba-img ba-after" style="background-image:url('https://www.homestratosphere.com/wp-content/uploads/2025/12/wild-unmaintained-space-e28692-english-cottage-garden-escape.jpeg')"></div>
     <span class="ba-tag l">Before</span><span class="ba-tag r">After</span>
     <div class="ba-handle"></div>
   </div>
@@ -259,10 +286,10 @@ footer{background:var(--ink);color:var(--cream);padding:70px clamp(20px,4vw,48px
 </section>
 
 <section class="strip" aria-label="Garden gallery">
-  <figure class="rv"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?q=80&w=1000&auto=format&fit=crop" alt="Garden detail"></figure>
-  <figure class="rv d1"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?q=80&w=1000&auto=format&fit=crop" alt="Planting detail"></figure>
-  <figure class="rv d2"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1557429287-b2e26467fc2b?q=80&w=1000&auto=format&fit=crop" alt="Outdoor living"></figure>
-  <figure class="rv d3"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1560749003-f4b1e17e2dff?q=80&w=1000&auto=format&fit=crop" alt="Garden path"></figure>
+  <figure class="rv"><img loading="lazy" decoding="async" src="https://nmslandscapes.com/wp-content/uploads/2026/06/25-four-season-landscape-design-how-to-keep-a-bergen-county-yard-interesting-year-round.webp" alt="Garden detail"></figure>
+  <figure class="rv d1"><img loading="lazy" decoding="async" src="https://nmslandscapes.com/wp-content/uploads/2026/06/02-landscape-design-cost-factors-for-bergen-county-homes.webp" alt="Planting detail"></figure>
+  <figure class="rv d2"><img loading="lazy" decoding="async" src="https://src.garden.eco/img/image10_masonry-patio-ideas_stone-pathways-and-steps.webp" alt="Outdoor living"></figure>
+  <figure class="rv d3"><img loading="lazy" decoding="async" src="https://sereneandspace.com/img/image11_colorado-landscape-design-ideas_explore-hardscaping-options.webp" alt="Garden path"></figure>
 </section>
 
 <section class="quote" id="quote">
